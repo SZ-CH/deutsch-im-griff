@@ -81,7 +81,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser. Bei Online-Vorlesestimmen kann der vorgelesene Text an den Anbieter der Stimme übermittelt werden.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.18, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.19, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -548,7 +548,7 @@ const THEORIE = {
     e: ["Mit end- schreibst du Wörter, die zu «Ende» gehören: endgültig, Endspurt. Die Vorsilbe ent- hat ein t: entscheiden, Entwicklung.", "Das Nomen «der Tod» hat ein d, das Adjektiv «tot» ein t. Darum: tödlich und todmüde, aber tot umfallen.", "Bei einigen Wörtern hilft keine Probe: Herbst, Obst, Standard, Achse, Praxis, Mai. Diese Wörter lernst du auswendig."]
   },
   "1.4": {
-    r: ["Satzanfänge, Nomen und die höfliche Anrede (Sie, Ihnen, Ihr) schreibst du gross.", "Auch Verben und Adjektive schreibst du gross, wenn du sie als Nomen brauchst.", "Andere Wörter schreibst du normalerweise klein. Weitere Regeln gelten zum Beispiel für Eigennamen und feste Verbindungen."],
+    r: ["Satzanfänge, Nomen und die höfliche Anrede (Sie, Ihnen, Ihr) schreibst du gross.", "Auch Verben und Adjektive schreibst du gross, wenn du sie als Nomen brauchst.", "Auch die Endung zeigt dir ein Nomen: Wörter auf -heit, -keit, -ung, -erei, -ling, -chen, -lein und -tum schreibst du gross. Das heisst morphologische Bestimmung.", "Andere Wörter schreibst du normalerweise klein. Weitere Regeln gelten zum Beispiel für Eigennamen und feste Verbindungen."],
     b: ["Die Werkstatt ist gross.", "Beim Schweissen trage ich eine Maske.", "Ich habe etwas Neues gelernt.", "Guten Tag Herr Roth, ich danke Ihnen."],
     m: "Artikelprobe: Passt «der», «die», «das» oder «ein» vor das Wort? Dann schreibst du es gross. In «beim», «zum» und «vom» steckt der Artikel «dem» schon drin.",
     x: ["Beim arbeiten höre ich Musik.", "Beim Arbeiten höre ich Musik."],
@@ -954,7 +954,8 @@ const BILDER = {
 "1.2": `baum|So zeigst du einen langen Vokal|mit ie~das lange i~M*ie*te, sp*ie*len|mit h~oft vor l, m, n und r~Za*h*l, ne*h*men|mit doppeltem Vokal~nur aa, ee und oo~H*aa*r, M*ee*r, B*oo*t|ohne Zeichen~viele Wörter~Schule, Plan`,
 "1.3": `pfeil|Ein verwandtes Wort zeigt dir den Buchstaben|Hun…?~die Hun*d*e~der Hun*d*|Ber…?~die Ber*g*e~der Ber*g*|H…nde?~die H*a*nd~die H*ä*nde|H…ser?~das H*au*s~die H*äu*ser`,
 "1.4": `weg|Gross oder klein?|Steht das Wort am Satzanfang?~gross~*D*ie Werkstatt ist offen.|Ist es die höfliche Anrede?~gross~Ich danke *I*hnen.|Gehört ein Artikel zu diesem Wort?~gross~das *H*aus, beim *A*rbeiten|~klein~gross, arbeiten, heute
-tab|Fünf Proben: Ist das ein Nomen?|Probe~Das probierst du~Passt es? Dann gross.|Begleiter~*das*, *ein* oder *mein* davor~*das* *K*ochen|Genitiv~*des …* oder *der …* danach~das *R*eparieren *des Motors*|Ersatz~ein sicheres Nomen dafür~*A*rbeiten → die *Arbeit*|Präposition~*beim*, *zum*, *im* oder *ins* davor~*beim* *S*chweissen|Menge~*etwas* oder *nichts* davor~*etwas* *I*nteressantes`,
+tab|Fünf Proben: Ist das ein Nomen?|Probe~Das probierst du~Passt es? Dann gross.|Begleiter~*das*, *ein* oder *mein* davor~*das* *K*ochen|Genitiv~*des …* oder *der …* danach~das *R*eparieren *des Motors*|Ersatz~ein sicheres Nomen dafür~*A*rbeiten → die *Arbeit*|Präposition~*beim*, *zum*, *im* oder *ins* davor~*beim* *S*chweissen|Menge~*etwas* oder *nichts* davor~*etwas* *I*nteressantes
+tab|Die Endung zeigt: Das ist ein Nomen|Endung~Wort~Nomen|-heit~krank~die *K*rank*heit*|-keit~pünktlich~die *P*ünktlich*keit*|-ung~liefern~die *L*iefer*ung*|-erei~drucken~die *D*ruck*erei*|-ling~lehren~der *L*ehr*ling*|-chen~Brot~das *B*röt*chen*|-lein~Buch~das *B*üch*lein*|-tum~eigen~das *E*igen*tum*`,
 "1.5": `weg|Zusammen oder getrennt?|Ist es ein zusammengesetztes Nomen?~zusammen~das Schulhaus|Ist es eine Verbindung mit «sein»?~getrennt~da sein|Sind es zwei Verben?~meist getrennt~schwimmen gehen|Betonst du bei einem Verb nur den ersten Teil?~meist zusammen~*auf*stehen, *mit*kommen|~meist getrennt~Velo fahren`,
 "1.6": `weg|das oder dass?|Passt «dieses»?~das~*Das* glaube ich nicht. (Dieses glaube ich nicht.)|Passt «welches»?~das~Das Paket, *das* heute kommt, ist schwer.|~dass~Ich weiss, *dass* du kommst.`,
 "1.7": `baum|Zeit oder Verb?|sei*t*~Zei*t*: Beide enden mit t.~*seit* gestern, *seit* 2020|sei*d*~Verb «sein»: ihr seid~Ihr *seid* da. *Seid* leise!`,
@@ -1707,6 +1708,18 @@ w|pf|Im Sommer arbeiten wir von ___ bis spät.|früh/Früh|Es ist eine feste Wen
 w|fw|Ich bin nicht ___ an diesem Fehler.|schuld/Schuld|Bei «sein» schreibst du «schuld» klein.
 f|ho|Guten Tag Frau Meier, haben Sie *Sich* verletzt?|sich|«sich» schreibst du immer klein, auch wenn du jemanden mit «Sie» ansprichst.
 z|ne|Schreibst du das Wort in Grossbuchstaben gross oder klein?|die PÜNKTLICHKEIT=gross;immer PÜNKTLICH=klein;die FREIHEIT=gross;heute FREI=klein|Die Endungen -keit und -heit zeigen ein Nomen an.
+w|ne|Die ___ geht im Betrieb vor.|Sicherheit/sicherheit|Die Endung -heit zeigt ein Nomen an. Darum gross.
+w|ne|Meine Chefin lobt meine ___.|Pünktlichkeit/pünktlichkeit|Die Endung -keit zeigt ein Nomen an. Darum gross.
+w|ad|Meine Kollegin ist immer ___.|pünktlich/Pünktlich|Die Endung -lich zeigt ein Adjektiv an. Darum klein.
+f|ne|Unsere *wohnung* hat einen Balkon.|Wohnung|Die Endung -ung zeigt ein Nomen an: die Wohnung.
+l|ne|In der Pause esse ich ein ___. (BRÖTCHEN)|Brötchen|Die Endung -chen zeigt ein Nomen an: das Brötchen.
+f|ne|Unser *lehrling* arbeitet heute im Lager.|Lehrling|Die Endung -ling zeigt ein Nomen an: der Lehrling.
+w|ne|Welche Endung zeigt ein Nomen an?|-ung/-lich/-ig|Wörter auf -ung sind Nomen: die Rechnung. Wörter auf -lich und -ig sind Adjektive.
+l|ne|Mache mit -heit ein Nomen: Wegen einer ___ fehlt er heute. (KRANK)|Krankheit|Aus «krank» wird mit -heit ein Nomen. Darum gross.
+w|ne|Das Velo ist mein ___.|Eigentum/eigentum|Die Endung -tum zeigt ein Nomen an: das Eigentum.
+s|ne|die rechnung liegt in der schreinerei.|Die Rechnung liegt in der Schreinerei.|Gross sind der Satzanfang und die Nomen auf -ung und -erei.
+z|ne|Schreibst du das Wort in Grossbuchstaben gross oder klein?|eine MEINUNG haben=gross;FREUNDLICH grüssen=klein;ein PÄCKCHEN schicken=gross;WICHTIG sein=klein|-ung und -chen zeigen Nomen an. -lich und -ig zeigen Adjektive an.
+z|ne|Nomen oder Adjektiv? Achte auf die Endung.|-keit=Nomen;-bar=Adjektiv;-ling=Nomen;-isch=Adjektiv|Wörter auf -keit und -ling sind Nomen. Wörter auf -bar und -isch sind Adjektive.
 `, t: `
 w|no|Die ___ für den Ausflug bezahlt der Betrieb.|Kosten/kosten|«die Kosten» ist ein Nomen.
 f|sa|Zuerst lese ich den Auftrag. *danach* hole ich das Material.|Danach|Nach dem Punkt beginnt ein neuer Satz.
@@ -1756,6 +1769,18 @@ w|sf|Bei ___ musst du an der Ampel warten.|Rot/rot|Nach «bei» ist die Farbe ei
 f|sf|Die Anleitung ist nur auf *englisch* verfügbar.|Englisch|Nach «auf» ist die Sprache ein Nomen.
 w|pf|Über ___ oder lang müssen wir die Maschine ersetzen.|kurz/Kurz|Es ist eine feste Wendung ohne Artikel: über kurz oder lang.
 s|ho|haben sie Sich schon angemeldet, herr Weber?|Haben Sie sich schon angemeldet, Herr Weber?|Die Anrede «Sie» ist gross, «sich» bleibt klein.
+w|ne|Wir danken Ihnen für Ihre ___.|Aufmerksamkeit/aufmerksamkeit|Aus dem Adjektiv «aufmerksam» wird mit -keit ein Nomen.
+w|ad|Unser Team ist noch ziemlich ___.|jung/Jung|In «jung» gehört -ung zum Stamm. Es ist keine Nachsilbe. «jung» ist ein Adjektiv.
+l|ne|Mache mit -keit ein Nomen: Die Kundin lobt unsere ___. (HÖFLICH)|Höflichkeit|Nach -lich steht -keit. Die Endung zeigt ein Nomen an.
+l|ne|Mache mit -ung ein Nomen: Nach der ___ ist der Boden sauber. (REINIGEN)|Reinigung|Aus dem Verb «reinigen» wird mit -ung ein Nomen.
+f|ne|Die Flyer kommen aus einer kleinen *druckerei* im Quartier.|Druckerei|Die Endung -erei zeigt ein Nomen an: die Druckerei.
+w|ne|Im Gartencenter verkaufen wir junge ___.|Setzlinge/setzlinge|Auch in der Mehrzahl zeigt -ling ein Nomen an: der Setzling, die Setzlinge.
+w|ne|Welches Wort ist wegen seiner Nachsilbe ein Nomen?|Prüfung/Sprung/jung|«Prüfung» besteht aus «prüf-» und der Nachsilbe -ung. In «Sprung» und «jung» gehört -ung zum Stamm.
+w|ne|In welcher Reihe zeigen alle Endungen ein Nomen an?|-heit, -ung, -tum/-lich, -isch, -ung/-bar, -keit, -ig|-lich, -isch, -bar und -ig zeigen Adjektive an.
+s|ne|für die einhaltung der vorschriften ist die leitung verantwortlich.|Für die Einhaltung der Vorschriften ist die Leitung verantwortlich.|«Einhaltung» und «Leitung» enden auf -ung. «Vorschriften» ist ebenfalls ein Nomen. «verantwortlich» ist ein Adjektiv.
+z|ne|Schreibst du das Wort in Grossbuchstaben gross oder klein?|die VERANTWORTLICHKEIT tragen=gross;VERANTWORTLICH sein=klein;fremdes EIGENTUM=gross;EIGENTÜMLICH aussehen=klein|Die letzte Endung zählt: -keit und -tum zeigen Nomen an, -lich zeigt ein Adjektiv an.
+z|ne|Aus welcher Wortart ist das Nomen entstanden?|Krankheit=Adjektiv;Lieferung=Verb;Tischchen=Nomen;Höflichkeit=Adjektiv|krank, liefern, Tisch, höflich: Die Nachsilbe macht daraus ein neues Nomen.
+f|ps|Er hat den Vertrag *Blindlings* unterschrieben.|blindlings|«blindlings» ist eine Partikel auf -s und klein. Es ist kein Nomen auf -ling.
 `, t: `
 w|nv|Vor dem ___ der Maschine muss der Strom aus sein.|Reinigen/reinigen|«dem» ist ein Artikel. Das Verb ist hier ein Nomen.
 w|na|Der Betrieb bietet den Lernenden etwas ___.|Besonderes/besonderes|Nach «etwas» wird das Adjektiv zum Nomen.
@@ -4612,6 +4637,8 @@ Wortstamm|Wortstamm(?:s)?/Wortstämme/Stamm|Der Hauptteil eines Wortes, der die 
 Vorsilbe (Präfix)|Vorsilben?/Präfixe?|Ein Wortteil vor dem Stamm: ver- in verkaufen, un- in unklar.
 Nachsilbe (Suffix)|Nachsilben?/Suffixe?|Ein Wortteil nach dem Stamm: -ung in Rechnung, -lich in freundlich.
 Endung|(?:Personal)?[Ee]ndung(?:en)?|Der Schluss eines Wortes. Er kann sich verändern: lern-e, lern-st, lern-t.
+morphologische Bestimmung|[Mm]orphologischen? Bestimmung|Du erkennst die Wortart an den Teilen des Wortes, zum Beispiel an der Endung: Freiheit endet auf -heit, also ist es ein Nomen.
+Morphem|Morphem(?:e/en/s)?|Der kleinste Teil eines Wortes, der eine Bedeutung oder eine Aufgabe hat: Frei-heit besteht aus zwei Morphemen.
 Wortfamilie|Wortfamilien?|Wörter mit dem gleichen Stamm: fahren, Fahrer, Abfahrt.
 Wortfeld|Wortfeld(?:er/ern/s)?|Wörter mit ähnlicher Bedeutung: gehen, laufen, rennen, schlendern.
 Grundwort|Grundwort(?:es/s)?/Grundwörter|Der letzte Teil eines zusammengesetzten Wortes. Bei «Haustür» ist es «Tür».
@@ -7212,7 +7239,7 @@ function ueben(){
   zeig(`<section class="band"><div class="w"><h1>Üben</h1><p>Du kannst die Regeln anwenden oder prüfen, ob du sie kennst. Nach jeder Aufgabe bekommst du eine Rückmeldung und beim ersten Fehler einen Tipp. Niveau: ${NIV[S.niv]}, oben wechselbar.</p>
   ${f?`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">Wiederholen</h3><span class="klein">${f} ${f===1?'Aufgabe':'Aufgaben'} aus früheren Übungen</span></div><a class="btn" href="#wiederholen">Wiederholen</a></div>`:''}
   <h2>Regeln anwenden</h2><p>Aufgaben mit Wörtern, Sätzen und Texten. Runde 1 übt die Grundregel, Runde 2 ist gemischt. Eine Runde hat ungefähr 10 Aufgaben und dauert etwa 8 bis 15 Minuten.</p>
-  ${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">${esc(name(t))}</h3><a class="klein" href="#thema-${slug(t)}">Theorie lesen</a></div><div class="reihe">${[0,1,2].filter(k=>hole(t,S.niv,'u').length>k*10).map(k=>`<button${k?'':' class="voll"'} data-ru="${t}" data-k="${k}" aria-label="Runde ${k+1} üben: ${esc(name(t))}">Runde ${k+1}</button>`).join('')}${t in DIKTATE?`<button data-di="${t}" aria-label="Wortdiktat: ${esc(name(t))}">Wortdiktat</button>`:''}</div></div>`).join('')}</details>`).join('')}
+  ${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">${esc(name(t))}</h3><a class="klein" href="#thema-${slug(t)}">Theorie lesen</a></div><div class="reihe">${[0,1,2,3].filter(k=>hatRunde(t,S.niv,k)).map(k=>`<button${k?'':' class="voll"'} data-ru="${t}" data-k="${k}" aria-label="Runde ${k+1} üben: ${esc(name(t))}">Runde ${k+1}</button>`).join('')}${t in DIKTATE?`<button data-di="${t}" aria-label="Wortdiktat: ${esc(name(t))}">Wortdiktat</button>`:''}</div></div>`).join('')}</details>`).join('')}
   <h2 style="margin-top:36px">Regeln kennen</h2><p>Meist ${S.niv==='b'?5:6} Fragen zur Theorie eines Themas, etwa 3 bis 5 Minuten.</p>
   ${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">${esc(name(t))}</h3><a class="klein" href="#thema-${slug(t)}">Theorie lesen</a></div><button class="voll" data-rk="${t}" aria-label="Regeln üben: ${esc(name(t))}">Regeln üben</button></div>`).join('')}</details>`).join('')}
   <p><a class="btn" href="#selbsttest">Testen</a></p></div></section>`);
@@ -7263,7 +7290,7 @@ function thema(t){
   <h3>Typischer Fehler</h3><p><span class="falsch">Falsch:</span> ${esc(h.x[0])}<br><span class="richtig">Richtig:</span> ${esc(h.x[1])}</p>
   ${n==='e'?`<h3>Das kommt auf Niveau Erweitert dazu</h3><ul>${h.e.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   ${h.z?`<details class="mehr"><summary>Alle weiteren Regeln: gross oder klein?</summary><dl class="gk">${h.z.map(([a,g,k])=>{const m=s=>esc(s).replace(/\*([^*]+)\*/g,'<mark>$1</mark>');return`<div><dt>${esc(a)}</dt>${g?`<dd class="gg"><strong>Gross:</strong> ${m(g)}</dd>`:''}${k?`<dd class="kk"><strong>Klein:</strong> ${m(k)}</dd>`:''}</div>`}).join('')}</dl></details>`:''}${h.p?`<details class="mehr"><summary>Fünf Proben: Ist das ein Nomen?</summary><dl>${h.p.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></details>`:''}<div class="reihe">${vorl}</div><details class="stimme nodruck"><summary>Stimme ändern</summary><select id="sw" aria-label="Stimme"></select><br><span class="klein">Bei Stimmen mit «online» schickt der Browser den Text zum Vorlesen an seinen Anbieter, zum Beispiel Microsoft oder Google.</span></details>${THEORIEQUELLEN[t]?`<section class="quellen"><h3>Quellen</h3><ul>${THEORIEQUELLEN[t].map(([k])=>{const [au,j,ti,re,u]=QUELLEN[k];return `<li>${esc(au)} (${esc(j)}). <i>${esc(ti)}</i>${esc(re)}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:''}</li>`}).join('')}</ul>${THEORIEQUELLEN[t].some(q=>q[1])?`<p>Verwendete Stellen: (${THEORIEQUELLEN[t].filter(q=>q[1]).map(([k,wo])=>esc(QUELLEN[k][5]+', '+wo)).join('; ')})</p>`:''}<p>Beispiele und Aufgaben sind eigens für diese Website erstellt.</p></section>`:''}</article>
-  <aside><div class="hinw"><h2>Üben</h2><p>Du bekommst nach jeder Aufgabe eine Rückmeldung.</p><div class="reihe"><button class="voll" data-u="0">Runde 1: Grundregel</button><button data-u="1">Runde 2: gemischt</button>${u.length>20?'<button data-u="2">Runde 3: weitere Regeln</button>':''}</div></div>
+  <aside><div class="hinw"><h2>Üben</h2><p>Du bekommst nach jeder Aufgabe eine Rückmeldung.</p><div class="reihe"><button class="voll" data-u="0">Runde 1: Grundregel</button><button data-u="1">Runde 2: gemischt</button>${u.length>20?'<button data-u="2">Runde 3: weitere Regeln</button>':''}${hatRunde(t,n,3)?'<button data-u="3">Runde 4: Nomenendungen</button>':''}</div></div>
   ${t in DIKTATE?`<div class="hinw"><h2>Wortdiktat</h2><p>Du hörst ein Wort und schreibst es auf. 12 Wörter, etwa 5 bis 10 Minuten.</p><button class="voll" id="dik">Wortdiktat starten</button></div>`:''}
   <div class="hinw"><h2>Thementest</h2><p>${dauer(hole(t,n,'t').length)}. Kein Zeitlimit, keine Hilfen.</p><button class="voll" id="tst">Thementest starten</button>${r?`<p style="margin-top:14px">Erstes Ergebnis: ${r.f} %<br>Letztes Ergebnis: ${r.l} %, ${stufe(r.l)}</p>`:''}</div></aside></div></div></section>`);
   vorlKnopf(()=>[...h.r,...h.b,h.m,...(n==='e'?h.e:[]),...$$('.mehr[open] :is(dt,dd)').map(e=>e.textContent.replace(/([^.!?])$/,'$1.'))].join(' '));
@@ -7271,7 +7298,9 @@ function thema(t){
   $$('[data-u]').forEach(b=>b.onclick=()=>runde(t,+b.dataset.u));$('#tst').onclick=()=>testen(t);
   if($('#dik'))$('#dik').onclick=()=>diktat(t);
 }
-const runde=(t,k,n=S.niv)=>neu('ueb',`${name(t)}, Runde ${k+1}`,hole(t,n,'u').filter(x=>Math.min(2,x.i/10|0)===k),{t,k,n});
+/* Runde 3 geht bis Aufgabe 36, danach folgt Runde 4 (nur Thema 1.4) */
+const rundeVon=x=>x.i>35?3:Math.min(2,x.i/10|0),hatRunde=(t,n,k)=>hole(t,n,'u').some(x=>rundeVon(x)===k);
+const runde=(t,k,n=S.niv)=>neu('ueb',`${name(t)}, Runde ${k+1}`,hole(t,n,'u').filter(x=>rundeVon(x)===k),{t,k,n});
 const testen=(t,n=S.niv)=>neu('test',`Thementest ${name(t)}`,hole(t,n,'t'),{t,n});
 
 /* ---------- Durchlauf (Übung, Test, Wiederholung) ---------- */
@@ -7308,7 +7337,7 @@ function merken(x,g,art){const r=S.rep[x.id],T=[1,3,7];
 function uebEnde(){
   const L=S.lauf,g=L.ant.filter(a=>a[1]).length,f=L.ids.filter((_,i)=>!L.ant[i][1]);S.lauf=null;sichern();
   zeig(`<section class="band"><div class="w"><h1>${g} von ${L.ids.length} beim ersten Versuch richtig</h1><p>${f.length?'Die anderen Aufgaben kommen morgen unter «Wiederholen» nochmals.':'Du hast alles sofort richtig gelöst.'}</p>
-  <div class="reihe">${f.length?'<button class="voll" id="nf">Nur die Fehler wiederholen</button>':''}${L.t?`${L.k<2&&hole(L.t,L.n,'u').length>(L.k+1)*10?`<button id="r2">Weiter mit Runde ${L.k+2}</button>`:''}<button id="tt">${/-r-/.test(L.ids[0])?'Theorietest':'Thementest'} machen</button><a class="btn" href="#thema-${slug(L.t)}" id="zt">Zur Theorie</a>`:''}<a class="btn" href="#start" id="zs">Aufhören</a></div></div></section>`);
+  <div class="reihe">${f.length?'<button class="voll" id="nf">Nur die Fehler wiederholen</button>':''}${L.t?`${/-u-/.test(L.ids[0])&&hatRunde(L.t,L.n,L.k+1)?`<button id="r2">Weiter mit Runde ${L.k+2}</button>`:''}<button id="tt">${/-r-/.test(L.ids[0])?'Theorietest':'Thementest'} machen</button><a class="btn" href="#thema-${slug(L.t)}" id="zt">Zur Theorie</a>`:''}<a class="btn" href="#start" id="zs">Aufhören</a></div></div></section>`);
   if($('#nf'))$('#nf').onclick=()=>neu('ueb',L.titel.replace(/ \(Fehler\)$/,'')+' (Fehler)',f.map(i=>POOL[i]),{t:L.t,k:L.k,n:L.n});
   if($('#r2'))$('#r2').onclick=()=>runde(L.t,L.k+1,L.n);if($('#tt'))$('#tt').onclick=()=>/-r-/.test(L.ids[0])?regeln(L.t,L.n):testen(L.t,L.n);
   links();
