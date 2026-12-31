@@ -34,6 +34,7 @@ main{min-height:60vh}
 </style>
 <header><div class="w"><a class="logo" href="#start">Deutsch im Griff</a><a href="#selbsttest">Testen</a><a href="#ueben">Üben</a><a href="#wiederholen">Wiederholen</a><a href="#theorie">Theorie</a><a href="#lehrperson">Für Lehrpersonen</a>
 <div class="niv" role="group" aria-label="Niveau"><button data-niv="b" title="EBA">Basis</button><button data-niv="e" title="EFZ">Erweitert</button></div></div></header>
+<section id="geraet" class="band hell" hidden></section>
 <main id="app"></main>
 <style>
 .held{background:var(--feld);color:var(--ink);padding-block:clamp(32px,6vw,72px)}.held p{font-size:19px}
@@ -78,8 +79,8 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 @media(max-width:760px){.held .w,.rub,.zwei{grid-template-columns:minmax(0,1fr)}.zu{grid-template-columns:minmax(0,1fr)}.zu select{margin-bottom:10px}}
 </style>
 <footer><div class="w">
-<p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.7, 31. Dezember 2026</span></p>
+<p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser. Bei Online-Vorlesestimmen kann der vorgelesene Text an den Anbieter der Stimme übermittelt werden.</p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.8, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -116,9 +117,9 @@ const RUBRIKEN = [
 /* Kürzel: [Name, Tipp, Regel] */
 const MERKMALE = {
   "1.1": {
-    dk: ["Doppelte Konsonanten", "Ist der Vokal davor kurz? Hörst du danach nur einen Konsonanten?", "Nach einem kurzen, betonten Vokal verdoppelst du den Konsonanten: Hammer, rennen."],
-    ck: ["k oder ck", "Ist der Vokal davor kurz?", "Nach einem kurzen Vokal schreibst du ck, nie kk: Jacke, trocken."],
-    tz: ["z oder tz", "Ist der Vokal davor kurz?", "Nach einem kurzen Vokal schreibst du tz, nie zz: Katze, putzen."],
+    dk: ["Doppelte Konsonanten", "Ist der Vokal davor kurz? Hörst du danach nur einen Konsonanten?", "Folgt im Wortstamm auf einen kurzen, betonten Vokal nur ein Konsonant, schreibst du ihn meist doppelt: Hammer, rennen."],
+    ck: ["k oder ck", "Ist der Vokal davor kurz?", "Folgt auf einen kurzen, betonten Vokal nur der k-Laut, schreibst du meist ck statt kk: Jacke, trocken."],
+    tz: ["z oder tz", "Ist der Vokal davor kurz?", "Folgt auf einen kurzen, betonten Vokal nur der z-Laut, schreibst du meist tz statt zz: Katze, putzen."],
     nk: ["Nach l, m, n und r", "Welcher Buchstabe steht direkt vor dem k oder z?", "Nach l, m, n und r steht nie tz und nie ck: Holz, Bank."],
     wf: ["Wortfamilie", "Wie heisst das Verb in der Grundform?", "Der doppelte Konsonant bleibt, solange der Vokal kurz ist: kommen, kommt. Aber: kam."],
     ku: ["Kurze Wörter", "Ist es eines der kleinen Wörter wie mit, an, bis, man, hat?", "Viele kleine Wörter haben nur einen Konsonanten: mit, an, bis, man, hat."],
@@ -233,6 +234,7 @@ const MERKMALE = {
     vo: ["Nebensatz am Anfang", "Wo treffen zwei Verben aufeinander?", "Steht der Nebensatz vorn, kommt das Komma nach seinem Verb."],
     mi: ["Nebensatz in der Mitte", "Wo beginnt der Nebensatz, und wo hört er auf?", "Ein Nebensatz in der Mitte braucht zwei Kommas: eines vorn und eines hinten."],
     re: ["Relativsatz", "Welches Wort bezieht sich auf das Nomen oder den Satz davor?", "Vor einem Relativsatz steht ein Komma: der Chef, der gut erklärt."],
+    inf: ["Infinitivgruppen mit zu", "Gibt es eine Grundform mit zu und weitere Wörter, die zu ihr gehören?", "Erweiterte Infinitivgruppen mit zu trennst du durch Komma ab. Ein einfacher zu-Infinitiv kann ohne Komma stehen; gehört er zu einem mehrteiligen Prädikat, steht kein Komma."],
     hh: ["Zwei Hauptsätze", "Könntest du statt des Kommas auch einen Punkt setzen?", "Zwischen zwei Hauptsätzen ohne «und» oder «oder» steht ein Komma."],
     ke: ["Kein Komma nötig", "Zähle die konjugierten Verben. Hat jeder Teil ein eigenes Subjekt und ein eigenes Verb?", "In einem einfachen Satz steht kein Komma, auch wenn er lang ist."]
   },
@@ -347,11 +349,11 @@ const MERKMALE = {
     um: ["Mit Umlaut", "Hat das kurze Adjektiv ein a, o oder u?", "Viele kurze Adjektive bekommen einen Umlaut: alt, älter; gross, grösser; jung, jünger."],
     un: ["Unregelmässige Formen", "Ist es gut, viel, gern, hoch oder nah?", "Diese Formen lernst du auswendig: gut, besser, am besten; viel, mehr, am meisten; gern, lieber, am liebsten."],
     aw: ["als oder wie", "Ist es gleich oder verschieden?", "Nach dem Komparativ steht «als»: grösser als. Bei Gleichheit steht «wie»: so gross wie."],
-    ns: ["Nicht steigerbar", "Gibt es davon wirklich mehr oder weniger?", "Einige Adjektive kannst du nicht steigern: tot, schwanger, leer, einzig, schriftlich."]
+    ns: ["Nicht steigerbar", "Gibt es davon wirklich mehr oder weniger?", "Einige Adjektive wie «einzig» werden in ihrer wörtlichen Bedeutung normalerweise nicht gesteigert. Andere sind je nach Bedeutung steigerbar: Der Zug ist heute leerer als gestern."]
   },
   "3.8": {
     er: ["Aktiv oder Passiv erkennen", "Tut das Subjekt etwas, oder geschieht etwas mit ihm?", "Im Aktiv tut das Subjekt etwas: Der Koch schneidet das Brot. Im Passiv geschieht etwas mit ihm: Das Brot wird geschnitten."],
-    bi: ["Passiv bilden", "Steht «werden» mit dem Partizip II?", "Das Passiv bildest du mit «werden» und dem Partizip II: wird geputzt, werden repariert."],
+    bi: ["Passiv bilden", "Steht «werden» mit dem Partizip II?", "Das Vorgangspassiv bildest du mit «werden» und dem Partizip II: wird geputzt, werden repariert."],
     ze: ["Passiv in anderen Zeiten", "Wann geschieht es?", "Präsens: wird geputzt. Präteritum: wurde geputzt. Perfekt: ist geputzt worden."],
     um: ["Umformen", "Was wird vom Objekt zum Subjekt?", "Das Akkusativobjekt des Aktivsatzes wird im Passiv zum Subjekt: Er repariert den Motor. Der Motor wird repariert."],
     vo: ["«von» und «durch»", "Wer macht es?", "Im Passiv nennst du die handelnde Person mit «von»: Das Essen wird von Mia gekocht."],
@@ -392,7 +394,7 @@ const MERKMALE = {
     ob: ["Angabe oder Objekt", "Fragst du «Wo? Wann? Wie?» oder «Wen? Wem?»", "Adverbiale Bestimmungen antworten auf Wann, Wo, Warum und Wie. Objekte antworten auf Wen, Was oder Wem."]
   },
   "4.4": {
-    vs: ["Wo steht das Verb?", "Steht das konjugierte Verb an zweiter Stelle oder am Schluss?", "Im Hauptsatz steht das Verb an zweiter Stelle, im Nebensatz am Schluss: Ich bleibe hier, weil es regnet."],
+    vs: ["Wo steht das Verb?", "Steht das konjugierte Verb an zweiter Stelle oder am Schluss?", "Im Hauptaussagesatz steht das konjugierte Verb an zweiter Stelle, im eingeleiteten Nebensatz meist am Schluss: Ich bleibe hier, weil es regnet."],
     ei: ["Einleitewörter", "Mit welchem Wort beginnt der Nebensatz?", "Nebensätze beginnen oft mit weil, dass, wenn, ob, als, obwohl, damit oder mit einem Relativpronomen."],
     er: ["Allein stehen", "Klingt der Satz allein vollständig?", "Ein Hauptsatz kann allein stehen. Ein Nebensatz braucht einen Hauptsatz."],
     re: ["Relativsätze", "Beschreibt der Satz ein Nomen genauer?", "Relativsätze beginnen mit der, die, das oder welcher: Der Mann, der dort steht, ist mein Chef."],
@@ -524,9 +526,9 @@ const MERKMALE = {
 /* Theorie: r Regeln, b Beispiele, m Merktrick, x typischer Fehler [falsch, richtig], e Zusatz für Niveau Erweitert */
 const THEORIE = {
   "1.1": {
-    r: ["Nach einem kurzen, betonten Vokal verdoppelst du den Konsonanten: Hammer, rennen.", "Statt kk schreibst du ck, statt zz schreibst du tz: Jacke, Katze.", "Folgen nach dem kurzen Vokal schon zwei verschiedene Konsonanten, verdoppelst du nicht: Hilfe, Holz, krank."],
+    r: ["Folgt im Wortstamm auf einen kurzen, betonten Vokal nur ein Konsonant, schreibst du ihn meist doppelt: Hammer, rennen.", "Statt kk schreibst du ck, statt zz schreibst du tz: Jacke, Katze.", "Folgen nach dem kurzen Vokal schon zwei verschiedene Konsonanten, verdoppelst du nicht: Hilfe, Holz, krank."],
     b: ["Der Hammer liegt im Keller.", "Die Jacke ist wieder trocken.", "Die Katze sitzt auf dem Platz.", "Das Holz liegt auf der Bank."],
-    m: "Sprich das Wort langsam: Ist der Vokal kurz, und hörst du danach nur einen Konsonanten? Dann verdopple ihn. Und merke dir: Nach l, m, n und r steht nie tz und nie ck.",
+    m: "Sprich das Wort langsam: Ist der Vokal kurz, und hörst du danach nur einen Konsonanten? Dann verdopple ihn in der Regel. Und merke dir: Nach l, m, n und r steht nie tz und nie ck.",
     x: ["Die Banck ist heute geschlossen.", "Die Bank ist heute geschlossen."],
     e: ["In der Wortfamilie bleibt der Doppelkonsonant, solange der Vokal kurz ist: kommen, kommt, angekommen. Aber: kam.", "Die Endungen -in und -nis verdoppelst du erst in der Mehrzahl: Köchin, Köchinnen; Ergebnis, Ergebnisse.", "In Fremdwörtern steht oft nur k oder z: Paket, Fabrik, Kapazität. Ausnahmen: Akku, Pizza, Skizze."]
   },
@@ -538,14 +540,14 @@ const THEORIE = {
     e: ["Manche Wörter klingen gleich, bedeuten aber etwas anderes: mehr und Meer, lehren und leeren, Wahl und Wal, mahlen und malen.", "Zwischen zwei Vokalen steht oft ein h, das du beim Trennen hörst: ge-hen, Schu-he.", "Fremdwörter haben oft nur ein i: Maschine, Termin, Kilo. Verben auf -ieren haben immer ie: reparieren."]
   },
   "1.3": {
-    r: ["Am Wortende klingen b und p, d und t, g und k gleich. Verlängere das Wort, dann hörst du den Unterschied: der Hund, die Hunde.", "Gibt es ein verwandtes Wort mit a, schreibst du ä. Gibt es eines mit au, schreibst du äu: Hand, Hände; Haus, Häuser.", "Den f-Laut schreibst du meist f. Mit v schreibst du ver-, vor- und Merkwörter wie Vater, viel und vier."],
+    r: ["Am Wortende können b und p, d und t, g und k je nach Aussprache ähnlich klingen. Verlängere das Wort, um die Schreibung zu prüfen: der Hund, die Hunde.", "Gibt es ein verwandtes Wort mit a, schreibst du ä. Gibt es eines mit au, schreibst du äu: Hand, Hände; Haus, Häuser.", "Den f-Laut schreibst du meist f. Mit v schreibst du ver-, vor- und Merkwörter wie Vater, viel und vier."],
     b: ["Der Hund liegt neben dem Korb.", "Wasch dir bitte die Hände.", "Die Häuser sind neu.", "Mein Vater verkauft sein Auto."],
     m: "Mache das Wort länger oder suche ein verwandtes Wort. Beispiel: Schreibst du «Berk» oder «Berg»? Die Mehrzahl heisst «Berge», also mit g.",
     x: ["Das Gelt liegt auf dem Tisch.", "Das Geld liegt auf dem Tisch."],
     e: ["Mit end- schreibst du Wörter, die zu «Ende» gehören: endgültig, Endspurt. Die Vorsilbe ent- hat ein t: entscheiden, Entwicklung.", "Das Nomen «der Tod» hat ein d, das Adjektiv «tot» ein t. Darum: tödlich und todmüde, aber tot umfallen.", "Bei einigen Wörtern hilft keine Probe: Herbst, Obst, Standard, Achse, Praxis, Mai. Diese Wörter lernst du auswendig."]
   },
   "1.4": {
-    r: ["Satzanfänge, Nomen und die höfliche Anrede (Sie, Ihnen, Ihr) schreibst du gross.", "Auch Verben und Adjektive schreibst du gross, wenn du sie als Nomen brauchst.", "Alles andere schreibst du klein."],
+    r: ["Satzanfänge, Nomen und die höfliche Anrede (Sie, Ihnen, Ihr) schreibst du gross.", "Auch Verben und Adjektive schreibst du gross, wenn du sie als Nomen brauchst.", "Andere Wörter schreibst du normalerweise klein. Weitere Regeln gelten zum Beispiel für Eigennamen und feste Verbindungen."],
     b: ["Die Werkstatt ist gross.", "Beim Schweissen trage ich eine Maske.", "Ich habe etwas Neues gelernt.", "Guten Tag Herr Roth, ich danke Ihnen."],
     m: "Artikelprobe: Passt «der», «die», «das» oder «ein» vor das Wort? Dann schreibst du es gross. In «beim», «zum» und «vom» steckt der Artikel «dem» schon drin.",
     x: ["Beim arbeiten höre ich Musik.", "Beim Arbeiten höre ich Musik."],
@@ -625,11 +627,11 @@ const THEORIE = {
     e: ["Zwischen Adjektiven steht nur ein Komma, wenn «und» dazwischen passt: ein heller, ruhiger Raum. Aber: neue italienische Schuhe.", "Bei «sowohl … als auch», «weder … noch» und «sowie» steht zwischen Wörtern kein Komma.", "Vor «sondern» steht auch bei «nicht nur …, sondern auch …» ein Komma."]
   },
   "2.2": {
-    r: ["Zwischen Hauptsatz und Nebensatz steht immer ein Komma.", "Im Nebensatz steht das konjugierte Verb am Schluss.", "Steht der Nebensatz in der Mitte, braucht es zwei Kommas."],
-    b: ["Ich komme später, weil der Bus Verspätung hat.", "Weil der Bus Verspätung hat, komme ich später.", "Der Bus, der um acht fährt, hat Verspätung."],
-    m: "Suche die konjugierten Verben. Zu jedem Verb gehört ein eigener Teilsatz. Einleitewörter wie weil, dass, wenn, ob, als, obwohl zeigen dir, wo der Nebensatz beginnt.",
+    r: ["Zwischen Hauptsatz und Nebensatz steht immer ein Komma.", "In eingeleiteten Nebensätzen steht das konjugierte Verb meist am Schluss.", "Steht der Nebensatz in der Mitte, braucht es zwei Kommas.", "Erweiterte Infinitivgruppen mit zu werden seit dem Amtlichen Regelwerk 2024 mit Komma abgetrennt: Ich versuche, den Auftrag rechtzeitig abzuschliessen."],
+    b: ["Ich komme später, weil der Bus Verspätung hat.", "Weil der Bus Verspätung hat, komme ich später.", "Der Bus, der um acht fährt, hat Verspätung.", "Um pünktlich zu sein, nehme ich den Bus.", "Sie hat den Wunsch, im Betrieb zu bleiben."],
+    m: "Suche die konjugierten Verben. Zu jedem Verb gehört ein eigener Teilsatz. Einleitewörter wie weil, dass, wenn, ob, als, obwohl zeigen dir, wo der Nebensatz beginnt. Achte auch auf Infinitivgruppen mit zu.",
     x: ["Der Kunde, der angerufen hat kommt morgen.", "Der Kunde, der angerufen hat, kommt morgen."],
-    e: ["Vor «als» und «wie» steht nur ein Komma, wenn ein Nebensatz mit Verb folgt: grösser als ich, aber: grösser, als ich dachte.", "Bei zwei Hauptsätzen mit «und» darfst du ein Komma setzen, musst aber nicht.", "Auch zwischen zwei Nebensätzen steht ein Komma, wenn der eine vom anderen abhängt."]
+    e: ["Vor «als» und «wie» steht nur ein Komma, wenn ein Nebensatz mit Verb folgt: grösser als ich, aber: grösser, als ich dachte.", "Bei zwei Hauptsätzen mit «und» darfst du ein Komma setzen, musst aber nicht.", "Auch zwischen zwei Nebensätzen steht ein Komma, wenn der eine vom anderen abhängt.", "Bei einem nicht erweiterten zu-Infinitiv ist ein Komma möglich, aber nicht nötig: Ich hoffe(,) zu gewinnen. Gehört der Infinitiv zu einem mehrteiligen Prädikat, steht kein Komma: Das Gerät ist zu prüfen."]
   },
   "2.3": {
     r: ["Ein Einschub in der Mitte steht zwischen zwei Kommas: Herr Frei, mein Chef, ist krank.", "Vor einem Zusatz am Schluss steht ein Komma: Ich spreche mit Frau Berger, meiner Lehrerin.", "Anreden sowie Ja und Nein trennst du mit einem Komma ab: Lea, kommst du? Ja, gerne."],
@@ -688,7 +690,7 @@ const THEORIE = {
     e: ["Nach wegen, während, trotz und statt steht in sachlichen Texten der Genitiv: wegen des Wetters.", "Bei in, an, auf, vor, hinter, neben, unter, über und zwischen gilt: Wohin? Akkusativ (in den Keller). Wo? Dativ (im Keller).", "Im Dativ Mehrzahl endet das Nomen meist auf -n: mit den Kindern. Ausnahme: Mehrzahl auf -s, mit den Autos."]
   },
   "3.3": {
-    r: ["Jedes Nomen hat ein Genus: männlich (der), weiblich (die) oder sächlich (das).", "Der Numerus sagt, ob es eines ist (Einzahl, Singular) oder mehrere (Mehrzahl, Plural).", "In der Mehrzahl heisst der Artikel immer «die»: die Tische, die Lampen, die Bücher."],
+    r: ["Jedes Nomen hat ein Genus: männlich (der), weiblich (die) oder sächlich (das).", "Der Numerus sagt, ob es eines ist (Einzahl, Singular) oder mehrere (Mehrzahl, Plural).", "In der Mehrzahl lautet der bestimmte Artikel im Nominativ und Akkusativ «die», im Dativ «den» und im Genitiv «der»."],
     b: ["der Tisch, die Tische", "die Lampe, die Lampen", "das Buch, die Bücher", "das Auto, die Autos"],
     m: "Lerne ein neues Nomen immer mit Artikel und Mehrzahl: der Stuhl, die Stühle. Das Genus kannst du meist nicht erraten.",
     x: ["Der Mädchen wartet draussen.", "Das Mädchen wartet draussen."],
@@ -720,17 +722,17 @@ const THEORIE = {
     b: ["klein, kleiner, am kleinsten", "alt, älter, am ältesten", "gut, besser, am besten", "Mein Velo ist schneller als deins."],
     m: "Hörst du «-er» am Schluss des Adjektivs? Dann folgt «als». Hörst du «so» oder «gleich»? Dann folgt «wie».",
     x: ["Er ist grösser wie ich.", "Er ist grösser als ich."],
-    e: ["Einige Adjektive kannst du nicht steigern: einzig, leer, schriftlich. «Einzigste» ist falsch.", "«Mehr schön» gibt es nicht. Du hängst die Endung an: schöner.", "Vor dem Nomen bekommt der Superlativ einen Artikel und eine Endung: der günstigste Preis."]
+    e: ["«Einzig» wird in seiner wörtlichen Bedeutung nicht gesteigert; «einzigste» ist in der Standardsprache nicht korrekt. Andere Adjektive sind je nach Bedeutung steigerbar: Der Zug ist heute leerer als gestern.", "«Mehr schön» gibt es nicht. Du hängst die Endung an: schöner.", "Vor dem Nomen bekommt der Superlativ einen Artikel und eine Endung: der günstigste Preis."]
   },
   "3.8": {
-    r: ["Im Aktiv sagst du, wer etwas tut: Der Koch schneidet das Brot.", "Im Passiv sagst du, was geschieht: Das Brot wird geschnitten.", "Das Passiv bildest du mit «werden» und dem Partizip II: wird geschnitten."],
+    r: ["Im Aktiv sagst du, wer etwas tut: Der Koch schneidet das Brot.", "Im Passiv sagst du, was geschieht: Das Brot wird geschnitten.", "Das Vorgangspassiv bildest du mit «werden» und dem Partizip II: wird geschnitten."],
     b: ["Aktiv: Ali putzt die Küche.", "Passiv: Die Küche wird geputzt.", "Aktiv: Wir liefern die Ware.", "Passiv: Die Ware wird geliefert."],
     m: "Setze «von wem?» an den Satz. Passt die Frage, ist es ein Passivsatz: Die Küche wird geputzt. Von wem?",
     x: ["Das Auto wird repariert der Mechaniker.", "Das Auto wird vom Mechaniker repariert."],
     e: ["Das Passiv gibt es in allen Zeiten: wird geprüft, wurde geprüft, ist geprüft worden.", "«Die Tür wird geschlossen» zeigt den Vorgang. «Die Tür ist geschlossen» zeigt das Ergebnis.", "Verwechsle Passiv und Futur nicht: wird geprüft (Passiv mit Partizip), wird prüfen (Futur mit Grundform)."]
   },
   "3.9": {
-    r: ["Der Indikativ sagt, was wirklich ist: Ich habe Zeit.", "Der Konjunktiv sagt, was nur gedacht oder gewünscht ist: Ich hätte gerne Zeit.", "Der Imperativ ist eine Aufforderung: Komm! Warten Sie!"],
+    r: ["Der Indikativ stellt etwas als wirklich dar: Ich habe Zeit.", "Der Konjunktiv sagt, was nur gedacht oder gewünscht ist: Ich hätte gerne Zeit.", "Der Imperativ ist eine Aufforderung: Komm! Warten Sie!"],
     b: ["Ich bin zu Hause. (wirklich)", "Ich wäre gerne zu Hause. (Wunsch)", "Könnten Sie mir helfen? (höflich)", "Nimm bitte den Schlüssel! (Aufforderung)"],
     m: "Willst du höflich sein? Dann nimm «könnten», «hätte» oder «würde»: Könnten Sie das bitte wiederholen?",
     x: ["Wenn ich Zeit würde haben, komme ich.", "Wenn ich Zeit hätte, käme ich."],
@@ -758,9 +760,9 @@ const THEORIE = {
     e: ["Häufige Reihenfolge: Zeit, Grund, Art, Ort. Eine Angabe kannst du an den Anfang stellen, um sie zu betonen.", "Verwechsle Angabe und Objekt nicht: Ich warte zwei Stunden (Wie lange? Angabe). Ich lese zwei Bücher (Was? Objekt).", "Auch der Zweck ist eine Angabe: Ich lerne für die Prüfung. (Wozu?)"]
   },
   "4.4": {
-    r: ["Ein Hauptsatz kann allein stehen. Das Verb steht an zweiter Stelle: Ich bleibe heute zu Hause.", "Ein Nebensatz kann nicht allein stehen. Das Verb steht am Schluss: weil ich krank bin.", "Zwischen Hauptsatz und Nebensatz steht ein Komma."],
+    r: ["Ein Hauptsatz kann allein stehen. Im Aussagesatz steht das konjugierte Verb an zweiter Stelle: Ich bleibe heute zu Hause.", "Ein Nebensatz ist einem anderen Satz untergeordnet. In eingeleiteten Nebensätzen steht das konjugierte Verb meist am Schluss: weil ich krank bin.", "Zwischen Hauptsatz und Nebensatz steht ein Komma."],
     b: ["Ich bleibe zu Hause, weil ich krank bin.", "Er sagt, dass er kommt.", "Wenn es regnet, nehme ich den Bus.", "Das ist die Frau, die mir geholfen hat."],
-    m: "Schau auf das Verb. Steht es am Schluss, ist es ein Nebensatz. Steht es an zweiter Stelle, ist es ein Hauptsatz.",
+    m: "Achte auf Einleitewörter und die Verbposition: Bei «weil», «dass» und «wenn» steht das konjugierte Verb meist am Schluss; im Aussagesatz an zweiter Stelle.",
     x: ["Ich bleibe zu Hause, weil ich bin krank.", "Ich bleibe zu Hause, weil ich krank bin."],
     e: ["«weil» und «denn» bedeuten fast das Gleiche. Nach «weil» steht das Verb am Schluss, nach «denn» an zweiter Stelle.", "Steht der Nebensatz vorne, beginnt der Hauptsatz mit dem Verb: Weil ich krank bin, bleibe ich zu Hause.", "Das Relativpronomen richtet sich nach dem Nomen: der Kunde, der …; die Kundin, die …; das Gerät, das …"]
   },
@@ -883,36 +885,35 @@ const QUELLEN = {
   qu: ["QuillBot.", "2026, 22. Dezember", "Was zählt als Umgangssprache?", "", "https://quillbot.com/de/blog/haufig-gestellte-fragen/was-zaehlt-als-umgangssprache/", "QuillBot, 2026"],
   bb: ["Schweizerische Bundeskanzlei.", "o. D.", "Merkblatt Behördenbriefe", ".", "https://www.bk.admin.ch/dam/de/sd-web/MZboVMAV5D-v/merkblatt-behoerdenbriefe.pdf", "Schweizerische Bundeskanzlei, o. D."],
   bk: ["Schweizerische Bundeskanzlei.", "2015", "Weisungen der Bundeskanzlei zur Schreibung und zu Formulierungen in den deutschsprachigen amtlichen Texten des Bundes", " (2., aktualisierte Aufl., korrigierte Ausgabe).", "https://kr-geschaefte.zug.ch/dokumente/11187/3468-2-17179_Beilage2-Schreibweisungen-Bund.pdf", "Schweizerische Bundeskanzlei, 2015"],
-  eu: ["Europäische Kommission, Generaldirektion Übersetzung.", "2013", "Klar und deutlich schreiben", ". Amt für Veröffentlichungen der Europäischen Union.", "https://youth.europa.eu/sites/default/files/how_to_write_clearly_de_0.pdf", "Europäische Kommission, 2013"],
+  eu: ["Europäische Kommission, Generaldirektion Übersetzung.", "2015", "Klar und deutlich schreiben", ". Amt für Veröffentlichungen der Europäischen Union.", "https://op.europa.eu/de/publication-detail/-/publication/725b7eb0-d92e-11e5-8fea-01aa75ed71a1/language-de", "Europäische Kommission, 2015"],
   id: ["Leibniz-Institut für Deutsche Sprache.", "2020", "Laut, Buchstabe, Wort und Satz: Verzeichnis grundlegender grammatischer Fachausdrücke", ".", "https://doi.org/10.14618/kmk_gra_fachausdruecke_2020", "Leibniz-Institut für Deutsche Sprache, 2020"],
   km: ["Ministerium für Kultus, Jugend und Sport Baden-Württemberg.", "o. D.", "Grammatikrahmen für die Klassen 1 bis 10", ".", "https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Schulart%C3%BCbergreifend/2021-04-13-Grammatikrahmen-SCREEN.pdf", "Ministerium für Kultus, Jugend und Sport Baden-Württemberg, o. D."],
-  lg: ["Lindauer, T. & Schmellentin, C.", "2019, September", "Grammatikunterricht: Kompetenzbereich 5 im Lehrplan 21", " [Präsentationsfolien]. Pädagogische Hochschule FHNW.", "https://fhnw.ch/plattformen/zl/wp-content/uploads/2019/09/A8_SiFo_Grammatik_Lindauer.pdf", "Lindauer & Schmellentin, 2019"],
-  wy: ["Wyss, S.", "2016, 1. Januar", "Vom Umgang mit Helvetismen in der Schule", ". Zentrum Lesen, Pädagogische Hochschule FHNW.", "https://www.fhnw.ch/plattformen/zl/rs_30_2016_vom-umgang-mit-helvetismen-in-der-schule/", "Wyss, 2016"],
+  lg: ["Lindauer, T. & Schmellentin, C.", "2019, September", "Grammatikunterricht: Kompetenzbereich 5 im Lehrplan 21", " [Präsentationsfolien]. Pädagogische Hochschule FHNW.", "https://web0.fhnw.ch/plattformen/zl/wp-content/uploads/2019/09/A8_SiFo_Grammatik_Lindauer.pdf", "Lindauer & Schmellentin, 2019"],
+  wy: ["Wyss, S.", "2016, 1. Januar", "Vom Umgang mit Helvetismen in der Schule", ". Zentrum Lesen, Pädagogische Hochschule FHNW.", "https://web0.fhnw.ch/plattformen/zl/rs_30_2016_vom-umgang-mit-helvetismen-in-der-schule/", "Wyss, 2016"],
   du: ["Duden.", "o. D.", "Die wichtigsten Rechtschreibregeln", " [Begleitmaterial zu «222 Diktate, 5. bis 8. Klasse»].", "https://cdn.duden.de/public_files/2025-02/Zusatzmaterial-Rechtschreibregeln_2025.pdf", "Duden, o. D."],
-  eb: ["Ebner, J.", "2006", "Wie schreibt man recht? Die aktuelle Rechtschreibung 2006 – kurz gefasst", ". öbv & hpt.", "https://bildung.bmbwf.gv.at/dam/jcr:bbb36e97-fd9c-479c-9a15-c8b1a9ff0755/rs_info06_13616.pdf", "Ebner, 2006"],
   ls: ["Lindauer, T. & Schmellentin, C.", "2017", "Die wichtigen Rechtschreibregeln", ". Orell Füssli Verlag.", "", "Lindauer & Schmellentin, 2017"],
   mg: ["Maurer, H. & Gurzeler, B.", "2017", "Handbuch Kompetenzen", ". hep Verlag.", "", "Maurer & Gurzeler, 2017"],
-  rw: ["Rat für deutsche Rechtschreibung.", "2024", "Amtliches Regelwerk der deutschen Rechtschreibung: Regeln und Wörterverzeichnis", ". Leibniz-Institut für Deutsche Sprache.", "https://www.rechtschreibrat.com/DOX/RfdR_Amtliches-Regelwerk_2024.pdf", "Rat für deutsche Rechtschreibung, 2024"]
+  rw: ["Rat für deutsche Rechtschreibung.", "2024", "Amtliches Regelwerk der deutschen Rechtschreibung: Regeln und Wörterverzeichnis", ". Leibniz-Institut für Deutsche Sprache.", "https://grammis.ids-mannheim.de/rechtschreibung", "Rat für deutsche Rechtschreibung, 2024"]
 };
 const THEORIEQUELLEN = {
   "1.1": [["rw", "§§ 2–5"]],
   "1.2": [["rw", "§§ 6–12"]],
-  "1.3": [["du", ""], ["eb", "Nr. 7–12"], ["rw", "§§ 11–31"]],
-  "1.4": [["du", ""], ["eb", ""], ["ls", ""], ["mg", ""]],
-  "1.5": [["du", ""], ["eb", "Nr. 21–40"], ["rw", "§§ 33–39"]],
-  "1.6": [["rw", "§ 4"]],
+  "1.3": [["du", ""], ["rw", "§§ 11–31"]],
+  "1.4": [["rw", "Kapitel D"], ["du", ""], ["ls", ""], ["mg", ""]],
+  "1.5": [["du", ""], ["rw", "§§ 33–39"]],
+  "1.6": [["rw", "§§ 2, 4"]],
   "1.7": [["rw", "§ 23"]],
   "1.8": [["rw", "§ 10"]],
-  "1.9": [["du", ""], ["eb", "Nr. 13"], ["rw", "§§ 20, 21 und 32"]],
-  "1.10": [["du", ""], ["eb", "Nr. 102–107"]],
-  "2.1": [["du", ""], ["eb", "Nr. 76–80"]],
-  "2.2": [["du", ""], ["eb", "Nr. 80–84"]],
-  "2.3": [["du", ""], ["eb", "Nr. 89–92"]],
-  "2.4": [["du", ""], ["eb", "Nr. 72"], ["bk", "Rz. 217"]],
-  "2.5": [["du", ""], ["eb", "Nr. 74"], ["bk", "Rz. 225–229 und 260–261"]],
-  "2.6": [["du", ""], ["eb", "Nr. 74–75"], ["bk", "Rz. 202–203"]],
-  "2.7": [["bk", "Rz. 209–210"]],
-  "2.8": [["du", ""], ["eb", "Nr. 93–101"], ["bk", "Rz. 219–224 und 230–238"]],
+  "1.9": [["du", ""], ["rw", "§§ 20, 21 und 32"]],
+  "1.10": [["rw", "Kapitel F"], ["du", ""]],
+  "2.1": [["rw", "§§ 70–71"], ["du", ""]],
+  "2.2": [["rw", "§ 73, insbesondere Infinitivgruppen"], ["du", ""]],
+  "2.3": [["rw", "§ 72"], ["du", ""]],
+  "2.4": [["rw", "§§ 67–69, 82"], ["du", ""], ["bk", "Rz. 217"]],
+  "2.5": [["rw", "§§ 74–75"], ["du", ""], ["bk", "Rz. 225–229 und 260–261"]],
+  "2.6": [["rw", "§ 79"], ["du", ""], ["bk", "Rz. 202–203"]],
+  "2.7": [["rw", "§ 80"], ["bk", "Rz. 209–210"]],
+  "2.8": [["rw", "§§ 77, 81; Kapitel C"], ["du", ""], ["bk", "Rz. 219–224 und 230–238"]],
   "3.1": [["lg", ""]],
   "3.2": [["id", ""], ["lg", ""]],
   "3.3": [["id", ""], ["wy", ""]],
@@ -965,7 +966,7 @@ const BILDER = {
 "2.8": `baum|Verbinden oder trennen?|Bindestrich *-*~verbindet: kurz, ohne Abstand~E*-*Mail, 3*-*Zimmer*-*Wohnung|Gedankenstrich *–*~trennt: länger, mit Abstand~Er kam *–* und ging.`,
 "3.1": `weg|Welche Wortart ist es?|Passt ein Artikel dazu?~Nomen~das *Haus*, die *Freude*|Geht «ich …, du …»?~Verb~ich *lerne*, du *lernst*|Passt es zwischen «der» und ein Nomen?~Adjektiv~der *kleine* Hund|Begleitet oder ersetzt es ein Nomen?~Pronomen~*mein* Velo, *sie*, *dieser*|~Partikel~und, mit, heute`,
 "3.2": `tab|Frage und Artikel zeigen den Fall|Fall~Frage~Beispiel|Nominativ~Wer oder was?~*Der* Koch arbeitet.|Akkusativ~Wen oder was?~Ich sehe *den* Koch.|Dativ~Wem?~Ich helfe *dem* Koch.|Genitiv~Wessen?~das Messer *des* Kochs`,
-"3.3": `tab|Drei Artikel in der Einzahl, einer in der Mehrzahl|Genus~Einzahl~Mehrzahl|männlich~*der* Tisch~*die* Tische|weiblich~*die* Lampe~*die* Lampen|sächlich~*das* Buch~*die* Bücher`,
+"3.3": `tab|Artikel im Nominativ: drei in der Einzahl, einer in der Mehrzahl|Genus~Einzahl~Mehrzahl|männlich~*der* Tisch~*die* Tische|weiblich~*die* Lampe~*die* Lampen|sächlich~*das* Buch~*die* Bücher`,
 "3.4": `tab|Artikel und Adjektiv ändern sich mit dem Fall|Fall~männlich~weiblich~sächlich|Nominativ~de*r* neue~di*e* neue~da*s* neue|Akkusativ~de*n* neue*n*~di*e* neue~da*s* neue|Dativ~de*m* neue*n*~de*r* neue*n*~de*m* neue*n*|Genitiv~de*s* neue*n*~de*r* neue*n*~de*s* neue*n*`,
 "3.5": `tab|Die Endung passt zur Person|Person~lernen~fahren|ich~lern*e*~fahr*e*|du~lern*st*~f*ä*hr*st*|er, sie, es~lern*t*~f*ä*hr*t*|wir~lern*en*~fahr*en*|ihr~lern*t*~fahr*t*|sie~lern*en*~fahr*en*`,
 "3.6": `zeit|Die Zeitformen auf dem Zeitstrahl|noch früher~Plusquamperfekt~Ich hatte gekocht.|vorbei~Perfekt oder Präteritum~Ich habe gekocht. Ich kochte.|jetzt~Präsens~Ich koche.|später~Futur~Ich werde kochen.`,
@@ -1088,10 +1089,12 @@ w|ad|Wann steht zwischen zwei Adjektiven ein Komma?|wenn «und» dazwischen pass
 "2.2": `
 w|hi|Was steht zwischen Hauptsatz und Nebensatz?|immer ein Komma/nie ein Komma/immer ein Punkt|Ich bleibe zu Hause, weil ich krank bin.
 w|mi|Der Nebensatz steht in der Mitte. Wie viele Kommas braucht er?|zwei/eines/keines|Ein Komma steht vor dem Nebensatz und eines danach.
-w|hi|Wo steht das konjugierte Verb im Nebensatz?|am Schluss/an zweiter Stelle/direkt nach dem Komma|… weil der Bus Verspätung hat: «hat» steht am Schluss.
+w|hi|Wo steht das konjugierte Verb in einem mit «weil» eingeleiteten Nebensatz?|am Schluss/an zweiter Stelle/direkt nach dem Komma|… weil der Bus Verspätung hat: «hat» steht am Schluss.
 w|hi|Welche Wörter leiten oft einen Nebensatz ein?|weil, dass, wenn, obwohl/und, oder, denn, sondern/heute, dort, sehr, gern|Weil, dass, wenn und obwohl zeigen dir, wo der Nebensatz beginnt.
 w|vo|Der Nebensatz steht am Anfang. Wo kommt das Komma hin?|zwischen den Nebensatz und den Hauptsatz/direkt nach dem Einleitewort/Es braucht kein Komma.|Weil der Bus Verspätung hat, komme ich später.
 w|ke|Wann steht vor «als» und «wie» ein Komma?|wenn ein Nebensatz mit Verb folgt/immer/nie|Grösser als ich. Aber: grösser, als ich dachte.
+w|inf|Welche Schreibweise ist richtig?|Sie versucht, den Bus zu erreichen./Sie versucht den Bus zu erreichen.|Die erweiterte Infinitivgruppe mit zu wird durch Komma abgetrennt.
+w|inf|Wie schreibst du «Ich hoffe zu gewinnen»?|mit oder ohne Komma/nur mit Komma/nur ohne Komma|Beim nicht erweiterten zu-Infinitiv ist das Komma freiwillig.
 `,
 "2.3": `
 w|ei|Wie viele Kommas braucht ein Einschub in der Mitte des Satzes?|zwei/eines/keines|Herr Frei, mein Chef, ist krank. Ein Komma steht vorne, eines hinten.
@@ -1195,11 +1198,11 @@ w|aw|Zwei Dinge sind gleich. Wie vergleichst du sie?|mit «so … wie»/mit «so
 z|ko|Welche Stufe ist es?|schnell=Grundform;schneller=Komparativ;am schnellsten=Superlativ|Es gibt drei Stufen: schnell, schneller, am schnellsten.
 w|un|Wie heissen die drei Stufen von «gut»?|gut, besser, am besten/gut, guter, am gutsten/gut, mehr gut, am meisten gut|«Gut» hat unregelmässige Formen: besser, am besten.
 w|aw|Du liest «gleich» vor dem Adjektiv, zum Beispiel «gleich alt». Welches Wort folgt?|wie/als/denn|Sie ist gleich alt wie ich. Bei «so» und «gleich» folgt «wie».
-w|ns|Warum ist «einzigste» falsch?|«Einzig» kann man nicht steigern./«Einzig» hat einen Umlaut./«Einzig» ist ein Nomen.|Mehr als einzig geht nicht. Auch «leer» und «schriftlich» steigerst du nicht.
+w|ns|Warum ist «einzigste» falsch?|«Einzig» kann man nicht steigern./«Einzig» hat einen Umlaut./«Einzig» ist ein Nomen.|«Einzig» bezeichnet in seiner wörtlichen Bedeutung etwas, das nur einmal vorkommt.
 `,
 "3.8": `
 w|er|Was betont das Passiv?|was geschieht/wer etwas tut/wann etwas zu Ende ist|Das Brot wird geschnitten: Wichtig ist, was geschieht.
-w|bi|Womit bildest du das Passiv?|mit «werden» und dem Partizip II/mit «haben» und der Grundform/mit «würde» und der Grundform|Wird geschnitten: «werden» und Partizip II.
+w|bi|Womit bildest du das Vorgangspassiv?|mit «werden» und dem Partizip II/mit «haben» und der Grundform/mit «würde» und der Grundform|Wird geschnitten: «werden» und Partizip II.
 w|er|Was sagst du im Aktiv?|wer etwas tut/wie etwas aussieht/was jemand wünscht|Der Koch schneidet das Brot: Der Koch tut etwas.
 w|er|Welche Frage passt zu einem Passivsatz?|Von wem?/Womit denn?/Seit wann?|Die Küche wird geputzt. Von wem? Passt die Frage, ist es ein Passivsatz.
 z|er|Aktiv oder Passiv?|Ali putzt die Küche.=Aktiv;Die Küche wird geputzt.=Passiv;Wir liefern die Ware.=Aktiv;Die Ware wird geliefert.=Passiv|Im Passiv stehen «werden» und das Partizip II.
@@ -1493,7 +1496,7 @@ z|nk|Was passt in die Lücke: z oder tz?|Ar___t=z;Bli___=tz;Ker___e=z;Mü___e=tz
 ` },
 e: { u: `
 w|tz|Das Protokoll der letzten ___ liegt bei.|Sitzung/Sizung/Sizzung|Das i ist kurz. Statt zz schreibst du tz.
-w|dk|Für den Umbau brauchen wir eine ___ der Gemeinde.|Bewilligung/Bewiligung|Das zweite i ist kurz und betont. Darum schreibst du ll wie in «Wille».
+w|dk|Für den Umbau brauchen wir eine ___ der Gemeinde.|Bewilligung/Bewiligung|Das erste i ist kurz und betont. Darum schreibst du ll wie in «Wille».
 w|ck|Bei der Lieferung fehlten zwei ___.|Stücke/Stükke/Stüke|Das ü ist kurz. Statt kk schreibst du ck.
 w|nk|Die Heizung läuft nicht, weil der ___ leer ist.|Tank/Tanck|Nach n schreibst du nie ck.
 f|dk|Der Kunde hat die Rechnung *doppellt* bezahlt.|doppelt|Nur nach dem kurzen, betonten o verdoppelst du: pp. Nach dem unbetonten e steht nur ein l.
@@ -2074,7 +2077,7 @@ l|th|Wir arbeiten in einem festen R___mus.|hyth~Rhythmus|«Rhythmus» hat zwei h
 w|ie|Bitte ___ Sie die Daten jede Woche.|aktualisieren/aktualisiren/acktualisieren|Verben auf -ieren schreibst du immer mit ie.
 w|fr|Für diese Stelle brauchst du ein gutes ___ in Englisch.|Niveau/Nivo/Niveaux|«Niveau» kommt aus dem Französischen und endet auf -eau.
 f|ik|Das neue Gerät ist sehr *kompackt* gebaut.|kompakt|In Fremdwörtern steht meist nur k, nie ck.
-z|ph|Was passt in die Lücke: f oder ph?|Stro___e=ph;Tari___=f;Gra___ikdesign=f;Katastro___e=ph|«Strophe» und «Katastrophe» sind Merkwörter mit ph. «Tarif» und «Grafik» haben f.
+z|ph|Was passt in die Lücke: f oder ph?|Stro___e=ph;Tari___=f;Gra___ikdesign=f~ph;Katastro___e=ph|«Strophe» und «Katastrophe» haben ph. «Tarif» hat f. «Grafikdesign» und «Graphikdesign» sind beide richtig.
 w|th|Die ___ der Zahlen zeigt einen klaren Trend.|Analyse/Analüse/Analise|«Analyse» ist ein Merkwort mit y.
 w|pl|Die ___ der Lernenden werden im Kurs nicht gebraucht.|Handys/Handies/Handis|Bei Wörtern auf -y hängst du im Deutschen nur ein s an.
 w|en|Bitte lade das neuste ___ herunter.|Update/Updait/Abdate|«Update» kommt aus dem Englischen und behält seine Schreibung.
@@ -2253,6 +2256,10 @@ k|hh|Der Laden ist offen, aber niemand ist da.||Vor «aber» steht ein Komma.
 k|vo|Obwohl ich müde war, ging ich ins Training.||Der Nebensatz endet mit «war». Danach steht das Komma.
 o|hi|Ich weiss nicht,/wo/der Schlüssel/ist.||Der Nebensatz beginnt mit «wo». Das Verb «ist» steht am Schluss.
 w|ke|Braucht es vor «und» ein Komma? «Wir putzen die Küche und gehen dann nach Hause.»|Nein/Ja|«wir» ist das Subjekt für beide Verben. Darum steht kein Komma.
+k|inf|Ich versuche, den Auftrag rechtzeitig abzuschliessen.||Die erweiterte Infinitivgruppe beginnt mit «den Auftrag».
+k|inf|Um pünktlich zu sein, nehme ich den Bus.||Die Infinitivgruppe steht vor dem Hauptsatz.
+k|inf|Sie hat den Wunsch, im Betrieb zu bleiben.||Die Infinitivgruppe bezieht sich auf das Nomen «Wunsch».
+k|inf|Ich hoffe zu gewinnen.|Ich hoffe, zu gewinnen.|Der nicht erweiterte Infinitiv kann mit oder ohne Komma stehen.
 `, t: `
 k|hi|Ich lerne viel, damit ich die Prüfung bestehe.||Der Nebensatz beginnt mit «damit».
 k|hi|Sie hofft, dass der Kunde bald zahlt.||Der Nebensatz beginnt mit «dass».
@@ -2264,6 +2271,8 @@ k|ke|Nach der Arbeit gehe ich mit meinem Bruder einkaufen.||Es ist ein einziger 
 k|hh|Heute arbeite ich, morgen habe ich frei.||Das sind zwei Hauptsätze ohne «und».
 z|vo|Hauptsatz oder Nebensatz?|ob er kommt=Nebensatz;sie lacht laut=Hauptsatz;als ich klein war=Nebensatz;wir haben Hunger=Hauptsatz|«ob» und «als» leiten Nebensätze ein. Dort steht das Verb am Schluss.
 o|vo|Bevor ich/das Haus verlasse,/lösche ich/das Licht.||Der Nebensatz mit «bevor» steht vorn. Danach folgt gleich das Verb «lösche».
+k|inf|Er hat versprochen, die Arbeit bis morgen zu erledigen.||Die erweiterte Infinitivgruppe braucht ein Komma.
+k|inf|Um den Termin einzuhalten, fangen wir früher an.||Die Infinitivgruppe mit «um» steht vor dem Hauptsatz.
 ` },
 e: { u: `
 k|vo|Nachdem wir die Offerte geprüft hatten, bestellten wir das Material.||Der Nebensatz endet mit «hatten». Danach folgt das Verb des Hauptsatzes.
@@ -2286,6 +2295,10 @@ w|ke|Welcher Satz ist richtig?|Er ist grösser als sein Vater./Er ist grösser, 
 k|hh|Das Budget ist knapp, deshalb verschieben wir den Kauf.||«deshalb» leitet einen Hauptsatz ein. Zwischen den Hauptsätzen steht ein Komma.
 k|re|Sie kündigte die Stelle, was niemand erwartet hatte.||«was» bezieht sich auf den ganzen Satz davor. Auch das ist ein Relativsatz.
 o|mi|Die Wohnung,/die wir/besichtigt haben,/ist/zu teuer.||Der Relativsatz steht in der Mitte und endet mit «haben».
+k|inf|Wir beschlossen, die Lieferung am Montag zu prüfen.||Die erweiterte Infinitivgruppe wird abgetrennt.
+k|inf|Statt auf eine Antwort zu warten, rief sie an.||Die Infinitivgruppe mit «statt» wird abgetrennt.
+k|inf|Die Geräte sind vor dem Einsatz zu prüfen.||«Sind zu prüfen» ist ein mehrteiliges Prädikat. Es steht kein Komma.
+k|inf|Er versprach zu helfen.|Er versprach, zu helfen.|Der nicht erweiterte zu-Infinitiv erlaubt beide Schreibweisen.
 `, t: `
 k|vo|Falls die Lieferung nicht rechtzeitig eintrifft, informieren wir den Kunden.||Der Nebensatz mit «falls» endet mit «eintrifft».
 k|hi|Es ist noch unklar, wer die Verantwortung übernimmt.||Die indirekte Frage beginnt mit «wer».
@@ -2297,6 +2310,8 @@ k|hh|Der Chef ist in den Ferien und seine Stellvertreterin leitet das Team.|Der 
 w|hi|Welcher Satz ist richtig?|Es dauerte länger, als wir geplant hatten./Es dauerte länger als wir geplant hatten./Es dauerte länger als wir, geplant hatten.|Nach «als» folgt ein Nebensatz mit Verb. Darum steht ein Komma.
 z|vo|Wo steht der Nebensatz?|Sie lacht, obwohl sie traurig ist.=hinten;Während ich koche, höre ich Musik.=vorn;Das Kleid, das du trägst, ist schön.=in der Mitte;Ich weiss, was du meinst.=hinten|Suche das Einleitewort und das Verb am Schluss des Nebensatzes.
 o|vo|Seitdem/ich/in Bern wohne,/fahre ich/mit dem Velo zur Arbeit.||«Seitdem» leitet den Nebensatz ein. Nach dem Komma folgt das Verb «fahre».
+k|inf|Sie freut sich darauf, die neue Maschine zu bedienen.||Die erweiterte Infinitivgruppe wird mit Komma abgetrennt.
+k|inf|Das Formular ist vollständig auszufüllen.||Der Infinitiv gehört zum mehrteiligen Prädikat. Es steht kein Komma.
 ` } },
 "2.3": {
 b: { u: `
@@ -3305,7 +3320,7 @@ s|ir|Bilde die Vorstellung: Wenn ich Zeit habe, helfe ich dir. (hätte, würde)|
 ` } },
 "4.1": {
 b: { u: `
-o|um|Mein Bruder/kocht/am Abend/eine Suppe.|Am Abend/kocht/mein Bruder/eine Suppe.~Eine Suppe/kocht/mein Bruder/am Abend.|Das Verb «kocht» steht an zweiter Stelle.
+o|um|Mein Bruder/kocht/am Abend/eine Suppe.|Am Abend/kocht/mein Bruder/eine Suppe.~Eine Suppe/kocht/mein Bruder/am Abend.~Mein Bruder/kocht/eine Suppe/am Abend.|Das Verb «kocht» steht an zweiter Stelle.
 w|gr|Welche Wörter bilden ein Satzglied? «Mein Vater arbeitet heute.»|Mein Vater/Vater arbeitet/arbeitet heute|Du kannst «Mein Vater» zusammen verschieben: Heute arbeitet mein Vater.
 w|um|Wie kannst du den Satz umstellen? «Ich lerne am Abend.»|Am Abend lerne ich./Abend lerne ich am./Am lerne ich Abend.|«am Abend» bleibt beim Umstellen zusammen.
 w|er|Wodurch kannst du «meine kleine Schwester» ersetzen?|sie/dort/heute|Eine weibliche Person ersetzt du durch «sie».
@@ -3452,7 +3467,7 @@ w|re|Welcher Satz klingt natürlich?|Ich fahre morgen nach Zürich./Ich fahre na
 z|or|Wo, wohin oder woher?|im Haus=wo;nach Bern=wohin;aus Spanien=woher;ins Kino=wohin|Wo bist du? Wohin gehst du? Woher kommst du?
 w|gr|Was ist die Angabe des Grundes? «Wegen der Kälte trage ich eine Mütze.»|Wegen der Kälte/eine Mütze/trage|Warum trägst du eine Mütze? Wegen der Kälte.
 w|ob|Angabe oder Objekt? «Ich kaufe ein Brot.»|«ein Brot» ist ein Objekt./«ein Brot» ist eine Angabe des Ortes./«ein Brot» ist eine Angabe der Zeit.|Was kaufst du? Ein Brot. Das ist ein Objekt.
-o|re|Wir/fahren/am Samstag/nach Luzern.|Am Samstag/fahren/wir/nach Luzern.~Nach Luzern/fahren/wir/am Samstag.|Die Zeit steht meist vor dem Ort.
+o|re|Wir/fahren/am Samstag/nach Luzern.|Am Samstag/fahren/wir/nach Luzern.~Nach Luzern/fahren/wir/am Samstag.~Wir/fahren/nach Luzern/am Samstag.|Die Zeit steht meist vor dem Ort.
 w|ze|Auf welche Frage antwortet «drei Stunden»? «Der Film dauert drei Stunden.»|Wie lange?/Wo?/Warum?|«drei Stunden» ist eine Angabe der Zeit.
 z|ar|Welche Angabe ist es?|mit einem Messer=Art und Weise;jeden Tag=Zeit;beim Arzt=Ort;langsam=Art und Weise|Wie oder womit? Wie oft? Wo? Wie?
 w|ze|Welche Angabe der Zeit passt? «Ich war ___ in Rom.»|letztes Jahr/morgen/nächste Woche|«war» ist Vergangenheit. Darum passt «letztes Jahr».
@@ -3467,7 +3482,7 @@ z|ze|Welche Angabe ist es?|im Winter=Zeit;auf dem Dach=Ort;sorgfältig=Art und W
 w|ar|Was ist die Angabe der Art und Weise? «Er fährt vorsichtig.»|vorsichtig/Er/fährt|Wie fährt er? Vorsichtig.
 w|re|Welcher Satz klingt natürlich?|Wir gehen heute ins Schwimmbad./Wir gehen ins Schwimmbad heute./Heute wir gehen ins Schwimmbad.|Die Zeit steht meist vor dem Ort.
 z|or|Wo, wohin oder woher?|auf dem Tisch=wo;in die Schule=wohin;aus der Stadt=woher;zu Hause=wo|Wo bist du? Wohin gehst du? Woher kommst du?
-o|re|Ich/arbeite/am Montag/in Biel.|Am Montag/arbeite/ich/in Biel.~In Biel/arbeite/ich/am Montag.|Die Zeit steht meist vor dem Ort.
+o|re|Ich/arbeite/am Montag/in Biel.|Am Montag/arbeite/ich/in Biel.~In Biel/arbeite/ich/am Montag.~Ich/arbeite/in Biel/am Montag.|Die Zeit steht meist vor dem Ort.
 w|ob|Angabe oder Objekt? «Sie trifft ihren Freund.»|«ihren Freund» ist ein Objekt./«ihren Freund» ist eine Angabe der Zeit./«ihren Freund» ist eine Angabe des Ortes.|Wen trifft sie? Ihren Freund. Das ist ein Objekt.
 s|re|Beginne mit dem Ort: Es gibt in Bern viele Cafés.|In Bern gibt es viele Cafés.|Nach der Ortsangabe folgt gleich das Verb.
 ` },
@@ -3479,7 +3494,7 @@ w|ob|Angabe oder Objekt? «Der Kurs dauert zwei Tage.»|«zwei Tage» ist eine A
 w|ar|Was ist die Angabe der Art und Weise? «Bitte bezahlen Sie die Rechnung mit Karte.»|mit Karte/die Rechnung/Sie|Wie oder womit bezahlen Sie? Mit Karte.
 z|gr|Welche Angabe ist es?|aus Zeitmangel=Grund;innert drei Tagen=Zeit;per Post=Art und Weise;am Empfang=Ort|Warum? Wann? Wie? Wo?
 w|ob|Was ist «auf den Bus» in «Ich warte auf den Bus»?|ein Objekt/eine Angabe des Ortes/eine Angabe der Zeit|«warten auf» gehört fest zusammen. Auf wen oder was? Nicht: wo?
-o|re|Die Technikerin/kommt/am Mittwoch/zu Ihnen.|Am Mittwoch/kommt/die Technikerin/zu Ihnen.~Zu Ihnen/kommt/die Technikerin/am Mittwoch.|Die Zeit steht meist vor dem Ort.
+o|re|Die Technikerin/kommt/am Mittwoch/zu Ihnen.|Am Mittwoch/kommt/die Technikerin/zu Ihnen.~Zu Ihnen/kommt/die Technikerin/am Mittwoch.~Die Technikerin/kommt/zu Ihnen/am Mittwoch.|Die Zeit steht meist vor dem Ort.
 w|ze|Welche Angabe der Zeit passt in einen Geschäftsbrief? «Wir melden uns ___.»|innert fünf Tagen/irgendwann mal/bald einmal so|Eine genaue Zeitangabe ist klar und verbindlich.
 s|re|Beginne mit dem Grund: Der Zug fällt wegen eines Unfalls aus.|Wegen eines Unfalls fällt der Zug aus.|Nach der ersten Angabe folgt gleich das Verb.
 w|or|Welcher Satz hat eine Angabe der Richtung?|Er stellt die Kiste in den Lift./Die Kiste steht im Lift./Die Kiste ist schwer.|Wohin stellt er die Kiste? In den Lift.
@@ -3663,7 +3678,7 @@ s|vz|Am Abend wir kochen zusammen.|Am Abend kochen wir zusammen.|Das Verb steht 
 `, t: `
 w|vz|Welcher Satz ist richtig?|Gestern war ich krank./Gestern ich war krank./Gestern ich krank war.|Das Verb steht an zweiter Stelle.
 w|kl|Welcher Satz ist richtig?|Sie will nächstes Jahr reisen./Sie will reisen nächstes Jahr./Sie nächstes Jahr will reisen.|«will» steht an zweiter Stelle, «reisen» am Schluss.
-o|kl|Ich/rufe/dich/morgen/an.|Morgen/rufe/ich/dich/an.|«an» gehört zum Verb und steht am Schluss.
+o|kl|Ich/rufe/dich/morgen/an.|Morgen/rufe/ich/dich/an.~Ich/rufe/morgen/dich/an.|«an» gehört zum Verb und steht am Schluss.
 w|fr|Welche Frage ist richtig?|Was machst du heute?/Was du machst heute?/Du was machst heute?|Nach dem W-Wort folgt gleich das Verb.
 w|ns|Welcher Satz ist richtig?|Er sagt, dass er Hunger hat./Er sagt, dass er hat Hunger./Er sagt, dass hat er Hunger.|Im Nebensatz steht das Verb am Schluss.
 s|vz|Jetzt ich muss gehen.|Jetzt muss ich gehen.|Das konjugierte Verb steht an zweiter Stelle.
@@ -3686,19 +3701,19 @@ z|vz|Richtig oder falsch?|Danach prüfen wir alles.=richtig;Danach wir prüfen a
 w|kl|Welcher Satz ist richtig?|Die Kundin hat die Ware am Freitag abgeholt./Die Kundin hat abgeholt die Ware am Freitag./Die Kundin am Freitag hat die Ware abgeholt.|«hat» steht an zweiter Stelle, «abgeholt» am Schluss.
 w|ob|Welche Stellung ist üblich?|Wir senden dem Kunden die Offerte./Wir senden die Offerte dem Kunden sie./Wir dem Kunden senden die Offerte.|Der Dativ steht meist vor dem Akkusativ.
 s|ns|Er fehlt, weil er muss zum Arzt gehen.|Er fehlt, weil er zum Arzt gehen muss.|Das konjugierte Verb «muss» steht ganz am Schluss.
-o|vz|In diesem Betrieb/arbeiten/über hundert/Personen.||Das Verb «arbeiten» steht an zweiter Stelle.
+o|vz|In diesem Betrieb/arbeiten/über hundert/Personen.|Über hundert/Personen/arbeiten/in diesem Betrieb.|Das Verb «arbeiten» steht an zweiter Stelle.
 w|ns|Welche Fortsetzung passt? «Er fragt, …»|ob wir heute noch liefern können/ob können wir heute noch liefern/ob wir können heute noch liefern|Das konjugierte Verb «können» steht ganz am Schluss.
 s|fr|Mache eine Frage mit «Wann»: Die Schulung beginnt am Dienstag.|Wann beginnt die Schulung?|Nach dem W-Wort folgt gleich das Verb.
 w|ni|Welcher Satz ist richtig?|Er hat den Brief nicht gelesen./Er hat gelesen den Brief nicht./Er nicht hat den Brief gelesen.|«nicht» steht vor dem zweiten Verbteil.
 z|kl|Welcher Teil steht am Satzende?|Ich habe … (gesehen)=gesehen;Er ruft … (an)=an;Wir müssen … (warten)=warten;Sie wird … (befördert)=befördert|Der zweite Teil des Prädikats schliesst den Satz ab.
 s|vz|Aus diesem Grund wir suchen neue Räume.|Aus diesem Grund suchen wir neue Räume.|«Aus diesem Grund» ist das erste Satzglied. Dann folgt das Verb.
-o|kl|Der Techniker/hat/die Anlage/gründlich/geprüft.|Die Anlage/hat/der Techniker/gründlich/geprüft.|«hat» steht an zweiter Stelle, «geprüft» am Schluss.
+o|kl|Der Techniker/hat/die Anlage/gründlich/geprüft.|Die Anlage/hat/der Techniker/gründlich/geprüft.~Gründlich/hat/der Techniker/die Anlage/geprüft.|«hat» steht an zweiter Stelle, «geprüft» am Schluss.
 `, t: `
 w|vz|Welcher Satz ist richtig?|In der letzten Woche kamen viele Gäste./In der letzten Woche viele Gäste kamen./In der letzten kamen Woche viele Gäste.|«In der letzten Woche» ist das erste Satzglied. Dann folgt das Verb.
 w|kl|Welcher Satz ist richtig?|Wir möchten Sie gerne beraten./Wir möchten beraten Sie gerne./Wir gerne möchten Sie beraten.|«möchten» steht an zweiter Stelle, «beraten» am Schluss.
 w|ns|Welcher Satz ist richtig?|Ich weiss, dass die Rechnung bezahlt wurde./Ich weiss, dass die Rechnung wurde bezahlt./Ich weiss, dass wurde die Rechnung bezahlt.|Das konjugierte Verb «wurde» steht ganz am Schluss.
 s|vz|Im Moment wir haben keine freien Stellen.|Im Moment haben wir keine freien Stellen.|«Im Moment» ist das erste Satzglied. Dann folgt das Verb.
-o|kl|Der Kurs/findet/am Freitag/online/statt.|Am Freitag/findet/der Kurs/online/statt.|«findet» steht an zweiter Stelle, «statt» am Schluss.
+o|kl|Der Kurs/findet/am Freitag/online/statt.|Am Freitag/findet/der Kurs/online/statt.~Online/findet/der Kurs/am Freitag/statt.~Der Kurs/findet/online/am Freitag/statt.~Am Freitag/findet/online/der Kurs/statt.~Online/findet/am Freitag/der Kurs/statt.|«findet» steht an zweiter Stelle, «statt» am Schluss.
 w|ob|Welcher Satz ist richtig?|Ich erkläre es dir./Ich erkläre dir es./Ich es erkläre dir.|Sind beide Objekte Pronomen, steht meist der Akkusativ zuerst: es dir.
 s|ns|Sie sagt, dass sie kann nicht kommen.|Sie sagt, dass sie nicht kommen kann.|Das konjugierte Verb «kann» steht ganz am Schluss.
 w|fr|Welche Frage ist richtig?|Bis wann brauchen Sie die Unterlagen?/Bis wann Sie brauchen die Unterlagen?/Die Unterlagen bis wann Sie brauchen?|Nach «Bis wann» folgt gleich das Verb.
@@ -6896,10 +6911,10 @@ for(const t in AUFGABEN)for(const n of ['b','e'])for(const a of ['u','t'])
     POOL[id]={id,t,n,a,i,f,m,q,l,e}});
 for(const t in DIKTATE)for(const n of ['b','e'])DIKTATE[t][n].trim().split('\n').forEach((z,i)=>{
   const [m,l,q,e]=z.split('|'),id=`${t}-${n}-d-${String(i+1).padStart(2,'0')}`;POOL[id]={id,t,n,a:'d',i,f:'d',m,q,l,e}});
-for(const t in THEORIEFRAGEN)for(const n of ['b','e'])THEORIEFRAGEN[t].trim().split('\n').slice(0,n==='b'?5:6).forEach((z,i)=>{
+for(const t in THEORIEFRAGEN)for(const n of ['b','e'])THEORIEFRAGEN[t].trim().split('\n').forEach((z,i)=>{if(n==='b'&&i===5)return;
   const [f,m,q,l,e]=z.split('|'),id=`${t}-${n}-r-${String(i+1).padStart(2,'0')}`;POOL[id]={id,t,n,a:'r',i,f,m,q,l,e}});
 const hole=(t,n,a)=>Object.values(POOL).filter(x=>x.t===t&&x.n===n&&x.a===a);
-const da=t=>t in AUFGABEN, name=t=>{const [r,u]=t.split('.');return RUBRIKEN[r-1][1][u-1]};
+const da=t=>Object.hasOwn(AUFGABEN,t), name=t=>{const [r,u]=t.split('.');return RUBRIKEN[r-1][1][u-1]};
 const themen=r=>RUBRIKEN[r-1][1].map((_,i)=>`${r}.${i+1}`), ALLE=RUBRIKEN.flatMap((_,i)=>themen(i+1));
 const slug=t=>t.replace('.','-');
 
@@ -6911,7 +6926,20 @@ const umzug=d=>{if(d.v!==1)return d;
   const k=x=>x.startsWith('1.6')?'':x.replace(/^1\.8(?=-|$)/,'1.10').replace(/^1\.7(?=-|$)/,'1.9'),o=x=>Object.fromEntries(Object.entries(x||{}).map(([a,b])=>[k(a),b]).filter(e=>e[0])),l=d.lauf;
   if(l){l.ids=(l.ids||[]).map(k);if(l.t)l.t=k(l.t)}
   return{...d,v:2,res:o(d.res),rep:o(d.rep),lauf:l&&l.ids.every(x=>x)?l:null}};
-let S={...NEU(),...umzug(lies('localStorage')||lies('sessionStorage')||{})};
+function sauberLauf(l){
+  if(!l||!['ueb','test','rep'].includes(l.art)||!['b','e'].includes(l.n)||typeof l.titel!=='string'||!Array.isArray(l.ids)||!l.ids.length||l.ids.some(id=>!Object.hasOwn(POOL,id))||!Number.isInteger(l.i)||l.i<0||l.i>l.ids.length||!Array.isArray(l.ant))return null;
+  if(l.t&&!da(l.t))return null;
+  if(l.ant.slice(0,l.i).length!==l.i||l.ant.slice(0,l.i).some(a=>!Array.isArray(a)||typeof a[0]!=='string'||typeof a[1]!=='boolean'))return null;
+  return {...l,vers:l.vers===1?1:0,done:Array.isArray(l.done)&&typeof l.done[0]==='string'?l.done:null};
+}
+function sauber(d,ger=d?.ger){
+  if(!d||d.v!==2)return NEU();
+  const res={},rep={},z=v=>Math.max(0,Math.min(100,Math.round(+v)||0));
+  for(const k in d.res||{}){const t=k.slice(0,-2),r=d.res[k];if(/^\d\.\d+-[be]$/.test(k)&&da(t)&&r&&typeof r==='object')res[k]={f:z(r.f),l:z(r.l),n:Math.max(1,Math.min(999999,Math.round(+r.n)||1)),m:Array.isArray(r.m)?r.m.filter(x=>typeof x==='string'&&Object.hasOwn(MERKMALE[t],x)).slice(0,3):[]}}
+  for(const k in d.rep||{})if(Object.hasOwn(POOL,k)&&d.rep[k]&&typeof d.rep[k]==='object')rep[k]={s:Math.min(2,z(d.rep[k].s)),d:Number.isFinite(+d.rep[k].d)?+d.rep[k].d:0};
+  return {...NEU(),niv:d.niv==='b'?'b':'e',st:typeof d.st==='string'?d.st:null,ger:['eigen','geteilt'].includes(ger)?ger:null,res,rep,lauf:sauberLauf(d.lauf)};
+}
+let S=sauber(umzug(lies('sessionStorage')||lies('localStorage')||{}));
 /* Angefangene Tests, die es nicht mehr gibt, nicht weiter anbieten */
 if(S.lauf?.art==='test'&&!S.lauf.t&&!/^(Rubrik|Theorie)test /.test(S.lauf.titel))S.lauf=null;
 if(S.lauf?.titel)S.lauf.titel=S.lauf.titel.replace(/^Selbsttest /,'Thementest ');
@@ -6922,43 +6950,54 @@ const tag=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.g
 const faellig=()=>Object.keys(S.rep).filter(i=>POOL[i]&&S.rep[i].d<=tag());
 
 /* ---------- Bewertung ---------- */
-const stufe=p=>p>=90?'sicher':p>=70?'teilweise sicher':'hier lohnt sich Üben';
+const stufe=p=>p>=90?'sehr gutes Testergebnis':p>=70?'gutes Testergebnis':'hier lohnt sich Üben';
 const norm=s=>s.replace(/ß/g,'ss').replace(/[’`´]/g,"'").replace(/[«»„“”]/g,'"').replace(/\s+/g,' ').trim();
 const ohneK=s=>s.replace(/,/g,''), luecke=s=>esc(s).replace(/___/g,'<span class="leer_" role="img" aria-label="Lücke">&nbsp;</span>');
 const paare=l=>l.split(';').map(x=>{const i=x.lastIndexOf('=');return[x.slice(0,i),x.slice(i+1)]});
 const ANW={w:'Wähle die richtige Antwort.',l:'Schreibe, was in die Lücke gehört.',f:'Ein Wort ist falsch. Tippe es an.',k:'Setze die Kommas. Tippe auf die Punkte. Vielleicht braucht es kein Komma.',s:'Schreibe den Satz richtig.',o:'Bringe die Satzteile in die richtige Reihenfolge.',d:'Höre das Wort an und schreibe es auf. Achte auch auf Gross und Klein.'};
-const loesung=x=>({w:()=>x.l.split('/')[0],l:()=>x.l.split('~')[0],f:()=>x.l,k:()=>x.q,s:()=>x.l.split('~')[0],o:()=>x.q.split('/').join(' '),d:()=>x.l,z:()=>paare(x.l).map(p=>p.join(': ')).join('; ')})[x.f]();
-const frageText=x=>({f:()=>x.q.replace(/\*/g,''),k:()=>ohneK(x.q),o:()=>'Satzteile ordnen',z:()=>x.q})[x.f]?.()??x.q;
+const loesung=x=>({w:()=>x.l.split('/')[0],l:()=>x.l.split('~')[0],f:()=>x.l,k:()=>x.q,s:()=>x.l.split('~')[0],o:()=>x.q.split('/').join(' '),d:()=>x.l,z:()=>paare(x.l).map(([k,v])=>k+': '+v.split('~').join(' oder ')).join('; ')})[x.f]();
+const frageText=x=>({f:()=>x.q.replace(/\*/g,''),k:()=>ohneK(x.q),o:()=>'Satzteile ordnen: '+x.q.split('/').sort().join(' / '),z:()=>x.q})[x.f]?.()??x.q;
 function pruefe(x,a){
   if(x.f==='w')return a===x.l.split('/')[0];
   if(x.f==='d')return norm(a)===x.l;
   if(x.f==='l'){const g=/^1\.[678]$/.test(x.t),k=s=>g?norm(s).toLowerCase():norm(s);return x.l.split('~').some(l=>k(l)===k(a))}
   if(x.f==='f')return a===x.q.split(' ').find(w=>w.includes('*')).replace(/\*/g,'');
   if(x.f==='k')return [x.q,x.l].includes(a);
-  if(x.f==='s'){const p=s=>norm(s).replace(/\s*[.!?]$/,'');return x.l.split('~').some(l=>p(l)===p(a))}
+  if(x.f==='s'){const p=s=>norm(s),v=p(a);return x.l.split('~').some(l=>{const soll=p(l);if(v===soll)return true;
+    if(x.t.startsWith('2.')||x.t==='4.7')return x.t==='4.7'&&x.m==='af'&&soll.endsWith('!')&&v===soll.slice(0,-1)+'.';
+    return soll.endsWith('.')&&v===soll.slice(0,-1)})}
   if(x.f==='o'){const k=s=>s.split('/').join(' ').replace(/[.,!?]/g,'').toLowerCase();return [x.q,...x.l.split('~')].some(l=>k(l)===k(a))}
+  if(x.f==='z')return bewertung(x,a)===1;
   return a===loesung(x);
 }
+function bewertung(x,a){
+  if(x.f!=='z')return +pruefe(x,a);
+  const p=paare(x.l),v=String(a).split('; ');
+  return p.filter(([k,l],i)=>l.split('~').some(y=>v[i]===k+': '+y)).length/p.length;
+}
+const punkte=v=>String(Math.round(v*100)/100).replace('.',',');
+const teil=(x,p)=>x.f==='z'?`${Math.round(p*paare(x.l).length)} von ${paare(x.l).length} Zuordnungen richtig.`:'';
+
 
 /* ---------- Eingabefelder je Format: liefert Funktion, die die Antwort liest ---------- */
-function feld(x,box,bereit){
-  let wert=null;const setz=v=>{wert=v;bereit(v!=null&&v!=='')};bereit(false);
-  const eine=(sel)=>box.querySelectorAll(sel).forEach(b=>b.onclick=()=>{box.querySelectorAll(sel).forEach(c=>c.setAttribute('aria-pressed',c===b));setz(b.dataset.v)});
+function feld(x,box,bereit,alt=null,speichern=()=>{}){
+  let wert=null;const setz=(v,roh=v)=>{wert=v;bereit(v!=null&&v!=='');speichern(roh)};bereit(false);
+  const eine=(sel)=>{const bs=[...box.querySelectorAll(sel)];bs.forEach(b=>b.onclick=()=>{bs.forEach(c=>c.setAttribute('aria-pressed',c===b));setz(b.dataset.v)});bs.find(b=>b.dataset.v===alt)?.click()};
   if(x.f==='w'){box.innerHTML=`<p class="frage">${luecke(x.q)}</p><div class="opt">${mix(x.l.split('/')).map(o=>`<button type="button" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;eine('.opt button')}
-  if(x.f==='l'||x.f==='s'){box.innerHTML=`<p class="frage">${luecke(x.q)}</p><p><label for="ein" class="klein">Deine Antwort</label><br><input id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:${x.f==='s'?'100%':'16em'}"></p>`;const e=box.querySelector('#ein');e.oninput=()=>setz(e.value.trim())}
+  if(x.f==='l'||x.f==='s'){box.innerHTML=`<p class="frage">${luecke(x.q)}</p><p><label for="ein" class="klein">Deine Antwort</label><br><input id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:${x.f==='s'?'100%':'16em'}"></p>`;const e=box.querySelector('#ein');e.oninput=()=>setz(e.value.trim(),e.value);if(typeof alt==='string'){e.value=alt;e.oninput()}}
   if(x.f==='d'){box.innerHTML=`<p class="frage">${luecke(x.q)}</p><p class="klein ohneton">Auf diesem Gerät gibt es keine deutsche Stimme. Nutze «Kurz zeigen»: Schau das Wort an, merke es dir und schreibe es auf.</p><div class="reihe"><button type="button" class="vor voll" data-l="Wort anhören">Wort anhören</button><button type="button" class="vstopp" hidden>Stopp</button><button type="button" id="kz">Kurz zeigen</button><span id="kw" class="frage" style="margin:0"></span></div><p style="margin-top:18px"><label for="ein" class="klein">Schreibe das Wort</label><br><input id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:16em"></p>`;
-    const e=box.querySelector('#ein'),k=box.querySelector('#kz'),w=box.querySelector('#kw');e.oninput=()=>setz(e.value.trim());
+    const e=box.querySelector('#ein'),k=box.querySelector('#kz'),w=box.querySelector('#kw');e.oninput=()=>setz(e.value.trim(),e.value);if(typeof alt==='string'){e.value=alt;e.oninput()};
     k.onclick=()=>{w.textContent=x.l;k.disabled=true;setTimeout(()=>{w.textContent='';k.disabled=false;if(!box.inert)e.focus()},2500)}}
   if(x.f==='f'){box.innerHTML=`<p class="frage">${x.q.split(' ').map(w=>w.replace(/\*/g,'')).map(w=>`<button type="button" class="wort" aria-pressed="false" data-v="${esc(w)}">${esc(w)}</button>`).join(' ')}</p>`;eine('.wort')}
   if(x.f==='k'){const w=ohneK(x.q).split(' ');box.innerHTML=`<p class="frage">${w.map((v,i)=>esc(v)+(i<w.length-1?`<button type="button" class="ko" aria-pressed="false" aria-label="Komma nach ${esc(v)}"></button>`:'')).join('')}</p>`;
     const k=[...box.querySelectorAll('.ko')],l=()=>setz(w.map((v,i)=>v+(k[i]?.getAttribute('aria-pressed')==='true'?',':'')).join(' '));
-    k.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');l()});l()}
-  if(x.f==='o'){const t=x.q.split('/');let r=mix(t.map((_,i)=>i)),z=[];if(r.every((v,i)=>v===i))r.reverse();
+    k.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');l()});if(typeof alt==='string'){const a=alt.split(' ');k.forEach((b,i)=>b.setAttribute('aria-pressed',a[i]?.endsWith(',')===true))}l()}
+  if(x.f==='o'){const t=x.q.split('/');let r=mix(t.map((_,i)=>i)),z=Array.isArray(alt)?[...new Set(alt.filter(i=>Number.isInteger(i)&&i>=0&&i<t.length))]:[];if(r.every((v,i)=>v===i))r.reverse();
     const mal=()=>{box.innerHTML=`<div class="ziel reihe" aria-label="Dein Satz">${z.map(i=>`<button type="button" class="voll" data-r="${i}">${esc(t[i])}</button>`).join('')||'<span class="klein">Tippe unten die Satzteile der Reihe nach an.</span>'}</div><div class="reihe" style="margin-bottom:22px">${r.filter(i=>!z.includes(i)).map(i=>`<button type="button" data-a="${i}">${esc(t[i])}</button>`).join('')}</div>`;
       box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{z.push(+b.dataset.a);mal()});box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{z=z.filter(i=>i!=b.dataset.r);mal()});
-      setz(z.length===t.length?z.map(i=>t[i]).join(' '):null)};mal()}
-  if(x.f==='z'){const p=paare(x.l),g=[...new Set(p.map(v=>v[1]))].sort(),f=mix(p.map((_,i)=>i));box.innerHTML=`<p class="frage">${esc(x.q)}</p><div class="zu">${f.map(i=>`<label for="z${i}">${luecke(p[i][0])}</label><select id="z${i}"><option value="">Wähle</option>${g.map(v=>`<option>${esc(v)}</option>`).join('')}</select>`).join('')}</div>`;
-    const s=p.map((_,i)=>box.querySelector('#z'+i));s.forEach(e=>e.onchange=()=>setz(s.every(v=>v.value)?p.map((v,i)=>v[0]+': '+s[i].value).join('; '):null))}
+      setz(z.length===t.length?z.map(i=>t[i]).join(' '):null,[...z])};mal()}
+  if(x.f==='z'){const p=paare(x.l),g=[...new Set(p.flatMap(v=>v[1].split('~')))].sort(),f=mix(p.map((_,i)=>i));box.innerHTML=`<p class="frage">${esc(x.q)}</p><div class="zu">${f.map(i=>`<label for="z${i}">${luecke(p[i][0])}</label><select id="z${i}"><option value="">Wähle</option>${g.map(v=>`<option>${esc(v)}</option>`).join('')}</select>`).join('')}</div>`;
+    const s=p.map((_,i)=>box.querySelector('#z'+i)),l=()=>setz(s.every(v=>v.value)?p.map((v,i)=>v[0]+': '+s[i].value).join('; '):null,s.map(v=>v.value));s.forEach((e,i)=>{if(Array.isArray(alt))e.value=alt[i]||'';e.onchange=l});l()}
   return()=>wert;
 }
 
@@ -7020,8 +7059,9 @@ async function ladePdf(zeilen,name,m){
   }catch(e){m.textContent=e?.code==='declined'?'Das PDF wurde nicht gespeichert.':'Das PDF konnte nicht gespeichert werden.'}}
 
 /* ---------- Ansichten ---------- */
-const zeig=(h,fokus=true)=>{halt();app.innerHTML=h;kopf();if(fokus){scrollTo(0,0);const e=app.querySelector('h1,h2');if(e){e.tabIndex=-1;e.focus({preventScroll:true})}}};
-const kopf=()=>{$$('[data-niv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.niv===S.niv))};
+const geraet=()=>{const e=$('#geraet');e.hidden=!!S.ger;e.innerHTML=e.hidden?'':`<div class="w"><h2>Welches Gerät benutzt du?</h2><p>Auf deinem eigenen Gerät bleibt dein Lernstand im Browser gespeichert. Auf einem gemeinsamen Gerät bleibt er normalerweise nur in dieser Registerkarte. Lösche ihn am Schluss ausdrücklich, wenn du ein Gerät teilst.</p><div class="reihe"><button class="voll" data-ger="eigen">Eigenes Gerät</button><button data-ger="geteilt">Gemeinsames Gerät</button></div></div>`;e.querySelectorAll('[data-ger]').forEach(b=>b.onclick=()=>{S.ger=b.dataset.ger;sichern();geraet()})};
+const zeig=(h,fokus=true)=>{halt();app.innerHTML=h;kopf();geraet();if(fokus){scrollTo(0,0);const e=app.querySelector('h1,h2');if(e){e.tabIndex=-1;e.focus({preventScroll:true})}}};
+const kopf=()=>{$$('[data-niv]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.niv===S.niv);b.disabled=!!app.querySelector('#fo')})};
 const erg=t=>S.res[`${t}-${S.niv}`];
 const stand=t=>{const r=erg(t);return r?`${r.l} %`:'neu'};
 const signet=(ja,text=true)=>`<svg width="22" height="22" viewBox="0 0 22 22" ${text?`role="img" aria-label="${ja?'Thementest gelöst':'Thementest noch nicht gelöst'}"`:'aria-hidden="true"'}><circle cx="11" cy="11" r="9.5" fill="${ja?'var(--blau)':'none'}" stroke="${ja?'var(--blau)':'var(--mut)'}" stroke-width="1.5"/>${ja?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="var(--auf)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>`;
@@ -7033,37 +7073,35 @@ function start(){
   zeig(`<section class="held"><div class="w"><div><h1>Teste dein Deutsch und übe, was dir fehlt</h1><p>Mache einen kurzen Test. Danach siehst du, was du schon kannst und was sich für dich besonders zu üben lohnt.</p>
   <div class="reihe"><a class="btn voll" href="#selbsttest">Testen</a><a class="btn" href="#ueben">Üben</a><a class="btn" href="#wiederholen">Wiederholen${f?` (${f})`:''}</a><a class="btn" href="#theorie">Theorie</a>${l?'<button id="weiter">Weiterfahren</button>':'<a class="btn" href="#themen" id="zuth">Thema wählen</a>'}</div></div>
   <div class="blatt" role="img" aria-label="Korrigierter Satz: Ich weiss, dass du beim Schreiben besser wirst."><p aria-hidden="true">Ich weiss<i>,</i> das<i>s</i> du beim <s>s</s><i>S</i>chreiben <s>wider</s> <i>wieder</i> besser wirst.</p></div></div></section>
-  ${S.ger?'':`<section class="band hell"><div class="w"><h2>Welches Gerät benutzt du?</h2><p>Auf deinem eigenen Gerät speichern wir deinen Lernstand im Browser. Auf einem gemeinsamen Gerät wird er beim Schliessen gelöscht.</p><div class="reihe"><button class="voll" data-ger="eigen">Eigenes Gerät</button><button data-ger="geteilt">Gemeinsames Gerät</button></div></div></section>`}
   <section class="band" id="themen-liste"><div class="w"><h2>Themen auf Niveau ${NIV[S.niv]}</h2><p>Du kannst das Niveau oben jederzeit wechseln. ${S.niv==='b'?'Basis hat kurze Sätze und eine Schwierigkeit pro Aufgabe.':'Erweitert hat längere Sätze und mehr Ausnahmen.'}</p>
   <div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">Weisst du schon, was du üben musst?</h3><p>Finde es mit einem Rubriktest oder einem Thementest heraus.</p></div><div class="reihe"><a class="btn voll" href="#selbsttest">Testen</a><a class="btn" href="#uebersicht">Meine Übersicht</a></div></div>
   <p class="legende"><span>${signet(true,false)} Thementest gelöst, mit letztem Ergebnis in Prozent</span><span>${signet(false,false)} Thementest noch nicht gelöst</span></p>
   <div class="rub">${RUBRIKEN.map(([n],i)=>{const r=i+1,v=rubThemen(r);return`<section><h3>${r}. ${esc(n)}</h3>${themen(r).map(t=>da(t)?`<a class="th" href="#thema-${slug(t)}"><b>${t} ${esc(name(t))}</b><span class="sig klein">${erg(t)?stand(t).replace(' ','\u00a0'):''}${signet(erg(t))}</span></a>`:`<div class="th leer"><b>${t} ${esc(name(t))}</b><span class="klein">folgt</span></div>`).join('')}
   ${v.length>1?`<p style="margin:14px 0 0"><button data-rub="${r}">Rubriktest starten</button> <small>${dauer(v.length*3)}${v.length<themen(r).length?`, vorerst nur ${v.join(', ')}`:''}</small></p>`:''}</section>`}).join('')}</div></div></section>`);
   if(l)$('#weiter').onclick=()=>lauf();else $('#zuth').onclick=e=>{e.preventDefault();$('#themen-liste').scrollIntoView()};
-  $$('[data-ger]').forEach(b=>b.onclick=()=>{S.ger=b.dataset.ger;sichern();start()});
   $$('[data-rub]').forEach(b=>b.onclick=()=>rubrik(+b.dataset.rub));
 }
 const rubrik=r=>neu('test',`Rubriktest ${RUBRIKEN[r-1][0]}`,rubThemen(r).flatMap(t=>mix(hole(t,S.niv,'t')).slice(0,3)));
-const regeln=t=>neu('test',`Theorietest ${name(t)}`,hole(t,S.niv,'r'));
+const regeln=(t,n=S.niv)=>neu('test',`Theorietest ${name(t)}`,hole(t,n,'r'),{n});
 function selbsttest(){
   const rs=RUBRIKEN.map((_,i)=>i+1).filter(r=>rubThemen(r).length>1);
   const zeile=(titel,info,knopf)=>`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">${esc(titel)}</h3><span class="klein">${info}</span></div>${knopf}</div>`;
   zeig(`<section class="band"><div class="w"><h1>Testen</h1><p>Du weisst nicht, welches Thema du üben sollst? Beginne mit Schritt 1. Weisst du es schon, dann geh direkt zu Schritt 2. Mit Schritt 3 prüfst du, ob du die Regeln kennst. Es gibt kein Zeitlimit und keine Hilfen. Am Schluss siehst du, was du schon kannst und was sich für dich besonders zu üben lohnt. Niveau: ${NIV[S.niv]}, oben wechselbar.</p>
   ${rs.length?`<h2>1. Rubriktest: Welche Themen muss ich üben?</h2><p>3 Aufgaben zu jedem Thema einer Rubrik.</p>${rs.map(r=>zeile(RUBRIKEN[r-1][0],`${dauer(rubThemen(r).length*3)}${rubThemen(r).length<themen(r).length?`, vorerst nur ${rubThemen(r).join(', ')}`:''}`,`<button data-rub="${r}">Rubriktest starten</button>`)).join('')}`:''}
-  <h2 style="margin-top:36px">2. Thementest: Kann ich dieses Thema?</h2><p>10 Aufgaben zu einem einzigen Thema. Wähle zuerst die Rubrik.</p>${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>zeile(name(t),`${dauer(hole(t,S.niv,'t').length)}. ${erg(t)?`Letztes Ergebnis: ${stand(t)}`:'Noch kein Test'}`,`<button class="voll" data-st="${t}" aria-label="Thementest starten: ${esc(name(t))}">Thementest starten</button>`)).join('')}</details>`).join('')}
-  <h2 style="margin-top:36px">3. Theorietest: Kenne ich die Regeln?</h2><p>${S.niv==='b'?5:6} Fragen zur Theorie eines einzigen Themas. Wähle zuerst die Rubrik.</p>${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>zeile(name(t),dauer(hole(t,S.niv,'r').length).replace('Aufgaben','Fragen'),`<button class="voll" data-reg="${t}" aria-label="Theorietest starten: ${esc(name(t))}">Theorietest starten</button>`)).join('')}</details>`).join('')}
+  <h2 style="margin-top:36px">2. Thementest: Kann ich dieses Thema?</h2><p>Meist 10 Aufgaben zu einem einzigen Thema. Die gleichen Aufgaben erscheinen beim erneuten Testen in wechselnder Reihenfolge. Wähle zuerst die Rubrik.</p>${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>zeile(name(t),`${dauer(hole(t,S.niv,'t').length)}. ${erg(t)?`Letztes Ergebnis: ${stand(t)}`:'Noch kein Test'}`,`<button class="voll" data-st="${t}" aria-label="Thementest starten: ${esc(name(t))}">Thementest starten</button>`)).join('')}</details>`).join('')}
+  <h2 style="margin-top:36px">3. Theorietest: Kenne ich die Regeln?</h2><p>Meist ${S.niv==='b'?5:6} Fragen zur Theorie eines einzigen Themas. Wähle zuerst die Rubrik.</p>${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>zeile(name(t),dauer(hole(t,S.niv,'r').length).replace('Aufgaben','Fragen'),`<button class="voll" data-reg="${t}" aria-label="Theorietest starten: ${esc(name(t))}">Theorietest starten</button>`)).join('')}</details>`).join('')}
   ${ALLE.every(da)?'':'<p class="klein">Weitere Themen folgen.</p>'}<p><a class="btn" href="#uebersicht">Meine Übersicht</a></p></div></section>`);
   $$('[data-st]').forEach(b=>b.onclick=()=>testen(b.dataset.st));$$('[data-reg]').forEach(b=>b.onclick=()=>regeln(b.dataset.reg));$$('[data-rub]').forEach(b=>b.onclick=()=>rubrik(+b.dataset.rub));
 }
 const diktat=t=>neu('ueb',`Wortdiktat ${name(t)}`,hole(t,S.niv,'d'),{t,k:2});
-const regelnUeben=(t,n=S.niv)=>neu('ueb',`Regeln kennen: ${name(t)}`,hole(t,n,'r'),{t,k:2});
+const regelnUeben=(t,n=S.niv)=>neu('ueb',`Regeln kennen: ${name(t)}`,hole(t,n,'r'),{t,k:2,n});
 function ueben(){
   const f=faellig().length;
   zeig(`<section class="band"><div class="w"><h1>Üben</h1><p>Du kannst die Regeln anwenden oder prüfen, ob du sie kennst. Nach jeder Aufgabe bekommst du eine Rückmeldung und beim ersten Fehler einen Tipp. Niveau: ${NIV[S.niv]}, oben wechselbar.</p>
   ${f?`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">Wiederholen</h3><span class="klein">${f} ${f===1?'Aufgabe':'Aufgaben'} aus früheren Übungen</span></div><a class="btn" href="#wiederholen">Wiederholen</a></div>`:''}
   <h2>Regeln anwenden</h2><p>Aufgaben mit Wörtern, Sätzen und Texten. Runde 1 übt die Grundregel, Runde 2 ist gemischt. Eine Runde hat ungefähr 10 Aufgaben und dauert etwa 8 bis 15 Minuten.</p>
   ${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">${esc(name(t))}</h3><a class="klein" href="#thema-${slug(t)}">Theorie lesen</a></div><div class="reihe">${[0,1,2].filter(k=>hole(t,S.niv,'u').length>k*10).map(k=>`<button${k?'':' class="voll"'} data-ru="${t}" data-k="${k}" aria-label="Runde ${k+1} üben: ${esc(name(t))}">Runde ${k+1}</button>`).join('')}${t in DIKTATE?`<button data-di="${t}" aria-label="Wortdiktat: ${esc(name(t))}">Wortdiktat</button>`:''}</div></div>`).join('')}</details>`).join('')}
-  <h2 style="margin-top:36px">Regeln kennen</h2><p>${S.niv==='b'?5:6} Fragen zur Theorie eines Themas, etwa 3 bis 5 Minuten.</p>
+  <h2 style="margin-top:36px">Regeln kennen</h2><p>Meist ${S.niv==='b'?5:6} Fragen zur Theorie eines Themas, etwa 3 bis 5 Minuten.</p>
   ${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">${esc(name(t))}</h3><a class="klein" href="#thema-${slug(t)}">Theorie lesen</a></div><button class="voll" data-rk="${t}" aria-label="Regeln üben: ${esc(name(t))}">Regeln üben</button></div>`).join('')}</details>`).join('')}
   <p><a class="btn" href="#selbsttest">Testen</a></p></div></section>`);
   $$('[data-rk]').forEach(b=>b.onclick=()=>regelnUeben(b.dataset.rk));$$('[data-ru]').forEach(b=>b.onclick=()=>runde(b.dataset.ru,+b.dataset.k));$$('[data-di]').forEach(b=>b.onclick=()=>diktat(b.dataset.di));
@@ -7095,37 +7133,39 @@ function thema(t){
   ${h.z?`<details class="mehr"><summary>Alle weiteren Regeln: gross oder klein?</summary><dl>${h.z.map(([a,g,k])=>`<dt>${esc(a)}</dt>${g?`<dd><strong>Gross:</strong> ${esc(g)}</dd>`:''}${k?`<dd><strong>Klein:</strong> ${esc(k)}</dd>`:''}`).join('')}</dl></details>`:''}${h.p?`<details class="mehr"><summary>Fünf Proben: Ist das ein Nomen?</summary><dl>${h.p.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></details>`:''}<div class="reihe">${vorl}</div><details class="stimme nodruck"><summary>Stimme ändern</summary><select id="sw" aria-label="Stimme"></select><br><span class="klein">Bei Stimmen mit «online» schickt der Browser den Text zum Vorlesen an seinen Anbieter, zum Beispiel Microsoft oder Google.</span></details>${THEORIEQUELLEN[t]?`<section class="quellen"><h3>Quellen</h3><ul>${THEORIEQUELLEN[t].map(([k])=>{const [au,j,ti,re,u]=QUELLEN[k];return `<li>${esc(au)} (${esc(j)}). <i>${esc(ti)}</i>${esc(re)}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:''}</li>`}).join('')}</ul>${THEORIEQUELLEN[t].some(q=>q[1])?`<p>Verwendete Stellen: (${THEORIEQUELLEN[t].filter(q=>q[1]).map(([k,wo])=>esc(QUELLEN[k][5]+', '+wo)).join('; ')})</p>`:''}<p>Beispiele und Aufgaben sind eigens für diese Website erstellt.</p></section>`:''}</article>
   <aside><div class="hinw"><h2>Üben</h2><p>Du bekommst nach jeder Aufgabe eine Rückmeldung.</p><div class="reihe"><button class="voll" data-u="0">Runde 1: Grundregel</button><button data-u="1">Runde 2: gemischt</button>${u.length>20?'<button data-u="2">Runde 3: weitere Regeln</button>':''}</div></div>
   ${t in DIKTATE?`<div class="hinw"><h2>Wortdiktat</h2><p>Du hörst ein Wort und schreibst es auf. 12 Wörter, etwa 5 bis 10 Minuten.</p><button class="voll" id="dik">Wortdiktat starten</button></div>`:''}
-  <div class="hinw"><h2>Thementest</h2><p>${dauer(10)}. Kein Zeitlimit, keine Hilfen.</p><button class="voll" id="tst">Thementest starten</button>${r?`<p style="margin-top:14px">Erstes Ergebnis: ${r.f} %<br>Letztes Ergebnis: ${r.l} %, ${stufe(r.l)}</p>`:''}</div></aside></div></div></section>`);
+  <div class="hinw"><h2>Thementest</h2><p>${dauer(hole(t,n,'t').length)}. Kein Zeitlimit, keine Hilfen.</p><button class="voll" id="tst">Thementest starten</button>${r?`<p style="margin-top:14px">Erstes Ergebnis: ${r.f} %<br>Letztes Ergebnis: ${r.l} %, ${stufe(r.l)}</p>`:''}</div></aside></div></div></section>`);
   vorlKnopf(()=>[...h.r,...h.b,h.m,...(n==='e'?h.e:[]),...$$('.mehr[open] :is(dt,dd)').map(e=>e.textContent.replace(/([^.!?])$/,'$1.'))].join(' '));
   $$('[data-u]').forEach(b=>b.onclick=()=>runde(t,+b.dataset.u));$('#tst').onclick=()=>testen(t);
   if($('#dik'))$('#dik').onclick=()=>diktat(t);
 }
-const runde=(t,k,n=S.niv)=>neu('ueb',`${name(t)}, Runde ${k+1}`,hole(t,n,'u').filter(x=>Math.min(2,x.i/10|0)===k),{t,k});
-const testen=t=>neu('test',`Thementest ${name(t)}`,hole(t,S.niv,'t'),{t});
+const runde=(t,k,n=S.niv)=>neu('ueb',`${name(t)}, Runde ${k+1}`,hole(t,n,'u').filter(x=>Math.min(2,x.i/10|0)===k),{t,k,n});
+const testen=(t,n=S.niv)=>neu('test',`Thementest ${name(t)}`,hole(t,n,'t'),{t,n});
 
 /* ---------- Durchlauf (Übung, Test, Wiederholung) ---------- */
-function neu(art,titel,xs,z={}){S.lauf={art,titel,ids:mix(xs).map(x=>x.id),i:0,ant:[],n:S.niv,...z};sichern();lauf()}
+function neu(art,titel,xs,z={}){if(!xs.length)return;if(S.lauf&&!confirm('Du hast noch einen begonnenen Durchlauf. Möchtest du ihn verwerfen und einen neuen starten?'))return;S.lauf={art,titel,ids:mix(xs).map(x=>x.id),i:0,ant:[],n:S.niv,vers:0,akt:null,done:null,...z};sichern();lauf()}
 function lauf(){
   const L=S.lauf;if(!L)return start();
   if(L.ids.some(i=>!POOL[i])){S.lauf=null;sichern();return start()}
   if(L.i>=L.ids.length)return L.art==='test'?auswertung():uebEnde();
-  const x=POOL[L.ids[L.i]],test=L.art==='test';let vers=0;
+  const x=POOL[L.ids[L.i]],test=L.art==='test';if(L.art!=='rep')S.niv=L.n;L.vers=L.vers||0;if(!test&&!L.done&&L.ant[L.i]){if(L.ant[L.i][1])L.done=L.ant[L.i];else L.vers=1}if(L.done&&L.akt==null&&['w','l','s','d','f','k'].includes(x.f))L.akt=L.done[0];
   zeig(`<section class="band"><div class="w"><div class="auf"><h2>${esc(L.titel)}</h2><div class="erg klein"><span>Aufgabe ${L.i+1} von ${L.ids.length}</span><span>Niveau ${NIV[x.n]}</span></div><div class="bar" aria-hidden="true"><i style="width:${L.i/L.ids.length*100}%"></i></div>
   ${x.f==='z'?'':`<p class="klein" style="font-size:16px">${ANW[x.f]}</p>`}<form id="fo"><div id="box"></div><div id="rm" aria-live="polite"></div><div class="reihe"><button class="voll" id="ok">${test?(L.i===L.ids.length-1?'Test abschliessen':'Weiter'):'Prüfen'}</button>${x.f==='d'?'':vorl}<button type="button" id="aus">Unterbrechen</button></div></form></div></div></section>`);
-  const ok=$('#ok'),lese=feld(x,$('#box'),b=>ok.disabled=!b);
+  const ok=$('#ok'),lese=feld(x,$('#box'),b=>ok.disabled=!b,L.akt,v=>{L.akt=v;sichern()});
   vorlKnopf(()=>x.f==='d'?`${x.l}. ${x.q.replace('___',x.l)} ${x.l}.`:x.f==='o'?x.q.split('/').sort().join('. '):x.f==='z'?x.q+' '+paare(x.l).map(p=>p[0]).join('. '):frageText(x));
   $('#aus').onclick=()=>{location.hash==='#start'||!location.hash?start():location.hash='start'};
-  let fertig=false;
+  const hinweis=()=>{$('#rm').innerHTML=`<div class="rm"><p><strong>Noch nicht vollständig richtig.</strong> Versuch es nochmals.</p><p>${esc(teil(x,L.ant[L.i]?.[2]??bewertung(x,L.ant[L.i]?.[0]||'')))}</p><p>Tipp: ${esc(MERKMALE[x.t][x.m][1])}</p></div>`};
+  const feedback=()=>{const [a,g,p=bewertung(x,a)]=L.done,rm=$('#rm');
+    rm.innerHTML=`<div class="rm ${g?'g':'f'}"><p><strong>${g?'Richtig.':'Nicht vollständig richtig.'}</strong> ${esc(teil(x,p))} ${g?'':'Die Lösung ist:'}</p><p><strong>${esc(x.f==='f'?`${x.q.match(/\*(.+?)\*/)[1]} → ${x.l}`:g&&x.f==='o'?a:loesung(x))}</strong></p>${x.f==='k'&&x.l?`<p>Auch richtig: ${esc(x.l)}</p>`:''}<p>${esc(x.e)}</p></div>`;
+    const bx=$('#box');bx.inert=true;bx.className=g?'g':'f';bx.querySelectorAll('.opt button,.wort').forEach(b=>b.classList.toggle('ja',pruefe(x,b.dataset.v)));ok.disabled=false;ok.textContent=L.i===L.ids.length-1?'Abschliessen':'Nächste Aufgabe';ok.focus()};
+  const weiter=()=>{L.i++;L.vers=0;L.done=null;L.akt=null;sichern();lauf()};
+  if(L.done)feedback();else if(L.vers)hinweis();
   $('#fo').onsubmit=e=>{e.preventDefault();if(ok.disabled)return;
-    if(fertig){L.i++;sichern();return lauf()}
-    const a=lese(),g=pruefe(x,a);
-    if(test){L.ant.push([a,g]);L.i++;sichern();return lauf()}
-    vers++;const rm=$('#rm');
-    if(!g&&vers<2){L.ant[L.i]=[a,false];rm.innerHTML=`<div class="rm"><p><strong>Noch nicht richtig.</strong> Versuch es nochmals.</p><p>Tipp: ${esc(MERKMALE[x.t][x.m][1])}</p></div>`;return}
-    if(vers===1)L.ant[L.i]=[a,true];
-    fertig=true;merken(x,L.ant[L.i][1],L.art);sichern();
-    rm.innerHTML=`<div class="rm ${g?'g':'f'}"><p><strong>${g?'Richtig.':'Leider falsch.'}</strong> ${g?'':'Die Lösung ist:'}</p><p><strong>${esc(x.f==='f'?`${x.q.match(/\*(.+?)\*/)[1]} → ${x.l}`:loesung(x))}</strong></p>${x.f==='k'&&x.l?`<p>Auch richtig: ${esc(x.l)}</p>`:''}<p>${esc(x.e)}</p></div>`;
-    const bx=$('#box');bx.inert=true;bx.className=g?'g':'f';bx.querySelectorAll('.opt button,.wort').forEach(b=>b.classList.toggle('ja',pruefe(x,b.dataset.v)));ok.textContent=L.i===L.ids.length-1?'Abschliessen':'Nächste Aufgabe';ok.focus()};
+    if(L.done)return weiter();
+    const a=lese(),p=bewertung(x,a),g=p===1;
+    if(test){L.ant[L.i]=[a,g,p];return weiter()}
+    if(!L.vers){L.ant[L.i]=[a,g,p];if(!g){L.vers=1;merken(x,false,L.art);sichern();hinweis();return}}
+    else if(!L.ant[L.i])L.ant[L.i]=[a,false,p];
+    L.done=[a,g,p];merken(x,L.ant[L.i][1],L.art);sichern();feedback()};
 }
 /* Falsch gelöste Übungen kommen nach 1, 3 und 7 Tagen wieder */
 function merken(x,g,art){const r=S.rep[x.id],T=[1,3,7];
@@ -7135,49 +7175,49 @@ function uebEnde(){
   const L=S.lauf,g=L.ant.filter(a=>a[1]).length,f=L.ids.filter((_,i)=>!L.ant[i][1]);S.lauf=null;sichern();
   zeig(`<section class="band"><div class="w"><h1>${g} von ${L.ids.length} beim ersten Versuch richtig</h1><p>${f.length?'Die anderen Aufgaben kommen morgen unter «Wiederholen» nochmals.':'Du hast alles sofort richtig gelöst.'}</p>
   <div class="reihe">${f.length?'<button class="voll" id="nf">Nur die Fehler wiederholen</button>':''}${L.t?`${L.k<2&&hole(L.t,L.n,'u').length>(L.k+1)*10?`<button id="r2">Weiter mit Runde ${L.k+2}</button>`:''}<button id="tt">${/-r-/.test(L.ids[0])?'Theorietest':'Thementest'} machen</button><a class="btn" href="#thema-${slug(L.t)}" id="zt">Zur Theorie</a>`:''}<a class="btn" href="#start" id="zs">Aufhören</a></div></div></section>`);
-  if($('#nf'))$('#nf').onclick=()=>neu('ueb',L.titel.replace(/ \(Fehler\)$/,'')+' (Fehler)',f.map(i=>POOL[i]),{t:L.t,k:L.k});
-  if($('#r2'))$('#r2').onclick=()=>runde(L.t,L.k+1,L.n);if($('#tt'))$('#tt').onclick=()=>/-r-/.test(L.ids[0])?regeln(L.t):testen(L.t);
+  if($('#nf'))$('#nf').onclick=()=>neu('ueb',L.titel.replace(/ \(Fehler\)$/,'')+' (Fehler)',f.map(i=>POOL[i]),{t:L.t,k:L.k,n:L.n});
+  if($('#r2'))$('#r2').onclick=()=>runde(L.t,L.k+1,L.n);if($('#tt'))$('#tt').onclick=()=>/-r-/.test(L.ids[0])?regeln(L.t,L.n):testen(L.t,L.n);
   links();
 }
 /* Links auf die Adresse, die schon oben steht, lösen kein hashchange aus */
 const links=()=>$$('#app a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href')||(!location.hash&&a.getAttribute('href')==='#start'))route()}));
 function auswertung(){
-  const L=S.lauf,xs=L.ids.map((id,i)=>({...POOL[id],a:L.ant[i][0],g:L.ant[i][1]}));
+  const L=S.lauf,xs=L.ids.map((id,i)=>({...POOL[id],a:L.ant[i][0],g:L.ant[i][1],p:typeof L.ant[i][2]==='number'?Math.min(1,Math.max(0,L.ant[i][2])):bewertung(POOL[id],L.ant[i][0])}));
   const gr=(f)=>{const m=new Map;for(const x of xs){const k=f(x),v=m.get(k)||[];v.push(x);m.set(k,v)}return[...m]};
-  const pr=v=>Math.round(v.filter(x=>x.g).length/v.length*100),ges=pr(xs),rg=xs.filter(x=>x.g).length;
+  const sum=v=>v.reduce((a,x)=>a+x.p,0),pr=v=>Math.round(sum(v)/v.length*100),ges=pr(xs),rg=xs.filter(x=>x.g).length;
   const jeT=gr(x=>x.t).sort((a,b)=>ALLE.indexOf(a[0])-ALLE.indexOf(b[0])),jeM=gr(x=>x.t+'|'+x.m).map(([k,v])=>{const[t,m]=k.split('|');return{t,m,v,f:v.filter(x=>!x.g),p:pr(v)}});
   const gut=jeM.filter(o=>o.p>=70).sort((a,b)=>b.p-a.p||b.v.length-a.v.length)[0],sch=jeM.filter(o=>o.f.length).sort((a,b)=>b.f.length-a.f.length||a.p-b.p).slice(0,3);
   if(L.t){const k=`${L.t}-${L.n}`,r=S.res[k];S.res[k]={f:r?r.f:ges,l:ges,n:(r?.n||0)+1,m:sch.map(o=>o.m)}}
   const r=L.t&&S.res[`${L.t}-${L.n}`];S.lauf=null;sichern();
   const balk=(n,v)=>{const p=pr(v);return`<div class="erg"><span>${esc(n)}</span><span>${p} %, ${stufe(p)}</span></div><div class="bar" aria-hidden="true"><i style="width:${p}%"></i></div>`};
-  zeig(`<section class="held"><div class="w" style="display:block"><h1>${rg} von ${xs.length} Aufgaben richtig</h1><p>${esc(L.titel)}, Niveau ${NIV[L.n]}: ${ges} %, ${stufe(ges)}.${r&&r.n>1?` Beim ersten Mal waren es ${r.f} %.`:''}</p>
-  <p style="margin:0">${gut?`<strong>Das kannst du schon gut:</strong> ${esc(MERKMALE[gut.t][gut.m][0])} (${gut.v.length-gut.f.length} von ${gut.v.length} richtig).`:'<strong>Gut, dass du den Test ganz gemacht hast.</strong> Jetzt weisst du, wo du anfangen kannst.'}</p></div></section>
+  zeig(`<section class="held"><div class="w" style="display:block"><h1>${punkte(sum(xs))} von ${xs.length} Punkten</h1><p>${esc(L.titel)}, Niveau ${NIV[L.n]}: ${ges} %, ${stufe(ges)}.${r&&r.n>1?` Beim ersten Mal waren es ${r.f} %.`:''}</p>
+  <p style="margin:0">${gut?`<strong>Hier warst du im Test stark:</strong> ${esc(MERKMALE[gut.t][gut.m][0])} (${gut.v.length-gut.f.length} von ${gut.v.length} richtig).`:'<strong>Gut, dass du den Test ganz gemacht hast.</strong> Jetzt weisst du, wo du anfangen kannst.'}</p></div></section>
   <section class="band"><div class="w zwei"><div><h2>${sch.length?'Daran kannst du arbeiten':'Keine Fehler: Probier das nächste Thema'}</h2>
-  ${sch.map(o=>{const b=o.f[0];return`<div class="hinw"><h3>${esc(MERKMALE[o.t][o.m][0])}</h3><p>${o.f.length} von ${o.v.length} falsch. ${esc(MERKMALE[o.t][o.m][2])}</p><p>Beispiel aus deinem Test: ${luecke(frageText(b))}<br><span class="falsch">Deine Antwort:</span> ${esc(b.a)}<br><span class="richtig">Richtig:</span> ${esc(b.f==='f'?`${b.q.match(/\*(.+?)\*/)[1]} → ${b.l}`:loesung(b))}</p></div>`}).join('')}
+  ${sch.map(o=>{const b=o.f[0];return`<div class="hinw"><h3>${esc(MERKMALE[o.t][o.m][0])}</h3><p>${o.f.length} von ${o.v.length} nicht vollständig richtig. ${esc(MERKMALE[o.t][o.m][2])}</p><p>Beispiel aus deinem Test: ${luecke(frageText(b))}<br><span class="falsch">Deine Antwort:</span> ${esc(b.a)}<br><span class="richtig">Richtig:</span> ${esc(b.f==='f'?`${b.q.match(/\*(.+?)\*/)[1]} → ${b.l}`:loesung(b))}</p></div>`}).join('')}
   ${sch.length?`<h2>Dein Lernplan</h2><ol class="nodruck_">${[...new Set(sch.map(o=>o.t))].slice(0,3).flatMap(t=>[`<li><a href="#thema-${slug(t)}">Theorie zu ${esc(name(t))} lesen</a>, etwa 5 Minuten</li>`,...(/^Theorietest /.test(L.titel)?[]:[`<li><button data-lr="${t}">Runde 1 üben: ${esc(name(t))}</button> etwa 8 bis 15 Minuten</li>`])]).slice(0,3).join('')}</ol>`:''}</div>
   <div><h2>Ergebnis</h2>${(jeT.length>1?[...gr(x=>'r'+x.t[0]).map(([k,v])=>balk(RUBRIKEN[k[1]-1][0],v)),...jeT.map(([t,v])=>balk(t+' '+name(t),v))]:jeM.map(o=>balk(MERKMALE[o.t][o.m][0],o.v))).join('')}
   <p class="klein">Der Test hat nur ${xs.length} Aufgaben. Das Ergebnis ist ein Hinweis, keine Diagnose.</p>
   <div class="reihe nodruck"><button id="ko">Auswertung kopieren</button><button class="voll" id="pd">PDF mit Resultaten und Empfehlungen</button><a class="btn" href="#uebersicht">Meine Übersicht</a><a class="btn" href="#start">Alle Themen</a></div><p id="kom" role="status" class="klein"></p></div></div></section>
-  ${rg<xs.length?`<section class="band hell"><div class="w"><h2>Alle Fehler mit Lösung</h2><ol class="liste">${xs.filter(x=>!x.g).map(x=>`<li>${luecke(frageText(x))}<br><span class="falsch">Deine Antwort:</span> ${esc(x.a)}<br><span class="richtig">Richtig:</span> ${esc(x.f==='f'?`${x.q.match(/\*(.+?)\*/)[1]} → ${x.l}`:loesung(x))}<br><small>${esc(x.e)}</small></li>`).join('')}</ol></div></section>`:''}`);
+  ${rg<xs.length?`<section class="band hell"><div class="w"><h2>Nicht vollständig gelöste Aufgaben</h2><ol class="liste">${xs.filter(x=>!x.g).map(x=>`<li>${luecke(frageText(x))}<br><span class="falsch">Deine Antwort:</span> ${esc(x.a)}${x.f==='z'?' ('+esc(teil(x,x.p))+')':''}<br><span class="richtig">Richtig:</span> ${esc(x.f==='f'?`${x.q.match(/\*(.+?)\*/)[1]} → ${x.l}`:loesung(x))}<br><small>${esc(x.e)}</small></li>`).join('')}</ol></div></section>`:''}`);
   $$('[data-lr]').forEach(b=>b.onclick=()=>runde(b.dataset.lr,0,L.n));
   const loe=x=>x.f==='f'?`${x.q.match(/\*(.+?)\*/)[1]} wird zu ${x.l}`:loesung(x),pl=s=>s.replace(/___/g,'_____');
   $('#pd').onclick=()=>{const GR='.34 .36 .46',RO='.72 .07 .2',GN='.06 .42 .24',z=[
     ['Deutsch im Griff',{g:10,c:GR}],[`Auswertung: ${L.titel}`,{g:20,f:1,v:4}],
     [`Niveau ${NIV[L.n]}, ${new Date().toLocaleDateString('de-CH',{day:'numeric',month:'long',year:'numeric'})}`,{c:GR,v:2}],
-    [`${rg} von ${xs.length} Aufgaben richtig: ${ges} %, ${stufe(ges)}`,{g:14,f:1,v:12}],['',{bal:ges,v:6}]];
-    if(gut)z.push([`Das kannst du schon gut: ${MERKMALE[gut.t][gut.m][0]} (${gut.v.length-gut.f.length} von ${gut.v.length} richtig).`,{v:4}]);
+    [`${punkte(sum(xs))} von ${xs.length} Punkten: ${ges} %, ${stufe(ges)}`,{g:14,f:1,v:12}],['',{bal:ges,v:6}]];
+    if(gut)z.push([`Hier warst du im Test stark: ${MERKMALE[gut.t][gut.m][0]} (${gut.v.length-gut.f.length} von ${gut.v.length} richtig).`,{v:4}]);
     z.push(['Resultate',{g:15,f:1,v:18,h:40}]);
-    for(const [n,v] of jeT.length>1?jeT.map(([t,v])=>[t+' '+name(t),v]):jeM.map(o=>[MERKMALE[o.t][o.m][0],o.v]))z.push([`${n}: ${v.filter(x=>x.g).length} von ${v.length} richtig (${pr(v)} %)`,{v:5,h:12}],['',{bal:pr(v),v:3}]);
+    for(const [n,v] of jeT.length>1?jeT.map(([t,v])=>[t+' '+name(t),v]):jeM.map(o=>[MERKMALE[o.t][o.m][0],o.v]))z.push([`${n}: ${punkte(sum(v))} von ${v.length} Punkten (${pr(v)} %)`,{v:5,h:12}],['',{bal:pr(v),v:3}]);
     z.push(['Empfehlungen',{g:15,f:1,v:18,h:50}]);
     if(!sch.length)z.push(['Du hast alles richtig gelöst. Probier das nächste Thema.']);
-    sch.forEach((o,i)=>z.push([`${i+1}. ${MERKMALE[o.t][o.m][0]}${jeT.length>1?` (${o.t} ${name(o.t)})`:''}`,{f:1,g:11.5,v:8,h:30}],[`${o.f.length} von ${o.v.length} falsch. ${MERKMALE[o.t][o.m][2]}`,{e:14}],[`Frage dich: ${MERKMALE[o.t][o.m][1]}`,{e:14}]));
+    sch.forEach((o,i)=>z.push([`${i+1}. ${MERKMALE[o.t][o.m][0]}${jeT.length>1?` (${o.t} ${name(o.t)})`:''}`,{f:1,g:11.5,v:8,h:30}],[`${o.f.length} von ${o.v.length} nicht vollständig richtig. ${MERKMALE[o.t][o.m][2]}`,{e:14}],[`Frage dich: ${MERKMALE[o.t][o.m][1]}`,{e:14}]));
     if(sch.length)z.push(['So gehst du vor',{f:1,g:11.5,v:12,h:30}],...[...new Set(sch.map(o=>o.t))].map(t=>[`• ${t} ${name(t)}: Theorie lesen, danach Runde 1 üben und den Thementest nochmals machen.`,{e:14,v:2}]));
     const fe=xs.filter(x=>!x.g);
-    if(fe.length)z.push(['Alle Fehler mit Lösung',{g:15,f:1,v:18,h:60}]);
-    fe.forEach((x,i)=>z.push([`${i+1}. ${pl(frageText(x))}`,{f:1,v:8,h:45}],[`Deine Antwort: ${x.a}`,{e:14,c:RO}],[`Richtig: ${loe(x)}`,{e:14,c:GN}],[x.e,{e:14,c:GR}]));
+    if(fe.length)z.push(['Nicht vollständig gelöste Aufgaben',{g:15,f:1,v:18,h:60}]);
+    fe.forEach((x,i)=>z.push([`${i+1}. ${pl(frageText(x))}`,{f:1,v:8,h:45}],[`Deine Antwort: ${x.a} ${teil(x,x.p)}`,{e:14,c:RO}],[`Richtig: ${loe(x)}`,{e:14,c:GN}],[x.e,{e:14,c:GR}]));
     z.push([`Der Test hat nur ${xs.length} Aufgaben. Das Ergebnis ist ein Hinweis, keine Diagnose.`,{g:9,c:GR,v:16}]);
     ladePdf(z,'auswertung-deutsch.pdf',$('#kom'))};
-  $('#ko').onclick=()=>kopiere([`${L.titel}, Niveau ${NIV[L.n]}`,`${rg} von ${xs.length} richtig (${ges} %, ${stufe(ges)})`,...sch.map(o=>`Üben: ${MERKMALE[o.t][o.m][0]}. ${MERKMALE[o.t][o.m][2]}`)].join('\n'),$('#kom'));
+  $('#ko').onclick=()=>kopiere([`${L.titel}, Niveau ${NIV[L.n]}`,`${punkte(sum(xs))} von ${xs.length} Punkten (${ges} %, ${stufe(ges)})`,...sch.map(o=>`Üben: ${MERKMALE[o.t][o.m][0]}. ${MERKMALE[o.t][o.m][2]}`)].join('\n'),$('#kom'));
   links();
 }
 const kopiere=(t,m)=>{try{navigator.clipboard.writeText(t).then(()=>m.textContent='Kopiert.',()=>m.textContent='Kopieren hat nicht geklappt.')}catch{m.textContent='Kopieren hat nicht geklappt.'}};
@@ -7189,10 +7229,10 @@ function uebersicht(){
   const zeile=(t,n)=>{const r=S.res[`${t}-${n}`];return`<div class="ueb"><div class="erg"><span>${t} ${esc(name(t))}</span><span>${r?`${r.l} %, ${stufe(r.l)}`:'noch nicht getestet'}</span></div>${r?`<div class="bar" aria-hidden="true"><i style="width:${r.l}%"></i></div><p class="klein">${r.n>1?`${r.n} Tests, erstes Ergebnis ${r.f} %, letztes ${r.l} %`:'1 Test'}</p>`:''}</div>`};
   zeig(`<section class="band"><div class="w"><h1>Meine Übersicht</h1><p>Stand: ${new Date().toLocaleDateString('de-CH',{day:'numeric',month:'long',year:'numeric'})}. ${alle.length?'Hier siehst du dein letztes Ergebnis pro Thema.':'Du hast noch keinen Thementest abgeschlossen. Danach erscheinen hier deine Ergebnisse.'}</p>
   <div class="reihe nodruck" style="margin-bottom:28px">${alle.length?(rahmen?'<span class="klein">In dieser Vorschau ist Drucken gesperrt. Auf der veröffentlichten Website steht hier der Knopf für das PDF.</span>':'<button class="voll" id="ud">Drucken oder als PDF speichern</button>'):''}<a class="btn" href="#selbsttest">Testen</a></div>
-  ${alle.length&&(gut.length||rep||!ueb.length)?`<div class="hinw">${gut.length?`<p><strong>Das sitzt:</strong> ${gut.map(wo).join('; ')}</p>`:''}${ueb.length?'':'<p>In allen getesteten Themen bist du sicher.</p>'}${rep?`<p><strong>Zum Wiederholen vorgemerkt:</strong> ${rep} ${rep===1?'Aufgabe':'Aufgaben'}</p>`:''}</div>`:''}
+  ${alle.length&&(gut.length||rep||!ueb.length)?`<div class="hinw">${gut.length?`<p><strong>Sehr gute Testergebnisse:</strong> ${gut.map(wo).join('; ')}</p>`:''}${ueb.length?'':'<p>In allen getesteten Themen hast du ein sehr gutes Testergebnis.</p>'}${rep?`<p><strong>Zum Wiederholen vorgemerkt:</strong> ${rep} ${rep===1?'Aufgabe':'Aufgaben'}</p>`:''}</div>`:''}
   ${ueb.length?`<h2>Meine Empfehlungen</h2>${ueb.map((o,i)=>`<div class="hinw"><h3>${i+1}. ${wo(o)}: ${o.l} %</h3>${o.m?.length?`<p>Achte besonders auf:</p><ul>${o.m.map(m=>`<li><strong>${esc(MERKMALE[o.t][m][0])}:</strong> ${esc(MERKMALE[o.t][m][2])}</li>`).join('')}</ul>`:`<p>Merktrick: ${esc(THEORIE[o.t].m)}</p>`}<p><strong>So gehst du vor:</strong> <a href="#thema-${slug(o.t)}">Theorie lesen</a>, danach ${o.l<70?'Runde 1 (Grundregel)':'Runde 2 (gemischt)'} üben und den Thementest nochmals machen.</p></div>`).join('')}`:''}
   ${zeigN.map(n=>`<h2 style="margin-top:32px">Niveau ${NIV[n]}: ${hat(n).length} von ${da_.length} Themen getestet</h2>${RUBRIKEN.map(([rn],i)=>rubThemen(i+1).length?`<h3 style="margin-top:22px">${i+1}. ${esc(rn)}</h3>${rubThemen(i+1).map(t=>zeile(t,n)).join('')}`:'').join('')}`).join('')}
-  <p class="klein" style="margin-top:24px">Gezählt werden die Thementests zu einzelnen Themen, nicht die Rubriktests und Theorietests. Ein Test hat nur 10 Aufgaben. Das Ergebnis ist ein Hinweis, keine Diagnose.</p></div></section>`);
+  <p class="klein" style="margin-top:24px">Gezählt werden die Thementests zu einzelnen Themen, nicht die Rubriktests und Theorietests. Ein Thementest hat meist 10 Aufgaben und verwendet beim Wiederholen dieselben Aufgaben. Das Ergebnis ist ein Hinweis, keine Diagnose.</p></div></section>`);
   if($('#ud'))$('#ud').onclick=()=>print();
 }
 function wiederholen(){const f=faellig(),n=Object.keys(S.rep).length;
@@ -7201,7 +7241,7 @@ function wiederholen(){const f=faellig(),n=Object.keys(S.rep).length;
 function auftrag(n,ts){
   if(S.niv!==n){S.niv=n;sichern()}
   zeig(`<section class="band"><div class="w"><h1>Dein Auftrag</h1><p>Niveau ${NIV[n]}. Übe zuerst und mache danach den Thementest.</p>${ts.map(t=>`<div class="hinw"><h2>${esc(name(t))}</h2><div class="reihe"><a class="btn" href="#thema-${slug(t)}">Theorie</a><button data-r1="${t}">Üben</button><button class="voll" data-t1="${t}">Thementest</button><span>${stand(t)==='neu'?'Noch kein Test':'Letztes Ergebnis: '+stand(t)}</span></div></div>`).join('')}</div></section>`);
-  $$('[data-r1]').forEach(b=>b.onclick=()=>runde(b.dataset.r1,0));$$('[data-t1]').forEach(b=>b.onclick=()=>testen(b.dataset.t1))}
+  $$('[data-r1]').forEach(b=>b.onclick=()=>runde(b.dataset.r1,0,n));$$('[data-t1]').forEach(b=>b.onclick=()=>testen(b.dataset.t1,n))}
 function lehrperson(){
   const url=!rahmen&&/^http/.test(location.protocol)?location.href.split('#')[0]:'';
   zeig(`<section class="band"><div class="w"><h1>Auftrag für die Klasse</h1><p>Wähle Themen und Niveau. Die Lernenden öffnen den Link oder den QR-Code. Die Website ist anonym: Sie übermittelt keine Ergebnisse, und du siehst nicht, wer den Auftrag gelöst hat.</p><div class="zwei"><div><h2>Themen</h2>${RUBRIKEN.map(([rn],i)=>`<h3 style="margin:18px 0 6px">${i+1}. ${esc(rn)}</h3>${rubThemen(i+1).map(t=>`<label class="ck"><input type="checkbox" id="lt${slug(t)}" value="${t}">${t} ${esc(name(t))}</label>`).join('')}`).join('')}
@@ -7217,15 +7257,14 @@ function lehrperson(){
 
 /* ---------- Lernstand sichern, laden, löschen ---------- */
 function fuss(){
-  $('#stand').innerHTML=(rahmen?'':'<button id="sp">Lernstand speichern</button>')+'<button id="la">Lernstand laden</button><input type="file" id="dat" accept=".json" hidden><button id="lo">Lernstand löschen</button>';
+  $('#stand').innerHTML=(rahmen?'':'<button id="sp">Lernstand speichern</button>')+'<button id="la">Lernstand laden</button><input type="file" id="dat" accept=".json" hidden><button id="lo">Lernstand löschen</button><button id="gw">Gerät wechseln</button>';
   const m=$('#standmsg');let sicher=false;
-  if($('#sp'))$('#sp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='lernstand-deutsch.json';a.click();m.textContent='Lade diese Datei auf dem anderen Gerät mit «Lernstand laden».'};
+  if($('#sp'))$('#sp').onclick=()=>{const a=document.createElement('a');const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.href=u;a.download='lernstand-deutsch.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);m.textContent='Lade diese Datei auf dem anderen Gerät mit «Lernstand laden».'};
   $('#la').onclick=()=>$('#dat').click();
-  $('#dat').onchange=async e=>{try{const d=umzug(JSON.parse(await e.target.files[0].text()));if(d.v!==2||typeof d.res!=='object'||typeof d.rep!=='object')throw 0;
-      const res={},rep={},z=v=>Math.max(0,Math.min(100,Math.round(+v)||0));
-      for(const k in d.res)if(/^\d\.\d+-[be]$/.test(k)){const t=k.slice(0,-2),m=d.res[k].m;res[k]={f:z(d.res[k].f),l:z(d.res[k].l),n:z(d.res[k].n),m:Array.isArray(m)?m.filter(x=>typeof x==='string'&&MERKMALE[t]&&Object.hasOwn(MERKMALE[t],x)).slice(0,3):[]}}
-      for(const k in d.rep)if(POOL[k])rep[k]={s:Math.min(2,z(d.rep[k].s)),d:+d.rep[k].d||0};
-      S={...NEU(),niv:d.niv==='e'?'e':'b',ger:S.ger,res,rep};sichern();route();m.textContent='Lernstand geladen.'}catch{m.textContent='Diese Datei konnte nicht gelesen werden.'}e.target.value=''};
+  $('#dat').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const d=umzug(JSON.parse(await f.text()));if(d.v!==2||!d.res||!d.rep||typeof d.res!=='object'||typeof d.rep!=='object')throw 0;
+      if(!confirm('Möchtest du den aktuellen Lernstand durch die Datei ersetzen?'))return;
+      S=sauber(d,S.ger);sichern();if(S.lauf)lauf();else route();m.textContent='Lernstand geladen.'}catch{m.textContent='Diese Datei konnte nicht gelesen werden.'}finally{e.target.value=''}};
+  $('#gw').onclick=()=>{S.ger=null;sichern();geraet();$('#geraet').scrollIntoView()};
   $('#lo').onclick=e=>{if(!sicher){sicher=true;e.target.textContent='Wirklich löschen?';setTimeout(()=>{sicher=false;e.target.textContent='Lernstand löschen'},4000);return}
     S=NEU();try{localStorage.removeItem(KEY)}catch{}try{sessionStorage.removeItem(KEY)}catch{}route();m.textContent='Lernstand gelöscht.'};
 }
