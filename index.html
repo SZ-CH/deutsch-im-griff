@@ -42,7 +42,7 @@ main{min-height:60vh}
 .blatt i{font-style:normal;color:#c8102e;font-weight:700;position:relative}.blatt s{text-decoration-color:#c8102e;text-decoration-thickness:3px}.blatt p{margin:0;font-size:inherit}
 .band{padding-block:clamp(28px,4vw,52px)}.hell{background:var(--soft)}
 .rub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}.rub>section{border-top:3px solid var(--ink);padding:14px 0 30px}
-.th{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);padding:6px 0}.th b{font-weight:600;flex:1;min-width:min-content}a.th{color:var(--blau)}a.th:hover b{text-decoration:underline}.th.leer{color:var(--mut)}.th.leer b{font-weight:400}
+.th{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);padding:6px 0}.sig,.legende span{display:inline-flex;align-items:center;gap:8px}.sig{white-space:nowrap}.sig svg,.legende svg{flex:none}.legende{display:flex;flex-wrap:wrap;gap:6px 24px;max-width:none}.th b{font-weight:600;flex:1;min-width:min-content}a.th{color:var(--blau)}a.th:hover b{text-decoration:underline}.th.leer{color:var(--mut)}.th.leer b{font-weight:400}
 .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--blau)}
 .erg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-weight:650}
 .hinw{background:var(--soft);padding:16px 18px;border-radius:8px;margin-bottom:18px}.hinw p:last-child{margin:0}
@@ -67,7 +67,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.4, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.5, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -6960,6 +6960,7 @@ const zeig=(h,fokus=true)=>{halt();app.innerHTML=h;kopf();if(fokus){scrollTo(0,0
 const kopf=()=>{$$('[data-niv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.niv===S.niv))};
 const erg=t=>S.res[`${t}-${S.niv}`];
 const stand=t=>{const r=erg(t);return r?`${r.l} %`:'neu'};
+const signet=(ja,text=true)=>`<svg width="22" height="22" viewBox="0 0 22 22" ${text?`role="img" aria-label="${ja?'Thementest gelöst':'Thementest noch nicht gelöst'}"`:'aria-hidden="true"'}><circle cx="11" cy="11" r="9.5" fill="${ja?'var(--blau)':'none'}" stroke="${ja?'var(--blau)':'var(--mut)'}" stroke-width="1.5"/>${ja?'<path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="var(--auf)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>`;
 const dauer=n=>`${n} Aufgaben, etwa ${Math.max(1,Math.round(n/2))} bis ${n} Minuten`;
 const rubThemen=r=>themen(r).filter(da);
 
@@ -6971,8 +6972,8 @@ function start(){
   ${S.ger?'':`<section class="band hell"><div class="w"><h2>Welches Gerät benutzt du?</h2><p>Auf deinem eigenen Gerät speichern wir deinen Lernstand im Browser. Auf einem gemeinsamen Gerät wird er beim Schliessen gelöscht.</p><div class="reihe"><button class="voll" data-ger="eigen">Eigenes Gerät</button><button data-ger="geteilt">Gemeinsames Gerät</button></div></div></section>`}
   <section class="band" id="themen-liste"><div class="w"><h2>Themen auf Niveau ${NIV[S.niv]}</h2><p>Du kannst das Niveau oben jederzeit wechseln. ${S.niv==='b'?'Basis hat kurze Sätze und eine Schwierigkeit pro Aufgabe.':'Erweitert hat längere Sätze und mehr Ausnahmen.'}</p>
   <div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">Weisst du schon, was du üben musst?</h3><p>Finde es mit einem Rubriktest oder einem Thementest heraus.</p></div><div class="reihe"><a class="btn voll" href="#selbsttest">Testen</a><a class="btn" href="#uebersicht">Meine Übersicht</a></div></div>
-  <p>Rechts neben jedem Thema steht dein letztes Ergebnis im Thementest. 80 % heisst: 8 von 10 Aufgaben waren richtig. Rubriktests und Theorietests zählen hier nicht.</p>
-  <div class="rub">${RUBRIKEN.map(([n],i)=>{const r=i+1,v=rubThemen(r);return`<section><h3>${r}. ${esc(n)}</h3>${themen(r).map(t=>da(t)?`<a class="th" href="#thema-${slug(t)}"><b>${t} ${esc(name(t))}</b><span class="klein" style="text-align:right;flex:0 1000 auto">${erg(t)?`Thementest: ${stand(t).replace(' ','\u00a0')}`:'noch kein Thementest'}</span></a>`:`<div class="th leer"><b>${t} ${esc(name(t))}</b><span class="klein">folgt</span></div>`).join('')}
+  <p class="legende"><span>${signet(true,false)} Thementest gelöst, mit letztem Ergebnis</span><span>${signet(false,false)} Thementest noch nicht gelöst</span></p>
+  <div class="rub">${RUBRIKEN.map(([n],i)=>{const r=i+1,v=rubThemen(r);return`<section><h3>${r}. ${esc(n)}</h3>${themen(r).map(t=>da(t)?`<a class="th" href="#thema-${slug(t)}"><b>${t} ${esc(name(t))}</b><span class="sig klein">${erg(t)?stand(t).replace(' ','\u00a0'):''}${signet(erg(t))}</span></a>`:`<div class="th leer"><b>${t} ${esc(name(t))}</b><span class="klein">folgt</span></div>`).join('')}
   ${v.length>1?`<p style="margin:14px 0 0"><button data-rub="${r}">Rubriktest starten</button> <small>${dauer(v.length*3)}${v.length<themen(r).length?`, vorerst nur ${v.join(', ')}`:''}</small></p>`:''}</section>`}).join('')}</div></div></section>`);
   if(l)$('#weiter').onclick=()=>lauf();else $('#zuth').onclick=e=>{e.preventDefault();$('#themen-liste').scrollIntoView()};
   $$('[data-ger]').forEach(b=>b.onclick=()=>{S.ger=b.dataset.ger;sichern();start()});
