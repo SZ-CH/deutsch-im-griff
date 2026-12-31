@@ -30,9 +30,9 @@ header{border-bottom:1px solid var(--line)}header .w{display:flex;flex-wrap:wrap
 header a{color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}header .logo{font-weight:700;font-size:20px;margin-right:auto}
 .niv{display:inline-flex;border:2px solid var(--blau);border-radius:8px;overflow:hidden}.niv button{border:0;border-radius:0;padding:6px 14px;min-height:44px}.niv [aria-pressed=true]{background:var(--blau);color:var(--auf)}
 main{min-height:60vh}
-@media(max-width:900px){.niv{order:1}header .w::after{content:'';order:1;flex-basis:100%}header a:not(.logo){order:2}}@media(max-width:600px){header .w{gap:2px 12px}header .logo{font-size:18px}.niv button{padding:6px 9px;font-size:15px}header a:not(.logo){font-size:15px}}@media(max-width:480px){header .w{column-gap:8px;justify-content:space-between}header a:not(.logo){font-size:14px}header a span{display:none}}@media(max-width:390px){header .w{column-gap:6px}header a:not(.logo){font-size:13px}}@media(max-width:350px){header .w{justify-content:flex-start;column-gap:14px}header a:not(.logo){font-size:15px}}
+@media(max-width:900px){.niv{order:1}header .w::after{content:'';order:1;flex-basis:100%}header a:not(.logo){order:2}}@media(max-width:600px){header .w{gap:2px 12px}header .logo{font-size:18px}.niv button{padding:6px 9px;font-size:15px}header a:not(.logo){font-size:15px}}@media(max-width:480px){header .w{column-gap:8px;justify-content:space-between}header a:not(.logo){font-size:14px}}@media(max-width:390px){header .w{column-gap:6px}header a:not(.logo){font-size:13px}}@media(max-width:350px){header .w{justify-content:flex-start;column-gap:14px}header a:not(.logo){font-size:15px}}
 </style>
-<header><div class="w"><a class="logo" href="#start">Deutsch im Griff</a><a href="#selbsttest">Testen</a><a href="#ueben">Üben</a><a href="#wiederholen">Wiederholen</a><a href="#theorie">Theorie</a><a href="#lehrperson" aria-label="Für Lehrpersonen"><span>Für&nbsp;</span>Lehrpersonen</a>
+<header><div class="w"><a class="logo" href="#start">Deutsch im Griff</a><a href="#selbsttest">Testen</a><a href="#ueben">Üben</a><a href="#wiederholen">Wiederholen</a><a href="#theorie">Theorie</a><a href="#lehrperson">Lehrpersonen</a>
 <div class="niv" role="group" aria-label="Niveau"><button data-niv="b" title="EBA">Basis</button><button data-niv="e" title="EFZ">Erweitert</button></div></div></header>
 <section id="geraet" class="band hell" hidden></section>
 <main id="app"></main>
@@ -80,7 +80,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser. Bei Online-Vorlesestimmen kann der vorgelesene Text an den Anbieter der Stimme übermittelt werden.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.13, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.14, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
