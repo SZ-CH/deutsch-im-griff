@@ -42,9 +42,9 @@ main{min-height:60vh}
 .blatt i{font-style:normal;color:#c8102e;font-weight:700;position:relative}.blatt s{text-decoration-color:#c8102e;text-decoration-thickness:3px}.blatt p{margin:0;font-size:inherit}
 .band{padding-block:clamp(28px,4vw,52px)}.hell{background:var(--soft)}
 .rub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}.rub>section{border-top:3px solid var(--ink);padding:14px 0 30px}
-.th{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);padding:6px 0}.th b{font-weight:600;flex:1}a.th{color:var(--blau)}a.th:hover b{text-decoration:underline}.th.leer{color:var(--mut)}.th.leer b{font-weight:400}
+.th{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);padding:6px 0}.th b{font-weight:600;flex:1;min-width:min-content}a.th{color:var(--blau)}a.th:hover b{text-decoration:underline}.th.leer{color:var(--mut)}.th.leer b{font-weight:400}
 .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--blau)}
-.erg{display:flex;justify-content:space-between;gap:12px;font-weight:650}
+.erg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-weight:650}
 .hinw{background:var(--soft);padding:16px 18px;border-radius:8px;margin-bottom:18px}.hinw p:last-child{margin:0}
 .zwei{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:44px}
 .falsch{color:var(--rot);font-weight:650}.richtig{color:var(--gut);font-weight:650}
@@ -67,7 +67,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.3, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.4, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -929,6 +929,378 @@ const THEORIEQUELLEN = {
   "6.4": [["eu", ""], ["id", ""], ["km", ""]],
   "6.5": [["qu", ""], ["wy", ""]],
   "6.6": [["bu", ""], ["km", "S. 11"], ["bb", ""]],
+};
+
+/* Fragen zur Theorie, 6 pro Thema: Zeilen 1 bis 5 für beide Niveaus, Zeile 6 nur für Erweitert. */
+const THEORIEFRAGEN = {
+"1.1": `
+w|dk|Wann verdoppelst du den Konsonanten?|nach einem kurzen, betonten Vokal/nach einem langen Vokal/immer am Wortende|Ist der Vokal kurz und folgt nur ein Konsonant, verdoppelst du ihn: Hammer, rennen.
+w|ck|Was schreibst du in deutschen Wörtern statt kk?|ck/gk/ch|Statt kk schreibst du ck: Jacke, Zucker.
+w|tz|Was schreibst du in deutschen Wörtern statt zz?|tz/ts/z|Statt zz schreibst du tz: Katze, Platz.
+w|dk|Nach dem kurzen Vokal folgen zwei verschiedene Konsonanten, zum Beispiel l und f. Was gilt?|Du verdoppelst nicht./Du verdoppelst den ersten./Du verdoppelst den zweiten.|Hilfe, Holz, krank: Es stehen schon zwei Konsonanten da.
+w|nk|Nach welchen Buchstaben steht nie tz und nie ck?|nach l, m, n und r/nach a, e und i/nach b, d und g|Holz, Bank, Arzt: Nach l, m, n und r steht nur z oder k.
+w|en|Wann verdoppelst du den letzten Konsonanten bei -in und -nis?|erst in der Mehrzahl/immer/nie|Köchin, Köchinnen; Ergebnis, Ergebnisse.
+`,
+"1.2": `
+w|ie|Wie schreibst du das lange i in deutschen Wörtern meistens?|ie/ih/ii|Meist schreibst du ie: Miete, spielen. Nur die Pronomen ihm, ihn, ihr und ihnen haben ih.
+w|dh|Vor welchen Buchstaben steht oft ein Dehnungs-h?|vor l, m, n und r/vor b, d und g/vor f, s und t|Zahl, nehmen, Lohn, fahren: Das h steht vor l, m, n oder r.
+w|vv|Welche drei Vokale kommen in deutschen Wörtern doppelt vor?|a, e und o/i, u und e/a, i und u|Haar, Meer, Boot: aa, ee und oo gibt es, ii und uu nicht.
+w|ih|Welche Wörter schreibst du mit ih?|ihm, ihn, ihr und ihnen/Miete, spielen und viel/dir, mir und wir|Nur diese Pronomen und ihre Formen haben ih.
+w|dh|Wie hilft dir ein verwandtes Wort beim Dehnungs-h?|Das h bleibt meist in der Wortfamilie./Das h fällt in verwandten Wörtern weg./Das h wird in verwandten Wörtern zu ie.|Fahren, Fahrer, Erfahrung: Das h bleibt.
+w|fi|Welche Regel gilt für Verben auf -ieren?|Sie haben immer ie./Sie haben nur ein i./Sie haben immer ih.|Reparieren, telefonieren, informieren: immer mit ie.
+`,
+"1.3": `
+w|vl|Wie findest du heraus, ob am Wortende d oder t steht?|Ich verlängere das Wort./Ich zähle die Silben./Ich spreche das Wort leiser.|Der Hund, die Hunde: In der längeren Form hörst du das d.
+w|ae|Wann schreibst du ä statt e?|wenn es ein verwandtes Wort mit a gibt/wenn der Vokal lang ist/wenn das Wort kurz ist|Hände kommt von Hand. Darum schreibst du ä.
+w|au|Wann schreibst du äu statt eu?|wenn es ein verwandtes Wort mit au gibt/wenn das Wort in der Einzahl steht/wenn danach ein Doppelkonsonant folgt|Häuser kommt von Haus. Darum schreibst du äu.
+w|fv|Mit welchem Buchstaben schreibst du die Vorsilben ver- und vor-?|mit v/mit f/mit w|Verkaufen, vorlesen: ver- und vor- haben immer ein v.
+w|vl|Schreibst du «Berg» mit g oder mit k? Welches Wort beweist es dir?|Berge/Werk/bergab|In der Mehrzahl «Berge» hörst du das g deutlich.
+w|en|Wann schreibst du end- mit d?|wenn das Wort zu «Ende» gehört/wenn das Wort ein Verb ist/wenn die Silbe unbetont ist|Endgültig und Endspurt gehören zu «Ende». Die Vorsilbe ent- hat ein t: entscheiden.
+`,
+"1.4": `
+w|nv|Wann schreibst du ein Verb gross?|wenn du es als Nomen brauchst/wenn es am Schluss steht/wenn es sehr wichtig ist|Beim Arbeiten höre ich Musik: «Arbeiten» ist hier ein Nomen.
+w|ho|Welche Wörter schreibst du im Brief als höfliche Anrede gross?|Sie, Ihnen, Ihr/sich, uns, wir/er, ihm, sein|Die höfliche Anrede schreibst du gross: Ich danke Ihnen.
+w|sa|Wie schreibst du das erste Wort eines Satzes?|immer gross/nur gross, wenn es ein Nomen ist/immer klein|Am Satzanfang schreibst du jedes Wort gross.
+w|no|Wie funktioniert die Artikelprobe?|Passt «der», «die», «das» oder «ein» vor das Wort, schreibst du es gross./Passt «sehr» vor das Wort, schreibst du es gross./Passt «ich» vor das Wort, schreibst du es gross.|Das Haus, ein Problem: Der Artikel passt, also gross.
+w|nv|Warum schreibst du nach «beim», «zum» und «vom» ein Verb gross?|In diesen Wörtern steckt der Artikel «dem»./Diese Wörter stehen immer am Satzanfang./Nach diesen Wörtern folgt immer ein Name.|Beim Arbeiten heisst «bei dem Arbeiten».
+w|na|Ein Adjektiv bezieht sich auf ein Nomen in der Nähe. Wie schreibst du es?|klein/immer gross/gross, wenn ein Artikel davor steht|Von den zwei Offerten ist die günstigere besser: «günstigere» gehört zu «Offerte».
+`,
+"1.5": `
+w|nn|Wie schreibst du zusammengesetzte Nomen?|als ein Wort/immer als zwei Wörter/immer mit Bindestrich|Schulhaus, Arbeitszeit: Du schreibst sie zusammen.
+w|se|Welche Regel gilt für Verbindungen mit «sein»?|Du schreibst sie immer getrennt./Du schreibst sie immer zusammen./Du schreibst sie mit Bindestrich.|Da sein, vorbei sein: immer getrennt.
+w|tv|Wie schreibst du trennbare Verben wie «aufstehen» in der Grundform?|zusammen/getrennt/mit Bindestrich|Aufstehen, mitnehmen: In der Grundform schreibst du sie zusammen.
+w|vv|Wie schreibst du «einkaufen gehen» und «schwimmen gehen»?|getrennt/zusammen/mit Bindestrich|Zwei Verben hintereinander schreibst du meist getrennt.
+w|tv|Du sprichst ein Verb laut aus und betonst nur den ersten Teil. Was bedeutet das meist?|Du schreibst es zusammen./Du schreibst es getrennt./Du schreibst es gross.|Mitkommen: Betont ist nur «mit». Darum schreibst du zusammen.
+w|zu|Wo steht «zu» bei trennbaren Verben?|in der Mitte des Verbs/als eigenes Wort nach dem Verb/am Anfang des Satzes|Ich versuche, dich anzurufen: «zu» steht zwischen «an» und «rufen».
+`,
+"1.6": `
+w|da|Welche Probe hilft dir bei «das» und «dass»?|die Probe mit «dieses» und «welches»/die Probe mit «wer» und «was»/die Probe mit «ein» und «eine»|Passt «dieses» oder «welches», schreibst du «das». Sonst schreibst du «dass».
+w|da|Was macht das Wort «dass» im Satz?|Es leitet einen Nebensatz ein./Es begleitet ein Nomen./Es ersetzt ein Nomen.|Ich weiss, dass du kommst: «dass» leitet den Nebensatz ein.
+w|re|Du kannst «welches» einsetzen. Wie schreibst du das Wort?|das/dass/beides ist richtig|Das Paket, das (welches) heute kommt: Du schreibst «das».
+w|da|Nach welchen Verben steht oft «dass»?|wissen, glauben, hoffen/gehen, laufen, fahren/kochen, putzen, waschen|Ich weiss, dass … Ich glaube, dass … Ich hoffe, dass …
+w|da|Weder «dieses» noch «welches» passt. Wie schreibst du das Wort?|dass/das/beides ist richtig|Ich glaube, dass er recht hat: Hier passt kein «dieses» und kein «welches».
+w|da|Was nennt ein dass-Satz oft nach dem Wort «so»?|die Folge/den Ort/die Uhrzeit|Es war so laut, dass ich nichts verstand. Der dass-Satz nennt die Folge.
+`,
+"1.7": `
+w|ze|Womit hat «seit» mit t zu tun?|mit der Zeit/mit dem Verb «sein»/mit einem Ort|Seit gestern, seit 2020: Es geht um Zeit.
+w|ve|Zu welchem Pronomen gehört «seid»?|ihr/wir/du|Ihr seid: «seid» ist eine Form des Verbs «sein».
+z|ve|Wozu gehört das Wort?|seit=Zeit;seid=Verb «sein»|Seit gestern: Zeit. Ihr seid da: Verb «sein».
+w|au|Du forderst mehrere Personen auf, leise zu sein. Welches Wort steht am Anfang?|Seid/Seit/Sind|Seid leise! Das ist eine Form des Verbs «sein», also mit d.
+w|ve|Mit welcher Probe erkennst du «seid»?|Ich ersetze «ihr seid» durch «wir sind»./Ich ersetze das Wort durch «seitdem»./Ich setze einen Artikel davor.|Ihr seid müde, wir sind müde: Es ist das Verb «sein», also mit d.
+w|ns|Welches Wort kannst du statt «seit» am Anfang eines Nebensatzes einsetzen?|seitdem/obwohl/damit|Seit (seitdem) ich hier arbeite, geht es mir gut.
+`,
+"1.8": `
+w|wi|Was bedeutet «wieder» mit ie?|noch einmal oder zurück/gegen/sehr schnell|Er ist wieder da: Er ist zurück.
+w|wd|Was bedeutet «wider» mit einfachem i?|gegen/noch einmal/zurück|Wider Willen heisst «gegen den Willen».
+w|zu|Warum schreibst du «wiederholen» mit ie?|Es bedeutet «noch einmal»./Es bedeutet «dagegen»./Alle Verben haben ie.|Wer etwas wiederholt, macht es noch einmal.
+w|wz|Warum schreibst du «widersprechen» nur mit i?|Es bedeutet «dagegen sprechen»./Es bedeutet «noch einmal sprechen»./Das i ist kurz.|Wer widerspricht, ist dagegen: also «wider» mit einfachem i.
+w|wi|Welche Schreibung brauchst du viel öfter?|wieder/wider/beide gleich oft|«Wieder» ist viel häufiger. «Wider» schreibst du nur, wenn es «gegen» bedeutet.
+z|wz|Welche Bedeutung steckt im Wort?|widerrufen=gegen;wiederverwerten=noch einmal;widerlegen=gegen;wiederherstellen=noch einmal|«wider» steht für «gegen», «wieder» für «noch einmal» oder «zurück».
+`,
+"1.9": `
+w|ti|Wie schreibst du die Endung in «Informa…»?|-tion/-zion/-tsion|Die Endung schreibst du immer -tion: Information, Station.
+w|ie|Wie schreibst du Verben mit der Endung -ieren?|immer mit ie/immer mit einfachem i/immer mit ih|Reparieren, telefonieren: immer mit ie.
+w|fr|Was gilt für viele Fremdwörter?|Sie behalten ihre Schreibung aus der anderen Sprache./Du schreibst sie genau so, wie du sie hörst./Du schreibst sie immer klein.|Team, Theater, Garage: Die Schreibung kommt aus der anderen Sprache.
+w|fr|Du bist bei einem Fremdwort unsicher. Was hilft dir am besten?|Ich schlage das Wort nach./Ich schreibe es, wie ich es höre./Ich setze es in Anführungszeichen.|Viele Fremdwörter musst du dir merken. Nachschlagen gibt dir Sicherheit.
+z|ti|Welche Regel zeigt das Beispiel?|Station=Endung -tion;telefonieren=Endung -ieren;Garage=Schreibung aus einer anderen Sprache|Auf -tion und -ieren kannst du dich verlassen. Andere Fremdwörter lernst du auswendig.
+w|pl|Wie bildest du im Deutschen die Mehrzahl von englischen Wörtern auf -y?|mit -s: Hobbys/mit -ies: Hobbies/ohne Endung: Hobby|Im Deutschen hängst du nur ein s an: Hobbys, Partys.
+`,
+"1.10": `
+w|si|Wonach trennst du ein Wort am Zeilenende?|nach Sprechsilben/nach drei Buchstaben/nach jedem Vokal|Sprich das Wort langsam: Re-gel, Ar-beit.
+w|ck|Wie gehst du beim Trennen mit ch, sch und ck um?|Du lässt sie zusammen./Du trennst sie in der Mitte./Du schreibst dafür kk.|Zu-cker, Ta-sche: ch, sch und ck bleiben zusammen.
+w|mk|In der Wortmitte stehen mehrere Konsonanten. Was kommt auf die neue Zeile?|nur der letzte/alle/nur der erste|Fens-ter, es-sen: Nur der letzte Konsonant kommt auf die neue Zeile.
+w|zs|Wo trennst du ein zusammengesetztes Wort zuerst?|zwischen den Teilen/nach dem ersten Vokal/vor dem letzten Buchstaben|Haus-tür, Werk-statt: zuerst zwischen den beiden Wörtern.
+w|ev|Was gilt, wenn bei der Trennung ein Vokal ganz allein stehen würde?|Du trennst dort nicht./Du verdoppelst den Vokal./Du setzt zwei Trennstriche.|Der Abend, der Ofen: Ein einzelner Vokal bleibt nicht allein auf der Zeile.
+w|st|Darfst du st trennen?|ja/nein, das ist verboten/nur in Fremdwörtern|Kas-ten, Fens-ter: Heute darfst du st trennen. Früher war es verboten.
+`,
+"2.1": `
+w|un|Was gilt in einer Aufzählung vor «und» und «oder»?|Es steht kein Komma./Es steht immer ein Komma./Es steht ein Doppelpunkt.|Ich kaufe Brot, Milch und Käse: kein Komma vor «und».
+w|ab|Vor welchen Wörtern steht immer ein Komma?|aber, sondern/und, oder/sowie, bzw.|Nicht heute, sondern morgen: Vor «aber» und «sondern» steht ein Komma.
+w|au|Was steht zwischen den Teilen einer Aufzählung ohne «und»?|ein Komma/ein Punkt/kein Zeichen|Brot, Käse, Milch: Die Kommas trennen die Teile.
+w|au|Wie prüfst du, ob das Komma in einer Aufzählung richtig ist?|Ich ersetze es in Gedanken durch «und»./Ich ersetze es in Gedanken durch «weil»./Ich zähle die Wörter im Satz.|Brot (und) Käse: Der Satz klingt richtig, also ist es eine Aufzählung.
+w|ab|Wo steht in «Die Wohnung ist klein aber schön» ein Komma?|vor «aber»/nach «aber»/nirgends|Die Wohnung ist klein, aber schön. Vor «aber» steht immer ein Komma.
+w|ad|Wann steht zwischen zwei Adjektiven ein Komma?|wenn «und» dazwischen passt/immer/nie|Ein heller, ruhiger Raum: hell und ruhig. Aber: neue italienische Schuhe.
+`,
+"2.2": `
+w|hi|Was steht zwischen Hauptsatz und Nebensatz?|immer ein Komma/nie ein Komma/immer ein Punkt|Ich bleibe zu Hause, weil ich krank bin.
+w|mi|Der Nebensatz steht in der Mitte. Wie viele Kommas braucht er?|zwei/eines/keines|Ein Komma steht vor dem Nebensatz und eines danach.
+w|hi|Wo steht das konjugierte Verb im Nebensatz?|am Schluss/an zweiter Stelle/direkt nach dem Komma|… weil der Bus Verspätung hat: «hat» steht am Schluss.
+w|hi|Welche Wörter leiten oft einen Nebensatz ein?|weil, dass, wenn, obwohl/und, oder, denn, sondern/heute, dort, sehr, gern|Weil, dass, wenn und obwohl zeigen dir, wo der Nebensatz beginnt.
+w|vo|Der Nebensatz steht am Anfang. Wo kommt das Komma hin?|zwischen den Nebensatz und den Hauptsatz/direkt nach dem Einleitewort/Es braucht kein Komma.|Weil der Bus Verspätung hat, komme ich später.
+w|ke|Wann steht vor «als» und «wie» ein Komma?|wenn ein Nebensatz mit Verb folgt/immer/nie|Grösser als ich. Aber: grösser, als ich dachte.
+`,
+"2.3": `
+w|ei|Wie viele Kommas braucht ein Einschub in der Mitte des Satzes?|zwei/eines/keines|Herr Frei, mein Chef, ist krank. Ein Komma steht vorne, eines hinten.
+w|ei|Wie funktioniert die Weglassprobe?|Ich lasse den Teil weg. Bleibt der Satz vollständig, ist es ein Einschub./Ich lasse das Verb weg. Bleibt der Satz verständlich, ist er richtig./Ich lasse alle Kommas weg. Klingt der Satz gut, bleibt er so.|Herr Frei ist krank: Der Satz ist auch ohne «mein Chef» vollständig.
+w|na|Was steht vor einem Zusatz am Schluss des Satzes?|ein Komma/kein Zeichen/ein Fragezeichen|Ich spreche mit Frau Berger, meiner Lehrerin.
+w|an|Du sprichst jemanden mit Namen an. Wie trennst du den Namen ab?|mit einem Komma/mit einem Bindestrich/gar nicht|Lea, kommst du? Nach der Anrede steht ein Komma.
+w|au|Der Satz beginnt mit der Antwort «Ja» oder «Nein». Was folgt danach?|ein Komma/ein Doppelpunkt/kein Zeichen|Ja, gerne. Nein, das geht nicht.
+w|ei|Was kannst du bei einem Einschub statt Kommas auch setzen?|Gedankenstriche oder Klammern/Strichpunkte oder Doppelpunkte/Bindestriche oder Apostrophe|Der Kurs – er dauert zwei Tage – ist gratis.
+`,
+"2.4": `
+z|pu|Welches Satzzeichen passt?|nach einer Aussage=Punkt;nach einer Frage=Fragezeichen;nach einer Warnung=Ausrufezeichen|Aussage: Punkt. Frage: Fragezeichen. Ruf, Warnung oder starke Aufforderung: Ausrufezeichen.
+w|fr|Woran hörst du oft, dass ein Satz eine Frage ist?|Die Stimme geht am Schluss nach oben./Die Stimme wird am Schluss leiser./Der Satz ist besonders lang.|Lies den Satz laut. Geht die Stimme nach oben, ist es oft eine Frage.
+w|au|Wann setzt du ein Ausrufezeichen?|nach einem Ruf oder einer Warnung/nach jeder Bitte/nach jedem langen Satz|Achtung, heiss! Eine ruhige Bitte kann auch mit einem Punkt enden.
+w|pu|Du erzählst, was du gestern gemacht hast. Welches Zeichen steht am Satzende?|ein Punkt/ein Fragezeichen/ein Doppelpunkt|Erzählst du etwas, ist es eine Aussage. Am Schluss steht ein Punkt.
+w|fr|Welches Zeichen steht nach einer Frage mit «wann» oder «wo»?|ein Fragezeichen/ein Punkt/ein Ausrufezeichen|Wann beginnt die Pause? Auch Fragen mit W-Wort haben ein Fragezeichen.
+w|in|Welches Zeichen steht nach einer indirekten Frage wie «Er fragt, ob du Zeit hast»?|ein Punkt/ein Fragezeichen/ein Ausrufezeichen|Der ganze Satz ist eine Aussage. Darum steht ein Punkt.
+`,
+"2.5": `
+w|an|Wozu brauchst du den Doppelpunkt?|Er kündigt etwas an./Er beendet eine Frage./Er ersetzt einen Buchstaben.|Der Doppelpunkt kündigt zum Beispiel eine Liste oder eine direkte Rede an.
+w|gr|Nach dem Doppelpunkt folgt ein ganzer Satz. Wie beginnst du ihn?|gross/klein/mit einem Gedankenstrich|Eines ist klar: Wir brauchen Hilfe. Der ganze Satz beginnt gross.
+w|kl|Nach dem Doppelpunkt folgt kein ganzer Satz und kein Nomen. Wie schreibst du weiter?|klein/gross/in Anführungszeichen|Gross schreibst du nur einen ganzen Satz und Nomen.
+w|st|Wo steht der Strichpunkt?|zwischen zwei ganzen Sätzen, die eng zusammengehören/vor einer direkten Rede/am Schluss einer Frage|Tim kocht; Sara deckt den Tisch.
+w|an|Mit welchen Worten prüfst du, ob ein Doppelpunkt passt?|und zwar/oder aber/und dann|Ich brauche zwei Dinge, und zwar Zeit und Ruhe. Passt das, ist der Doppelpunkt richtig.
+w|ke|Wo darf nie ein Strichpunkt stehen?|zwischen Hauptsatz und Nebensatz/zwischen zwei Hauptsätzen/zwischen Gruppen in einer langen Liste|Zwischen Hauptsatz und Nebensatz steht ein Komma.
+`,
+"2.6": `
+w|an|Was gehört in die Anführungszeichen?|nur was jemand wörtlich sagt/der ganze Satz mit Begleitsatz/nur der Name der Person|Er sagt: «Ich komme.» Nur die wörtliche Rede steht zwischen den Zeichen.
+w|vo|Der Begleitsatz steht vorne. Welches Zeichen folgt danach?|ein Doppelpunkt/ein Komma/ein Strichpunkt|Er sagt: «Ich komme.»
+w|an|Welche Anführungszeichen sind in der Schweiz üblich?|« »/„ “/( )|In der Schweiz schreibst du « » mit den Spitzen nach aussen.
+w|hi|Der Begleitsatz steht hinten. Welches Zeichen steht davor?|ein Komma/ein Doppelpunkt/kein Zeichen|«Ich komme», sagt er. Das Komma steht nach dem Schlusszeichen.
+w|sz|Die wörtliche Rede ist eine Aussage, der Begleitsatz folgt danach. Was passiert mit dem Punkt der Rede?|Er fällt weg./Er bleibt in der Rede stehen./Er wird zum Ausrufezeichen.|«Ich komme», sagt er. Fragezeichen und Ausrufezeichen bleiben dagegen stehen.
+w|id|Was gilt bei der indirekten Rede?|Es stehen keine Anführungszeichen./Es stehen halbe Anführungszeichen./Sie beginnt immer mit einem Doppelpunkt.|Er sagt, dass er um acht Uhr kommt.
+`,
+"2.7": `
+w|pl|Steht vor dem s der Mehrzahl ein Apostroph?|nein, nie/ja, immer/ja, bei Fremdwörtern|Die Autos, die Fotos: nie mit Apostroph.
+w|sx|Wann steht nach einem Namen nur ein Apostroph, um Besitz zu zeigen?|wenn der Name auf s, x oder z endet/wenn der Name auf a, e oder i endet/wenn der Name sehr kurz ist|Max’ Auto, Hans’ Velo.
+w|ge|Wie zeigst du Besitz bei einem Namen wie «Anna»?|mit s ohne Apostroph: Annas/mit Apostroph und s: Anna’s/nur mit Apostroph: Anna’|Annas Velo: Normalerweise steht vor diesem s kein Apostroph.
+w|ge|Du bist unsicher, ob ein Apostroph nötig ist. Was ist meistens richtig?|den Apostroph weglassen/den Apostroph setzen/einen Bindestrich setzen|Im Deutschen brauchst du den Apostroph selten.
+w|ge|In welcher Sprache brauchst du den Apostroph viel öfter als im Deutschen?|im Englischen/in der Mundart/in keiner|Im Englischen steht er vor vielen s, im Deutschen meist nicht.
+w|ve|Wie schreibst du Kurzformen wie ans, ins und fürs?|ohne Apostroph/mit Apostroph vor dem s/mit Bindestrich|Ans, ins, fürs und aufs stehen ohne Apostroph.
+`,
+"2.8": `
+z|ge|Welcher Strich ist gemeint?|kurz, ohne Abstand=Bindestrich;länger, mit Abstand auf beiden Seiten=Gedankenstrich;verbindet Wortteile=Bindestrich;trennt Satzteile=Gedankenstrich|Der Bindestrich verbindet, der Gedankenstrich trennt.
+w|er|Was macht der Bindestrich in «Vor- und Nachname»?|Er ersetzt einen Wortteil./Er trennt zwei Sätze./Er bedeutet «bis».|Gemeint ist «Vorname und Nachname». Der Strich ersetzt «name».
+w|zi|Wie schreibst du ein Wort mit einer Zahl wie «3 Zimmer Wohnung»?|mit Bindestrichen: 3-Zimmer-Wohnung/ohne Striche: 3 Zimmer Wohnung/mit Gedankenstrichen: 3 – Zimmer – Wohnung|Der Bindestrich verbindet alle Teile zu einem Wort.
+w|ge|Woran erkennst du den Gedankenstrich?|Er hat auf beiden Seiten einen Abstand./Er steht immer mitten in einem Wort./Er steht nur zwischen Zahlen.|Er kam – und ging. Der Strich trennt, darum hat er Abstand.
+w|zi|Welcher Strich gehört in das Wort «E-Mail»?|ein Bindestrich ohne Abstand/ein Gedankenstrich mit Abstand/gar keiner|E-Mail: Der Bindestrich ist kurz und steht ohne Abstand im Wort.
+w|du|Wo setzt du die Bindestriche bei mehreren Teilen wie «Erste Hilfe Kurs»?|zwischen alle Teile/nur vor dem letzten Teil/nur nach dem ersten Teil|Erste-Hilfe-Kurs: Du verbindest alle Teile.
+`,
+"3.1": `
+w|pa|Welche Wortart kannst du nicht verändern?|Partikel/Adjektiv/Pronomen|Partikeln wie «und», «heute» oder «mit» bleiben immer gleich.
+w|pr|Zu welcher Wortart gehören die Artikel in der Schweizer Schule?|zu den Pronomen/zu den Partikeln/zu den Adjektiven|Der, die, das, ein und eine gehören zu den Pronomen.
+w|no|Wie viele Wortarten gibt es in der Schweizer Schulgrammatik?|fünf/drei/zwölf|Nomen, Verb, Adjektiv, Pronomen und Partikel.
+z|no|Welche Probe passt zu welcher Wortart?|Ein Artikel passt davor.=Nomen;«ich …, du …» geht.=Verb;Es passt zwischen «der» und ein Nomen.=Adjektiv;Es bleibt immer gleich.=Partikel|Das Haus; ich lerne, du lernst; der kleine Hund; und, heute, mit.
+w|pr|Welche Aufgabe hat ein Pronomen?|Es begleitet oder ersetzt ein Nomen./Es verbindet zwei Sätze./Es sagt, was jemand tut.|Mein Velo: «mein» begleitet. Es ist neu: «es» ersetzt.
+w|pa|Welche Wörter gehören alle zu den Partikeln?|auf, weil, heute/ich, mein, dieser/laut, schnell, neu|«auf» ist eine Präposition, «weil» eine Konjunktion, «heute» ein Adverb. Alle bleiben gleich.
+`,
+"3.2": `
+z|nf|Welche Frage gehört zu welchem Fall?|Wer oder was?=Nominativ;Wen oder was?=Akkusativ;Wem?=Dativ;Wessen?=Genitiv|Mit der Frage findest du den Fall.
+w|da|In welchem Fall steht «dem Mann»?|im Dativ/im Akkusativ/im Nominativ|Wem? Dem Mann. Das ist der Dativ.
+w|nf|Wie viele Fälle gibt es im Deutschen?|vier/drei/sechs|Nominativ, Akkusativ, Dativ und Genitiv.
+w|ak|Mit welcher Frage findest du den Akkusativ?|Wen oder was?/Wem?/Wessen?|Ich sehe den Koch. Wen sehe ich? Den Koch.
+w|ak|Warum hilft es, ein männliches Wort wie «Mann» einzusetzen?|Man hört den Fall am Artikel./Männliche Wörter haben nur einen Fall./Das Verb ändert sich dann.|Der Mann, den Mann, dem Mann, des Mannes: Jeder Fall klingt anders.
+w|wo|Welcher Fall steht nach «in» oder «auf», wenn du «Wohin?» fragst?|der Akkusativ/der Dativ/der Genitiv|Wohin? In den Keller (Akkusativ). Wo? Im Keller (Dativ).
+`,
+"3.3": `
+z|ge|Welches Genus zeigt der Artikel?|der=männlich;die (Einzahl)=weiblich;das=sächlich|Der Artikel zeigt das Genus: der Tisch, die Lampe, das Buch.
+w|nu|Was sagt dir der Numerus?|ob es eines ist oder mehrere/ob etwas gross oder klein ist/ob ein Nomen männlich oder weiblich ist|Numerus heisst Zahl: Einzahl (Singular) oder Mehrzahl (Plural).
+w|pl|Wie heisst der Artikel in der Mehrzahl (Nominativ)?|immer «die»/wie in der Einzahl/immer «das»|Die Tische, die Lampen, die Bücher.
+z|nu|Einzahl oder Mehrzahl?|Singular=Einzahl;Plural=Mehrzahl|Der Tisch ist Singular, die Tische ist Plural.
+w|ge|Wie lernst du ein neues Nomen am besten?|mit Artikel und Mehrzahl/nur mit der Mehrzahl/ohne Artikel|Der Stuhl, die Stühle: Das Genus kannst du meist nicht erraten.
+w|en|Welches Genus haben Nomen auf -ung, -heit und -keit?|weiblich/sächlich/männlich|Die Rechnung, die Freiheit, die Möglichkeit.
+`,
+"3.4": `
+w|ar|Was bedeutet «deklinieren»?|Artikel, Adjektiv und Nomen passen sich dem Fall an./Das Verb passt sich der Person an./Das Adjektiv wird gesteigert.|Der neue Chef, den neuen Chef, mit dem neuen Chef.
+w|aj|Der Artikel zeigt den Fall schon deutlich, zum Beispiel «dem». Wie endet das Adjektiv?|auf -en/auf -em/auf -er|Mit dem neuen Chef: «dem» zeigt den Dativ, das Adjektiv endet auf -en.
+z|ar|In welchem Fall steht der Artikel?|der Mann=Nominativ;den Mann=Akkusativ;dem Mann=Dativ;des Mannes=Genitiv|Der Artikel ändert sich mit dem Fall.
+w|aj|Was zeigen die Endungen von Artikel und Adjektiv?|das Geschlecht oder den Fall/die Zeitform/die Wortart|Zeigt es schon der Artikel (dem), endet das Adjektiv einfach auf -en: dem neuen Chef.
+w|ar|Welche Wörter vor dem Nomen ändern sich mit dem Fall?|Artikel und Adjektiv/nur der Artikel/nur das Adjektiv|Der neue Chef, mit dem neuen Chef: Beide Wörter ändern sich.
+w|ao|Es steht kein Artikel. Was übernimmt dann seine Endung?|das Adjektiv/das Nomen/das Verb|Mit frischem Brot: Das Adjektiv zeigt den Dativ.
+`,
+"3.5": `
+w|en|Was bedeutet «konjugieren»?|Das Verb passt sich der Person an./Das Nomen passt sich dem Fall an./Zwei Sätze werden verbunden.|Ich lerne, du lernst, er lernt.
+w|en|Welche Endung hat ein Verb bei «du» meistens?|-st/-t/-en|Du lernst, du arbeitest.
+w|vo|Was passiert bei einigen Verben wie «fahren» bei «du» und «er»?|Der Vokal ändert sich./Die Endung fällt weg./Das Verb wird grossgeschrieben.|Ich fahre, du fährst, er fährt.
+w|su|Wie findest du die richtige Endung des Verbs?|Ich ersetze das Subjekt durch ich, du, er, wir, ihr oder sie./Ich ersetze das Verb durch ein Nomen./Ich setze den ganzen Satz in den Dativ.|Meine Kollegin arbeitet: Sie arbeitet. So hörst du die Endung.
+z|en|Welche Endung passt zum Pronomen?|ich=-e;du=-st;er=-t;wir=-en|Ich lerne, du lernst, er lernt, wir lernen.
+w|su|Zwei Personen sind mit «und» verbunden. In welcher Form steht das Verb?|in der Mehrzahl/in der Einzahl/in der Grundform mit «zu»|Die Chefin und der Lehrling planen den Tag.
+`,
+"3.6": `
+z|pf|Welche Zeitform ist das?|ich arbeite=Präsens;ich habe gearbeitet=Perfekt;ich arbeitete=Präteritum;ich werde arbeiten=Futur|Perfekt: haben oder sein und Partizip. Futur: werden und Grundform.
+w|pf|In welcher Zeitform sprichst du meistens über Vergangenes?|im Perfekt/im Futur/im Plusquamperfekt|Ich habe gearbeitet. In Texten steht oft das Präteritum.
+w|ps|Wofür brauchst du das Präsens?|für jetzt und für das, was immer gilt/nur für Vergangenes/nur für Träume und Wünsche|Ich arbeite. Wasser kocht bei 100 Grad.
+w|fu|Wie kannst du ohne «werden» über die Zukunft sprechen?|mit dem Präsens und einer Zeitangabe/mit dem Präteritum und einer Zeitangabe/mit dem Perfekt ohne Zeitangabe|Morgen arbeite ich: «morgen» zeigt die Zukunft.
+z|ps|Auf welche Zeit weist das Signalwort hin?|gestern=Vergangenheit;jetzt=Gegenwart;morgen=Zukunft|Signalwörter helfen dir, die Zeitform zu wählen.
+w|pq|Wann brauchst du das Plusquamperfekt?|wenn etwas noch früher geschah als das andere/wenn etwas morgen geschieht/wenn etwas immer gilt|Als ich ankam, hatte die Sitzung schon begonnen.
+`,
+"3.7": `
+w|aw|Zwei Dinge sind verschieden. Welches Wort steht nach dem Komparativ?|als/wie/wo|Er ist grösser als ich.
+w|aw|Zwei Dinge sind gleich. Wie vergleichst du sie?|mit «so … wie»/mit «so … als»/mit «mehr … wie»|Er ist so gross wie ich.
+z|ko|Welche Stufe ist es?|schnell=Grundform;schneller=Komparativ;am schnellsten=Superlativ|Es gibt drei Stufen: schnell, schneller, am schnellsten.
+w|un|Wie heissen die drei Stufen von «gut»?|gut, besser, am besten/gut, guter, am gutsten/gut, mehr gut, am meisten gut|«Gut» hat unregelmässige Formen: besser, am besten.
+w|aw|Du liest «gleich» vor dem Adjektiv, zum Beispiel «gleich alt». Welches Wort folgt?|wie/als/denn|Sie ist gleich alt wie ich. Bei «so» und «gleich» folgt «wie».
+w|ns|Warum ist «einzigste» falsch?|«Einzig» kann man nicht steigern./«Einzig» hat einen Umlaut./«Einzig» ist ein Nomen.|Mehr als einzig geht nicht. Auch «leer» und «schriftlich» steigerst du nicht.
+`,
+"3.8": `
+w|er|Was betont das Passiv?|was geschieht/wer etwas tut/wann etwas zu Ende ist|Das Brot wird geschnitten: Wichtig ist, was geschieht.
+w|bi|Womit bildest du das Passiv?|mit «werden» und dem Partizip II/mit «haben» und der Grundform/mit «würde» und der Grundform|Wird geschnitten: «werden» und Partizip II.
+w|er|Was sagst du im Aktiv?|wer etwas tut/wie etwas aussieht/was jemand wünscht|Der Koch schneidet das Brot: Der Koch tut etwas.
+w|er|Welche Frage passt zu einem Passivsatz?|Von wem?/Womit denn?/Seit wann?|Die Küche wird geputzt. Von wem? Passt die Frage, ist es ein Passivsatz.
+z|er|Aktiv oder Passiv?|Ali putzt die Küche.=Aktiv;Die Küche wird geputzt.=Passiv;Wir liefern die Ware.=Aktiv;Die Ware wird geliefert.=Passiv|Im Passiv stehen «werden» und das Partizip II.
+w|zu|Was zeigt der Satz «Die Tür ist geschlossen»?|das Ergebnis/den Vorgang/die Zukunft|«Die Tür wird geschlossen» zeigt den Vorgang, «ist geschlossen» das Ergebnis.
+`,
+"3.9": `
+z|mo|Wozu dient welcher Modus?|was wirklich ist=Indikativ;was gewünscht oder gedacht ist=Konjunktiv;eine Aufforderung=Imperativ|Ich habe Zeit (Indikativ). Ich hätte gerne Zeit (Konjunktiv). Komm! (Imperativ)
+w|ho|Mit welcher Form klingt eine Bitte höflich?|mit dem Konjunktiv: Könnten Sie …?/mit dem Imperativ: Machen Sie …!/mit dem Indikativ: Sie machen …|Könnten Sie das bitte wiederholen?
+w|im|Welcher Modus ist «Komm!» oder «Warten Sie!»?|der Imperativ/der Indikativ/der Konjunktiv|Der Imperativ ist eine Aufforderung.
+w|ir|Du sprichst über einen Wunsch. Welche Form passt?|ich hätte/ich habe/ich hatte|Ich hätte gerne Zeit: Der Konjunktiv zeigt, was nur gewünscht ist.
+w|mo|Was sagt der Indikativ?|was wirklich ist/was jemand befiehlt/was nur gedacht ist|Ich habe Zeit: Das ist wirklich so.
+w|re|Welche Form steht in der indirekten Rede?|der Konjunktiv I/der Imperativ/das Futur|Er sagt, er sei krank.
+`,
+"4.1": `
+w|um|Mit welcher Probe findest du Satzglieder?|mit der Umstellprobe/mit der Artikelprobe/mit der Silbenprobe|Was zusammen vor das Verb passt, ist ein Satzglied.
+w|vz|Wie viele Satzglieder stehen im Aussagesatz vor dem konjugierten Verb?|genau eines/immer zwei/beliebig viele|Heute / fehlt / der Koch. Vor dem Verb steht genau ein Satzglied.
+w|um|Was passiert mit einem Satzglied beim Umstellen?|Es bleibt zusammen./Es wird in einzelne Wörter zerlegt./Es fällt weg.|Am Abend kocht mein Bruder: «am Abend» bleibt zusammen.
+w|gr|Wie gross ist ein Satzglied?|ein Wort oder eine Wortgruppe/immer genau ein Wort/immer der halbe Satz|«Heute» ist ein Satzglied, «mein Bruder» auch.
+w|gr|«Mein Bruder kocht Suppe.» Warum ist «Mein Bruder» nur ein Satzglied?|Beide Wörter stehen zusammen vor dem Verb./Beide Wörter beginnen gross./Beide Wörter sind Nomen.|Was zusammen vor das Verb passt, ist ein Satzglied.
+w|er|Wie prüfst du mit der Ersatzprobe, ob «in der grossen Werkstatt» ein Satzglied ist?|Ich ersetze alles durch ein Wort, zum Beispiel «dort»./Ich lasse nur das Adjektiv weg./Ich setze alles in die Mehrzahl.|Er arbeitet in der grossen Werkstatt. Er arbeitet dort. Also ist es ein Satzglied.
+`,
+"4.2": `
+z|su|Welche Frage gehört zu welchem Satzglied?|Wer oder was?=Subjekt;Wen oder was?=Akkusativobjekt;Wem?=Dativobjekt|Frage immer vom Verb aus: Wer schreibt? Was schreibt sie? Wem schreibt sie?
+w|pr|Woraus besteht das Prädikat?|aus dem Verb und allen Verbteilen/aus dem Subjekt und dem Verb/aus allen Nomen im Satz|Wir haben die Ware bestellt: «haben bestellt» ist das Prädikat.
+w|pr|Welcher Teil ist der Kern des Satzes?|das Prädikat/das Objekt/das Subjekt|Suche zuerst das Verb. Von ihm aus fragst du nach den anderen Teilen.
+w|su|Womit beginnst du, wenn du Subjekt und Objekte suchst?|Ich suche zuerst das Verb./Ich suche zuerst das längste Wort./Ich suche zuerst das letzte Wort.|Frage dann vom Verb aus: Wer schreibt? Was schreibt sie?
+w|do|Welches Objekt findest du mit der Frage «Wem?»?|das Dativobjekt/das Akkusativobjekt/gar keines|Ich helfe dir. Wem helfe ich? Dir.
+w|su|Wo kann das Subjekt stehen?|vor oder nach dem Verb/nur ganz am Anfang/nur ganz am Schluss|Den Brief hat meine Kollegin geschrieben: Das Subjekt steht nach «hat».
+`,
+"4.3": `
+z|ze|Welche Frage gehört zu welcher Angabe?|Wann?=Zeit;Wo?=Ort;Warum?=Grund;Wie?=Art und Weise|Die Frage zeigt dir, welche Angabe es ist.
+w|or|Welche Fragen passen zu einer Angabe des Ortes?|Wo? Wohin?/Wann? Wie lange?/Wem? Wessen?|Ich arbeite in Bern (wo?). Ich fahre nach Bern (wohin?).
+w|ar|Was sagen adverbiale Bestimmungen?|wann, wo, warum und wie etwas geschieht/wer etwas tut und wem es gehört/ob ein Satz eine Frage ist|Sie geben Zeit, Ort, Grund oder Art und Weise an.
+w|ze|Wie viele Angaben darf ein Satz haben?|auch mehrere/höchstens eine/immer genau vier|Ich fahre heute mit dem Zug nach Bern: drei Angaben.
+w|gr|«Er fehlt wegen einer Grippe.» Mit welcher Frage findest du die Angabe?|Warum?/Wann?/Wohin?|Warum fehlt er? Wegen einer Grippe. Das ist eine Angabe des Grundes.
+w|re|Welche Reihenfolge ist bei Angaben häufig?|Zeit, Grund, Art, Ort/Ort, Art, Grund, Zeit/Art, Ort, Zeit, Grund|Sie fährt heute wegen des Regens schnell nach Hause.
+`,
+"4.4": `
+z|vs|Hauptsatz oder Nebensatz?|kann allein stehen=Hauptsatz;Verb am Schluss=Nebensatz;Verb an zweiter Stelle=Hauptsatz;braucht einen anderen Satz=Nebensatz|Schau auf das Verb: zweite Stelle oder Schluss?
+w|vs|Wo steht das konjugierte Verb im Nebensatz mit «weil»?|am Schluss/an zweiter Stelle/am Anfang|Ich bleibe zu Hause, weil ich krank bin.
+w|er|Welcher Satz kann allein stehen?|der Hauptsatz/der Nebensatz/keiner von beiden|Ich bleibe heute zu Hause. Das ist ein ganzer Satz.
+w|vs|Worauf schaust du, um Haupt- und Nebensatz zu unterscheiden?|auf die Stelle des Verbs/auf die Länge des Satzes/auf die Anzahl Nomen|Verb an zweiter Stelle: Hauptsatz. Verb am Schluss: Nebensatz.
+w|ei|Was trennt Hauptsatz und Nebensatz?|ein Komma/ein Punkt/ein Doppelpunkt|Er sagt, dass er kommt.
+w|ab|Was ist der Unterschied zwischen «weil» und «denn»?|Nach «weil» steht das Verb am Schluss, nach «denn» an zweiter Stelle./«Weil» nennt einen Grund, «denn» nennt einen Ort./Nach «denn» steht das Verb am Schluss, nach «weil» an zweiter Stelle.|Weil ich krank bin. Denn ich bin krank. Beide nennen einen Grund.
+`,
+"4.5": `
+w|ar|Woraus besteht eine Satzreihe?|aus Hauptsätzen/aus Hauptsatz und Nebensatz/aus zwei Nebensätzen|Ich koche, und du deckst den Tisch.
+w|ar|Woraus besteht ein Satzgefüge?|aus Hauptsatz und Nebensatz/aus zwei Hauptsätzen/aus zwei Fragen|Ich koche, weil ich Hunger habe.
+z|be|Was zeigt die Konjunktion?|weil=Grund;aber=Gegensatz;wenn=Bedingung|Mit Konjunktionen zeigst du, wie die Sätze zusammengehören.
+w|ar|Woran erkennst du ein Satzgefüge?|In einem Teil steht das Verb nach einem Einleitewort am Schluss./In beiden Teilen steht das Verb an zweiter Stelle./Beide Teile sind gleich lang.|Ich koche, weil ich Hunger habe: Nach «weil» steht das Verb am Schluss.
+z|ar|Satzreihe oder Satzgefüge?|Es regnet, aber wir gehen spazieren.=Satzreihe;Wir gehen spazieren, obwohl es regnet.=Satzgefüge|Zwei Hauptsätze: Satzreihe. Haupt- und Nebensatz: Satzgefüge.
+w|ad|Was folgt gleich nach «deshalb» am Satzanfang?|das konjugierte Verb/das Subjekt/ein Komma|Deshalb bleibe ich zu Hause: «deshalb» besetzt die erste Stelle, dann folgt das Verb.
+`,
+"4.6": `
+w|vz|Wo steht das konjugierte Verb im Aussagesatz?|an zweiter Stelle/am Schluss/immer am Anfang|Am Montag beginnt die Schule. Zähle die Satzglieder, nicht die Wörter.
+w|kl|Das Prädikat hat zwei Teile. Wo steht der zweite Teil im Aussagesatz?|am Satzende/direkt nach dem ersten Teil/am Satzanfang|Ich habe gestern gearbeitet: «gearbeitet» steht am Ende.
+w|ns|Wo steht das konjugierte Verb in einem Satz mit «dass»?|am Schluss/an zweiter Stelle/vor «dass»|Er sagt, dass er heute arbeiten muss.
+w|vz|Was zählst du, um die zweite Stelle zu finden?|die Satzglieder/die Wörter/die Silben|Am nächsten Montag (1) beginnt (2) die Schule (3).
+w|vz|Der Satz beginnt mit «Heute». Was folgt direkt danach?|das konjugierte Verb/das Subjekt/ein Komma|Heute gehe ich ins Training. Das Verb bleibt an zweiter Stelle.
+w|ob|Dativobjekt und Akkusativobjekt sind beide Nomen. Was steht meistens zuerst?|der Dativ/der Akkusativ/das Längere von beiden|Ich zeige der Kundin (Dativ) das Gerät (Akkusativ).
+`,
+"4.7": `
+z|au|Was will welche Satzart?|etwas mitteilen=Aussagesatz;etwas wissen=Fragesatz;dass jemand etwas tut=Aufforderungssatz|Ich habe Hunger. Hast du Hunger? Iss etwas!
+w|ef|Wo steht das Verb in einer Ja-Nein-Frage?|an erster Stelle/an zweiter Stelle/am Schluss|Hast du Hunger? Das Verb steht ganz vorne.
+w|af|Wo steht das Verb in einer Aufforderung wie «Öffne den Laden!»?|an erster Stelle/an zweiter Stelle/am Schluss|Öffne den Laden! Das Verb steht ganz vorne.
+w|au|Wo steht das Verb im Aussagesatz?|an zweiter Stelle/an erster Stelle/am Schluss|Der Laden ist offen: «ist» steht an zweiter Stelle.
+w|wf|Wo steht das Verb in einer Frage mit W-Wort?|an zweiter Stelle, nach dem W-Wort/an erster Stelle, vor dem W-Wort/am Schluss|Wann kommst du? Zuerst das W-Wort, dann das Verb.
+w|wf|Was ist eine Ergänzungsfrage?|eine Frage mit W-Wort/eine Frage, auf die man Ja oder Nein sagt/eine Frage ohne Verb|Wann beginnt der Kurs? Die Antwort ergänzt eine Information.
+`,
+"5.1": `
+z|vo|Welcher Wortteil ist es in «unfreundlich»?|un-=Vorsilbe;freund=Wortstamm;-lich=Nachsilbe|Vorne steht die Vorsilbe, in der Mitte der Stamm, hinten die Nachsilbe.
+w|na|Was ändert eine Nachsilbe oft?|die Wortart/den Wortstamm/die Betonung im Satz|Freund (Nomen), freundlich (Adjektiv).
+w|st|Was bleibt in verwandten Wörtern meistens gleich?|der Wortstamm/die Vorsilbe/die Nachsilbe|Fahren, Fahrer, abfahren: Der Stamm «fahr» bleibt.
+w|vo|Was ändert eine Vorsilbe?|die Bedeutung/den Fall/die Zeitform|Klar, unklar: Die Vorsilbe ändert die Bedeutung.
+w|st|Wie findest du den Wortstamm?|Ich vergleiche verwandte Wörter./Ich zähle die Silben./Ich streiche den ersten Buchstaben.|Kaufen, Verkäufer, einkaufen: Was in allen gleich bleibt, ist der Stamm.
+w|vo|Welche Vorsilben kannst du nicht vom Verb trennen?|be-, ver-, ent-, zer-/an-, auf-, mit-, aus-/ein-, ab-, vor-, zu-|Ich verstehe, ich bezahle. Aber: ich rufe an.
+`,
+"5.2": `
+w|fa|Was haben die Wörter einer Wortfamilie gemeinsam?|den gleichen Stamm/die gleiche Wortart/die gleiche Länge|Backen, Bäcker, Gebäck: Sie haben den gleichen Stamm.
+w|fe|Was haben die Wörter eines Wortfelds gemeinsam?|eine ähnliche Bedeutung/den gleichen Stamm/die gleiche Vorsilbe|Sagen, rufen, flüstern: Sie haben eine ähnliche Bedeutung.
+w|re|Wobei hilft dir die Wortfamilie besonders?|bei der Rechtschreibung/bei den Satzzeichen/bei der Anrede im Brief|Kennst du ein Wort der Familie, kannst du die anderen richtig schreiben.
+z|fa|Wortfamilie oder Wortfeld?|backen, Bäcker, Gebäck=Wortfamilie;sagen, rufen, flüstern=Wortfeld;Arbeit, arbeiten, Mitarbeiter=Wortfamilie;gehen, laufen, rennen=Wortfeld|Gleicher Stamm: Wortfamilie. Ähnliche Bedeutung: Wortfeld.
+w|ge|Wobei helfen dir Wortfelder?|beim genauen und abwechslungsreichen Schreiben/beim Trennen am Zeilenende/beim Setzen der Kommas|Statt immer «gehen» kannst du «laufen», «rennen» oder «spazieren» schreiben.
+w|fe|Was ist ein Oberbegriff?|ein Wort, das mehrere ähnliche Dinge zusammenfasst/das längste Wort einer Wortfamilie/ein Wort mit der gegenteiligen Bedeutung|«Werkzeug» ist der Oberbegriff für Hammer, Zange und Säge.
+`,
+"5.3": `
+w|ge|Welches Wort bestimmt den Artikel eines zusammengesetzten Nomens?|das letzte/das erste/das längste|Die Tür: die Haustür. Das letzte Wort ist das Grundwort.
+w|gr|Wie heisst das letzte Wort in einem zusammengesetzten Wort?|Grundwort/Bestimmungswort/Fugenwort|Bei «Kartoffelsalat» ist «Salat» das Grundwort.
+w|bi|Woraus besteht ein zusammengesetztes Wort?|aus zwei oder mehr Wörtern/aus einer Vorsilbe und einer Nachsilbe/aus genau zwei Nomen|Haustür: Haus und Tür. Rotwein: rot und Wein.
+w|be|Wie verstehst du ein zusammengesetztes Wort am besten?|Ich lese es von hinten./Ich lese nur den Anfang./Ich zähle die Silben.|Ein Kartoffelsalat ist ein Salat aus Kartoffeln.
+w|fu|Was ist das s in «Arbeitsplatz»?|ein Fugenzeichen/eine Mehrzahl/ein Schreibfehler|Manchmal steht ein s, n oder er zwischen den Wörtern: Arbeitsplatz, Sonnenbrille.
+w|fu|Welches Fugenzeichen steht immer nach -ung, -heit und -keit?|ein s/ein n/kein Zeichen|Rechnungsbetrag, Sicherheitsschuhe.
+`,
+"5.4": `
+w|sy|Was sind Synonyme?|Wörter mit fast gleicher Bedeutung/Wörter mit gegenteiliger Bedeutung/Wörter mit gleichem Stamm|Beginnen und anfangen sind Synonyme.
+w|an|Was sind Antonyme?|Wörter mit gegenteiliger Bedeutung/Wörter mit fast gleicher Bedeutung/Wörter aus einer anderen Sprache|Hell und dunkel sind Antonyme.
+z|sy|Synonyme oder Antonyme?|reden, sprechen=Synonyme;laut, leise=Antonyme;schön, hübsch=Synonyme;öffnen, schliessen=Antonyme|Fast gleiche Bedeutung: Synonyme. Gegenteil: Antonyme.
+w|sa|Du ersetzt ein Wort durch ein Synonym. Worauf achtest du?|Es muss im ganzen Satz passen./Es muss gleich lang sein./Es muss mit dem gleichen Buchstaben beginnen.|Nicht jedes Synonym passt überall. Prüfe immer den ganzen Satz.
+w|an|Was bedeutet «Anti-» im Wort «Antonym»?|gegen/zusammen/noch einmal|«Anti-» heisst gegen, «Syn-» heisst zusammen.
+w|st|Worin unterscheiden sich Synonyme oft?|in der Stärke oder im Stil/im Fall/in der Zahl der Silben|Gesicht ist neutral, Antlitz gehoben, Visage abwertend.
+`,
+"5.5": `
+w|fa|Was ist ein Fachwort?|ein Wort, das zu einem Beruf oder Fachgebiet gehört/ein Wort mit mehr als drei Silben/ein Wort, das es nur in der Mundart gibt|Diagnose und Fräse sind Fachwörter.
+w|pu|Was machst du, wenn die andere Person ein Fachwort vielleicht nicht versteht?|Ich erkläre es kurz./Ich schreibe es gross./Ich wiederhole es dreimal.|Überlege immer: Versteht die andere Person das Wort?
+w|de|Was ist ein Fremdwort?|ein Wort aus einer anderen Sprache/ein Wort, das niemand kennt/ein Wort mit einem Schreibfehler|Restaurant, Computer und Formular kommen aus anderen Sprachen.
+w|pu|Woran merkst du, dass du ein Wort besser erklärst?|Ich würde es am Familientisch nicht benutzen./Es hat mehr als zwei Silben./Es beginnt mit einem Grossbuchstaben.|Viele Leute ausserhalb deines Berufs kennen das Wort vielleicht nicht.
+w|pu|Du schreibst der Familie eines Patienten. Welches Wort ist besser?|Knochenbruch/Fraktur/beide sind gleich gut verständlich|«Fraktur» ist ein Fachwort. «Knochenbruch» verstehen alle.
+w|ve|Was bedeutet «effizient»?|Es bringt mit wenig Aufwand viel./Es ist besonders teuer./Es wirkt gar nicht.|Effektiv ist, was wirkt. Effizient ist, was mit wenig Aufwand viel bringt.
+`,
+"5.6": `
+w|un|Was ist ein Sprichwort?|ein ganzer Satz mit einer Lehre/ein einzelnes Fachwort/ein Satz ohne Verb|Übung macht den Meister: Das ist ein ganzer Satz mit einer Lehre.
+w|er|Was gilt für die Wörter in einer Redewendung?|Sie sind fest./Du kannst sie frei austauschen./Du schreibst sie alle gross.|Die Form bleibt gleich. Sonst versteht man das Bild nicht mehr.
+w|be|Was gilt für die Bedeutung einer Redewendung?|Sie ist ein Bild und nicht wörtlich gemeint./Sie bedeutet genau, was die Wörter sagen./Sie hat gar keine Bedeutung.|«Am Ball bleiben» heisst: nicht aufgeben. Es geht nicht um einen Ball.
+z|un|Redewendung oder Sprichwort?|am Ball bleiben=Redewendung;Aller Anfang ist schwer.=Sprichwort;jemandem die Daumen drücken=Redewendung;Besser spät als nie.=Sprichwort|Ein Sprichwort steht für sich und enthält eine Lehre. Eine Redewendung baust du in einen Satz ein.
+w|be|Wie findest du heraus, was eine Redewendung bedeutet?|Ich stelle mir das Bild vor und frage, was wirklich passiert ist./Ich übersetze jedes Wort einzeln./Ich suche das längste Wort.|Das Bild führt dich zur Bedeutung. Wörtlich stimmt es meist nicht.
+w|st|Wie formulierst du in einem Geschäftsbrief?|sachlich, ohne Redewendungen/mit möglichst vielen Redewendungen/nur mit Sprichwörtern|«Wir haben das Problem gelöst» statt «Wir haben die Kuh vom Eis geholt».
+`,
+"6.1": `
+w|ku|Wie viele Gedanken gehören in einen gut verständlichen Satz?|möglichst nur einer/mindestens drei/so viele wie möglich|Schreibe kurze Sätze mit einem Gedanken pro Satz.
+w|ge|Welche Angaben machen einen Satz genau?|wer, was, wann und wo/«man», «etwas» und «irgendwann»/möglichst viele Adjektive|Nenne genau, wer was wann und wo macht.
+w|ku|Du liest deinen Text laut vor und kommst ins Stocken. Was heisst das oft?|Der Satz ist zu lang oder unklar./Der Satz ist besonders gut./Es fehlt ein Titel.|Teile den Satz oder schreibe ihn einfacher.
+w|ge|Welcher Satz ist am genauesten?|Das Treffen ist am Freitag um 8 Uhr beim Bahnhof./Das Treffen ist bald irgendwo beim Bahnhof./Das Treffen findet demnächst statt.|Wann? Am Freitag um 8 Uhr. Wo? Beim Bahnhof.
+w|ve|Was macht einen Satz verständlicher?|Verben und einfache Wörter/viele Nomen mit -ung/möglichst lange Wörter|«Wir liefern am Montag» ist klarer als «Die Lieferung erfolgt demnächst».
+w|wr|Wann ist das Passiv sinnvoll?|wenn die handelnde Person unwichtig oder unbekannt ist/wenn der Satz persönlich klingen soll/wenn du jemanden loben willst|Das Büro wird um 18 Uhr geschlossen. Wer es schliesst, ist nicht wichtig.
+`,
+"6.2": `
+w|pr|Womit kannst du ein Nomen im nächsten Satz ersetzen?|mit einem Pronomen/mit einer Partikel/mit einem Satzzeichen|Lea arbeitet. Sie ist müde.
+w|an|Worauf achtest du bei den Satzanfängen?|Ich beginne nicht jeden Satz gleich./Ich beginne jeden Satz mit «Ich»./Ich beginne jeden Satz mit «Dann».|Verschiedene Satzanfänge machen den Text angenehm zu lesen.
+w|wi|Wie findest du Wiederholungen in deinem Text?|Ich markiere jedes Wort, das mehrmals vorkommt./Ich zähle alle Sätze./Ich lese nur den ersten Satz.|Danach entscheidest du: ersetzen oder behalten?
+w|sy|Was hilft gegen das ständige «gehen»?|genaue Wörter wie «laufen» oder «rennen»/das Wort jedes Mal gross schreiben/das Wort in Klammern setzen|Verschiedene, genaue Wörter machen den Text besser.
+w|zu|Wie vermeidest du die Wiederholung in «Ich koche. Ich decke den Tisch.»?|Ich ziehe die Sätze zusammen./Ich mache daraus zwei Fragen./Ich setze ein Ausrufezeichen.|Ich koche und decke den Tisch.
+w|wi|Wo sind Wiederholungen sinnvoll?|bei Fachwörtern in Verträgen und Anleitungen/bei Satzanfängen in Geschichten/bei Verben in Bewerbungen|Dort ist es wichtig, dass alles klar bleibt.
+`,
+"6.3": `
+w|ad|Was überlegst du zuerst, bevor du einen Text schreibst?|Wer liest den Text?/Wie lang ist mein Text?/Welche Schrift gefällt mir?|Von der Leserin oder dem Leser hängt ab, welche Wörter passen.
+w|sa|Du ärgerst dich über einen Brief. Wie antwortest du?|höflich und sachlich/kurz und verärgert/ironisch|Bleib höflich und sachlich, auch wenn du dich ärgerst.
+w|gr|Was muss in einem Brief zusammenpassen?|Anrede und Gruss/Datum und Titel/Name und Unterschriftsfarbe|Sehr geehrte Frau Meier … Freundliche Grüsse. Hoi Sara … Bis bald.
+w|gr|Welcher Gruss passt zu «Sehr geehrte Frau Meier»?|Freundliche Grüsse/Bis bald/Tschüss zusammen|Eine höfliche Anrede braucht einen höflichen Gruss.
+w|re|Wie prüfst du die Wirkung deines Textes?|Ich lese ihn so, als hätte ich ihn bekommen./Ich zähle die höflichen Wörter./Ich lese nur den Gruss.|Frage dich: Wie fühle ich mich dabei?
+w|sa|Welcher Satz ist eine Ich-Botschaft?|Ich habe die Rechnung noch nicht erhalten./Sie haben die Rechnung vergessen./Man vergisst bei Ihnen immer die Rechnung.|Eine Ich-Botschaft klingt weniger hart, weil sie niemanden angreift.
+`,
+"6.4": `
+w|vz|Was bleibt beim Umstellen eines Aussagesatzes gleich?|Das Verb bleibt an zweiter Stelle./Das Subjekt bleibt an erster Stelle./Die Zeitangabe bleibt am Schluss.|Heute arbeite ich. Ich arbeite heute. Das Verb steht immer an zweiter Stelle.
+w|ve|Womit verbindest du kurze Sätze?|mit Wörtern wie «und», «aber», «weil», «wenn»/mit Wörtern wie «der», «die», «das», «ein»/mit Wörtern wie «Haus», «Arbeit», «Tag»|Solche Verbindungswörter zeigen, wie die Sätze zusammengehören.
+w|an|Mehrere Sätze beginnen mit «Ich». Was machst du?|Ich stelle einige Sätze um./Ich streiche alle Verben./Ich schreibe «ich» gross.|Am Morgen trinke ich Kaffee: So beginnt der Satz anders.
+w|an|Wie findest du heraus, ob deine Satzanfänge gleich sind?|Ich unterstreiche die ersten Wörter der Sätze./Ich unterstreiche alle Kommas./Ich zähle die Wörter pro Satz.|Steht mehrmals das Gleiche da, stelle um.
+w|vz|Welcher Satz ist richtig umgestellt?|Heute gehe ich früh nach Hause./Heute ich gehe früh nach Hause./Heute ich früh nach Hause gehe.|Nach «Heute» folgt gleich das Verb.
+w|be|Wozu kannst du das Umstellen auch nutzen?|um Wichtiges zu betonen/um Fehler zu verstecken/um eine Frage zu vermeiden|Was am Anfang steht, fällt mehr auf.
+`,
+"6.5": `
+w|st|Wo schreibst du Standardsprache?|in Briefen, Bewerbungen und Berichten/nur in Chats mit Freunden/nur in Tagebüchern|Mit Freunden darfst du locker schreiben. In Briefen, Bewerbungen und Berichten brauchst du Standardsprache.
+w|he|Darfst du in einem Schweizer Text «Velo» und «parkieren» schreiben?|ja, das sind Schweizer Standardwörter/nein, das ist falsch/nur in Anführungszeichen|Solche Wörter heissen Helvetismen. Sie sind kein Fehler.
+w|um|Wo passt lockere Sprache?|im Chat mit Freunden/in einer Bewerbung/in einem Unfallbericht|Umgangssprache muss zur Situation passen.
+w|st|Mit welcher Frage prüfst du, ob etwas Standardsprache ist?|Würde eine Nachrichtensprecherin das so sagen?/Würde mein bester Freund das so sagen?/Ist der Satz kurz genug?|In den Nachrichten hörst du Standardsprache.
+z|mu|Was ist es?|Ich ha Hunger.=Mundart;Ich habe Hunger.=Standardsprache;Das ist mega gut.=Umgangssprache|In Briefen und Bewerbungen schreibst du Standardsprache.
+w|gr|Was ist bei Relativsätzen in Hochdeutsch falsch?|«wo» für eine Person/«der» für einen Mann/«die» für eine Frau|Der Mann, der hier arbeitet. In Mundart steht «wo».
+`,
+"6.6": `
+w|ve|Wozu brauchst du Wörter wie «zuerst», «dann» und «darum»?|Sie verbinden die Sätze./Sie ersetzen das Verb./Sie machen den Text kürzer.|Verbindungswörter zeigen, wie die Sätze zusammengehören.
+w|au|Aus welchen Teilen besteht ein Text?|Anfang, Mitte und Schluss/Anrede, Datum und Gruss/Titel, Bild und Quelle|So findet man sich im Text zurecht.
+w|ze|Was gilt für die Zeitform in einem Text?|Ich bleibe bei einer Zeitform./Ich wechsle sie in jedem Satz./Ich schreibe alles im Futur.|Wechselst du ohne Grund, wird der Text schwer verständlich.
+w|re|Was machst du, bevor du die Sätze schreibst?|Ich schreibe Stichwörter und nummeriere sie./Ich schreibe zuerst den Schluss ab./Ich zähle, wie viele Wörter ich brauche.|So hat dein Text eine klare Reihenfolge.
+w|ve|«Es regnet. … nehme ich den Schirm.» Welches Wort passt?|Darum/Trotzdem/Aber|Der Regen ist der Grund, der Schirm die Folge: darum.
+z|ve|Was zeigt das Verbindungswort?|deshalb=Folge;dennoch=Gegensatz;ausserdem=Zusatz;zum Beispiel=Beispiel|Wähle das Verbindungswort genau.
+`
 };
 
 const DIKTATE = {
@@ -6460,13 +6832,15 @@ for(const t in AUFGABEN)for(const n of ['b','e'])for(const a of ['u','t'])
     POOL[id]={id,t,n,a,i,f,m,q,l,e}});
 for(const t in DIKTATE)for(const n of ['b','e'])DIKTATE[t][n].trim().split('\n').forEach((z,i)=>{
   const [m,l,q,e]=z.split('|'),id=`${t}-${n}-d-${String(i+1).padStart(2,'0')}`;POOL[id]={id,t,n,a:'d',i,f:'d',m,q,l,e}});
+for(const t in THEORIEFRAGEN)for(const n of ['b','e'])THEORIEFRAGEN[t].trim().split('\n').slice(0,n==='b'?5:6).forEach((z,i)=>{
+  const [f,m,q,l,e]=z.split('|'),id=`${t}-${n}-r-${String(i+1).padStart(2,'0')}`;POOL[id]={id,t,n,a:'r',i,f,m,q,l,e}});
 const hole=(t,n,a)=>Object.values(POOL).filter(x=>x.t===t&&x.n===n&&x.a===a);
 const da=t=>t in AUFGABEN, name=t=>{const [r,u]=t.split('.');return RUBRIKEN[r-1][1][u-1]};
 const themen=r=>RUBRIKEN[r-1][1].map((_,i)=>`${r}.${i+1}`), ALLE=RUBRIKEN.flatMap((_,i)=>themen(i+1));
 const slug=t=>t.replace('.','-');
 
 /* ---------- Lernstand ---------- */
-const KEY='deutsch-im-griff', NEU=()=>({v:2,st:null,niv:'b',ger:null,res:{},rep:{},lauf:null});
+const KEY='deutsch-im-griff', NEU=()=>({v:2,st:null,niv:'e',ger:null,res:{},rep:{},lauf:null});
 const lies=k=>{try{return JSON.parse(window[k].getItem(KEY))}catch{return null}};
 /* Lernstände von vor der Aufteilung des Themas 1.6: Nummern anpassen */
 const umzug=d=>{if(d.v!==1)return d;
@@ -6475,7 +6849,7 @@ const umzug=d=>{if(d.v!==1)return d;
   return{...d,v:2,res:o(d.res),rep:o(d.rep),lauf:l&&l.ids.every(x=>x)?l:null}};
 let S={...NEU(),...umzug(lies('localStorage')||lies('sessionStorage')||{})};
 /* Angefangene Tests, die es nicht mehr gibt, nicht weiter anbieten */
-if(S.lauf?.art==='test'&&!S.lauf.t&&!/^Rubriktest /.test(S.lauf.titel))S.lauf=null;
+if(S.lauf?.art==='test'&&!S.lauf.t&&!/^(Rubrik|Theorie)test /.test(S.lauf.titel))S.lauf=null;
 if(S.lauf?.titel)S.lauf.titel=S.lauf.titel.replace(/^Selbsttest /,'Thementest ');
 const sichern=()=>{const j=JSON.stringify(S);
   try{S.ger==='eigen'?localStorage.setItem(KEY,j):localStorage.removeItem(KEY)}catch{}
@@ -6597,30 +6971,37 @@ function start(){
   ${S.ger?'':`<section class="band hell"><div class="w"><h2>Welches Gerät benutzt du?</h2><p>Auf deinem eigenen Gerät speichern wir deinen Lernstand im Browser. Auf einem gemeinsamen Gerät wird er beim Schliessen gelöscht.</p><div class="reihe"><button class="voll" data-ger="eigen">Eigenes Gerät</button><button data-ger="geteilt">Gemeinsames Gerät</button></div></div></section>`}
   <section class="band" id="themen-liste"><div class="w"><h2>Themen auf Niveau ${NIV[S.niv]}</h2><p>Du kannst das Niveau oben jederzeit wechseln. ${S.niv==='b'?'Basis hat kurze Sätze und eine Schwierigkeit pro Aufgabe.':'Erweitert hat längere Sätze und mehr Ausnahmen.'}</p>
   <div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">Weisst du schon, was du üben musst?</h3><p>Finde es mit einem Rubriktest oder einem Thementest heraus.</p></div><div class="reihe"><a class="btn voll" href="#selbsttest">Testen</a><a class="btn" href="#uebersicht">Meine Übersicht</a></div></div>
-  <div class="rub">${RUBRIKEN.map(([n],i)=>{const r=i+1,v=rubThemen(r);return`<section><h3>${r}. ${esc(n)}</h3>${themen(r).map(t=>da(t)?`<a class="th" href="#thema-${slug(t)}"><b>${t} ${esc(name(t))}</b><span class="klein">${stand(t)}</span></a>`:`<div class="th leer"><b>${t} ${esc(name(t))}</b><span class="klein">folgt</span></div>`).join('')}
+  <p>Rechts neben jedem Thema steht dein letztes Ergebnis im Thementest. 80 % heisst: 8 von 10 Aufgaben waren richtig. Rubriktests und Theorietests zählen hier nicht.</p>
+  <div class="rub">${RUBRIKEN.map(([n],i)=>{const r=i+1,v=rubThemen(r);return`<section><h3>${r}. ${esc(n)}</h3>${themen(r).map(t=>da(t)?`<a class="th" href="#thema-${slug(t)}"><b>${t} ${esc(name(t))}</b><span class="klein" style="text-align:right;flex:0 1000 auto">${erg(t)?`Thementest: ${stand(t).replace(' ','\u00a0')}`:'noch kein Thementest'}</span></a>`:`<div class="th leer"><b>${t} ${esc(name(t))}</b><span class="klein">folgt</span></div>`).join('')}
   ${v.length>1?`<p style="margin:14px 0 0"><button data-rub="${r}">Rubriktest starten</button> <small>${dauer(v.length*3)}${v.length<themen(r).length?`, vorerst nur ${v.join(', ')}`:''}</small></p>`:''}</section>`}).join('')}</div></div></section>`);
   if(l)$('#weiter').onclick=()=>lauf();else $('#zuth').onclick=e=>{e.preventDefault();$('#themen-liste').scrollIntoView()};
   $$('[data-ger]').forEach(b=>b.onclick=()=>{S.ger=b.dataset.ger;sichern();start()});
   $$('[data-rub]').forEach(b=>b.onclick=()=>rubrik(+b.dataset.rub));
 }
 const rubrik=r=>neu('test',`Rubriktest ${RUBRIKEN[r-1][0]}`,rubThemen(r).flatMap(t=>mix(hole(t,S.niv,'t')).slice(0,3)));
+const regeln=t=>neu('test',`Theorietest ${name(t)}`,hole(t,S.niv,'r'));
 function selbsttest(){
   const rs=RUBRIKEN.map((_,i)=>i+1).filter(r=>rubThemen(r).length>1);
   const zeile=(titel,info,knopf)=>`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">${esc(titel)}</h3><span class="klein">${info}</span></div>${knopf}</div>`;
-  zeig(`<section class="band"><div class="w"><h1>Testen</h1><p>Du weisst nicht, welches Thema du üben sollst? Beginne mit Schritt 1. Weisst du es schon, dann geh direkt zu Schritt 2. Es gibt kein Zeitlimit und keine Hilfen. Am Schluss siehst du, was du schon kannst und was sich für dich besonders zu üben lohnt. Niveau: ${NIV[S.niv]}, oben wechselbar.</p>
+  zeig(`<section class="band"><div class="w"><h1>Testen</h1><p>Du weisst nicht, welches Thema du üben sollst? Beginne mit Schritt 1. Weisst du es schon, dann geh direkt zu Schritt 2. Mit Schritt 3 prüfst du, ob du die Regeln kennst. Es gibt kein Zeitlimit und keine Hilfen. Am Schluss siehst du, was du schon kannst und was sich für dich besonders zu üben lohnt. Niveau: ${NIV[S.niv]}, oben wechselbar.</p>
   ${rs.length?`<h2>1. Rubriktest: Welche Themen muss ich üben?</h2><p>3 Aufgaben zu jedem Thema einer Rubrik.</p>${rs.map(r=>zeile(RUBRIKEN[r-1][0],`${dauer(rubThemen(r).length*3)}${rubThemen(r).length<themen(r).length?`, vorerst nur ${rubThemen(r).join(', ')}`:''}`,`<button data-rub="${r}">Rubriktest starten</button>`)).join('')}`:''}
   <h2 style="margin-top:36px">2. Thementest: Kann ich dieses Thema?</h2><p>10 Aufgaben zu einem einzigen Thema. Wähle zuerst die Rubrik.</p>${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>zeile(name(t),`${dauer(hole(t,S.niv,'t').length)}. ${erg(t)?`Letztes Ergebnis: ${stand(t)}`:'Noch kein Test'}`,`<button class="voll" data-st="${t}" aria-label="Thementest starten: ${esc(name(t))}">Thementest starten</button>`)).join('')}</details>`).join('')}
+  <h2 style="margin-top:36px">3. Theorietest: Kenne ich die Regeln?</h2><p>${S.niv==='b'?5:6} Fragen zur Theorie eines einzigen Themas. Wähle zuerst die Rubrik.</p>${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>zeile(name(t),dauer(hole(t,S.niv,'r').length).replace('Aufgaben','Fragen'),`<button class="voll" data-reg="${t}" aria-label="Theorietest starten: ${esc(name(t))}">Theorietest starten</button>`)).join('')}</details>`).join('')}
   ${ALLE.every(da)?'':'<p class="klein">Weitere Themen folgen.</p>'}<p><a class="btn" href="#uebersicht">Meine Übersicht</a></p></div></section>`);
-  $$('[data-st]').forEach(b=>b.onclick=()=>testen(b.dataset.st));$$('[data-rub]').forEach(b=>b.onclick=()=>rubrik(+b.dataset.rub));
+  $$('[data-st]').forEach(b=>b.onclick=()=>testen(b.dataset.st));$$('[data-reg]').forEach(b=>b.onclick=()=>regeln(b.dataset.reg));$$('[data-rub]').forEach(b=>b.onclick=()=>rubrik(+b.dataset.rub));
 }
 const diktat=t=>neu('ueb',`Wortdiktat ${name(t)}`,hole(t,S.niv,'d'),{t,k:2});
+const regelnUeben=(t,n=S.niv)=>neu('ueb',`Regeln kennen: ${name(t)}`,hole(t,n,'r'),{t,k:2});
 function ueben(){
   const f=faellig().length;
-  zeig(`<section class="band"><div class="w"><h1>Üben</h1><p>Wähle eine Rubrik und dann ein Thema. Nach jeder Aufgabe bekommst du eine Rückmeldung und beim ersten Fehler einen Tipp. Runde 1 übt die Grundregel, Runde 2 ist gemischt. Niveau: ${NIV[S.niv]}, oben wechselbar.</p>
+  zeig(`<section class="band"><div class="w"><h1>Üben</h1><p>Du kannst die Regeln anwenden oder prüfen, ob du sie kennst. Nach jeder Aufgabe bekommst du eine Rückmeldung und beim ersten Fehler einen Tipp. Niveau: ${NIV[S.niv]}, oben wechselbar.</p>
   ${f?`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">Wiederholen</h3><span class="klein">${f} ${f===1?'Aufgabe':'Aufgaben'} aus früheren Übungen</span></div><a class="btn" href="#wiederholen">Wiederholen</a></div>`:''}
+  <h2>Regeln anwenden</h2><p>Aufgaben mit Wörtern, Sätzen und Texten. Runde 1 übt die Grundregel, Runde 2 ist gemischt. Eine Runde hat ungefähr 10 Aufgaben und dauert etwa 8 bis 15 Minuten.</p>
   ${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">${esc(name(t))}</h3><a class="klein" href="#thema-${slug(t)}">Theorie lesen</a></div><div class="reihe">${[0,1,2].filter(k=>hole(t,S.niv,'u').length>k*10).map(k=>`<button${k?'':' class="voll"'} data-ru="${t}" data-k="${k}" aria-label="Runde ${k+1} üben: ${esc(name(t))}">Runde ${k+1}</button>`).join('')}${t in DIKTATE?`<button data-di="${t}" aria-label="Wortdiktat: ${esc(name(t))}">Wortdiktat</button>`:''}</div></div>`).join('')}</details>`).join('')}
-  <p class="klein">Eine Runde hat ungefähr 10 Aufgaben und dauert etwa 8 bis 15 Minuten.</p><p><a class="btn" href="#selbsttest">Testen</a></p></div></section>`);
-  $$('[data-ru]').forEach(b=>b.onclick=()=>runde(b.dataset.ru,+b.dataset.k));$$('[data-di]').forEach(b=>b.onclick=()=>diktat(b.dataset.di));
+  <h2 style="margin-top:36px">Regeln kennen</h2><p>${S.niv==='b'?5:6} Fragen zur Theorie eines Themas, etwa 3 bis 5 Minuten.</p>
+  ${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>`<div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">${esc(name(t))}</h3><a class="klein" href="#thema-${slug(t)}">Theorie lesen</a></div><button class="voll" data-rk="${t}" aria-label="Regeln üben: ${esc(name(t))}">Regeln üben</button></div>`).join('')}</details>`).join('')}
+  <p><a class="btn" href="#selbsttest">Testen</a></p></div></section>`);
+  $$('[data-rk]').forEach(b=>b.onclick=()=>regelnUeben(b.dataset.rk));$$('[data-ru]').forEach(b=>b.onclick=()=>runde(b.dataset.ru,+b.dataset.k));$$('[data-di]').forEach(b=>b.onclick=()=>diktat(b.dataset.di));
 }
 function theorie(){
   zeig(`<section class="band"><div class="w"><h1>Theorie</h1><p>Wähle eine Rubrik und dann ein Thema. Zu jedem Thema findest du die Regeln mit Beispielen, einen Merktrick und einen typischen Fehler. Danach kannst du direkt üben. Niveau: ${NIV[S.niv]}, oben wechselbar.</p>
@@ -6675,9 +7056,9 @@ function merken(x,g,art){const r=S.rep[x.id],T=[1,3,7];
 function uebEnde(){
   const L=S.lauf,g=L.ant.filter(a=>a[1]).length,f=L.ids.filter((_,i)=>!L.ant[i][1]);S.lauf=null;sichern();
   zeig(`<section class="band"><div class="w"><h1>${g} von ${L.ids.length} beim ersten Versuch richtig</h1><p>${f.length?'Die anderen Aufgaben kommen morgen unter «Wiederholen» nochmals.':'Du hast alles sofort richtig gelöst.'}</p>
-  <div class="reihe">${f.length?'<button class="voll" id="nf">Nur die Fehler wiederholen</button>':''}${L.t?`${L.k<2&&hole(L.t,L.n,'u').length>(L.k+1)*10?`<button id="r2">Weiter mit Runde ${L.k+2}</button>`:''}<button id="tt">Thementest machen</button><a class="btn" href="#thema-${slug(L.t)}" id="zt">Zur Theorie</a>`:''}<a class="btn" href="#start" id="zs">Aufhören</a></div></div></section>`);
+  <div class="reihe">${f.length?'<button class="voll" id="nf">Nur die Fehler wiederholen</button>':''}${L.t?`${L.k<2&&hole(L.t,L.n,'u').length>(L.k+1)*10?`<button id="r2">Weiter mit Runde ${L.k+2}</button>`:''}<button id="tt">${/-r-/.test(L.ids[0])?'Theorietest':'Thementest'} machen</button><a class="btn" href="#thema-${slug(L.t)}" id="zt">Zur Theorie</a>`:''}<a class="btn" href="#start" id="zs">Aufhören</a></div></div></section>`);
   if($('#nf'))$('#nf').onclick=()=>neu('ueb',L.titel.replace(/ \(Fehler\)$/,'')+' (Fehler)',f.map(i=>POOL[i]),{t:L.t,k:L.k});
-  if($('#r2'))$('#r2').onclick=()=>runde(L.t,L.k+1,L.n);if($('#tt'))$('#tt').onclick=()=>testen(L.t);
+  if($('#r2'))$('#r2').onclick=()=>runde(L.t,L.k+1,L.n);if($('#tt'))$('#tt').onclick=()=>/-r-/.test(L.ids[0])?regeln(L.t):testen(L.t);
   links();
 }
 /* Links auf die Adresse, die schon oben steht, lösen kein hashchange aus */
@@ -6686,7 +7067,7 @@ function auswertung(){
   const L=S.lauf,xs=L.ids.map((id,i)=>({...POOL[id],a:L.ant[i][0],g:L.ant[i][1]}));
   const gr=(f)=>{const m=new Map;for(const x of xs){const k=f(x),v=m.get(k)||[];v.push(x);m.set(k,v)}return[...m]};
   const pr=v=>Math.round(v.filter(x=>x.g).length/v.length*100),ges=pr(xs),rg=xs.filter(x=>x.g).length;
-  const jeT=gr(x=>x.t),jeM=gr(x=>x.t+'|'+x.m).map(([k,v])=>{const[t,m]=k.split('|');return{t,m,v,f:v.filter(x=>!x.g),p:pr(v)}});
+  const jeT=gr(x=>x.t).sort((a,b)=>ALLE.indexOf(a[0])-ALLE.indexOf(b[0])),jeM=gr(x=>x.t+'|'+x.m).map(([k,v])=>{const[t,m]=k.split('|');return{t,m,v,f:v.filter(x=>!x.g),p:pr(v)}});
   const gut=jeM.filter(o=>o.p>=70).sort((a,b)=>b.p-a.p||b.v.length-a.v.length)[0],sch=jeM.filter(o=>o.f.length).sort((a,b)=>b.f.length-a.f.length||a.p-b.p).slice(0,3);
   if(L.t){const k=`${L.t}-${L.n}`,r=S.res[k];S.res[k]={f:r?r.f:ges,l:ges,n:(r?.n||0)+1,m:sch.map(o=>o.m)}}
   const r=L.t&&S.res[`${L.t}-${L.n}`];S.lauf=null;sichern();
@@ -6695,7 +7076,7 @@ function auswertung(){
   <p style="margin:0">${gut?`<strong>Das kannst du schon gut:</strong> ${esc(MERKMALE[gut.t][gut.m][0])} (${gut.v.length-gut.f.length} von ${gut.v.length} richtig).`:'<strong>Gut, dass du den Test ganz gemacht hast.</strong> Jetzt weisst du, wo du anfangen kannst.'}</p></div></section>
   <section class="band"><div class="w zwei"><div><h2>${sch.length?'Daran kannst du arbeiten':'Keine Fehler: Probier das nächste Thema'}</h2>
   ${sch.map(o=>{const b=o.f[0];return`<div class="hinw"><h3>${esc(MERKMALE[o.t][o.m][0])}</h3><p>${o.f.length} von ${o.v.length} falsch. ${esc(MERKMALE[o.t][o.m][2])}</p><p>Beispiel aus deinem Test: ${luecke(frageText(b))}<br><span class="falsch">Deine Antwort:</span> ${esc(b.a)}<br><span class="richtig">Richtig:</span> ${esc(b.f==='f'?`${b.q.match(/\*(.+?)\*/)[1]} → ${b.l}`:loesung(b))}</p></div>`}).join('')}
-  ${sch.length?`<h2>Dein Lernplan</h2><ol class="nodruck_">${[...new Set(sch.map(o=>o.t))].slice(0,3).flatMap(t=>[`<li><a href="#thema-${slug(t)}">Theorie zu ${esc(name(t))} lesen</a>, etwa 5 Minuten</li>`,`<li><button data-lr="${t}">Runde 1 üben: ${esc(name(t))}</button> etwa 8 bis 15 Minuten</li>`]).slice(0,3).join('')}</ol>`:''}</div>
+  ${sch.length?`<h2>Dein Lernplan</h2><ol class="nodruck_">${[...new Set(sch.map(o=>o.t))].slice(0,3).flatMap(t=>[`<li><a href="#thema-${slug(t)}">Theorie zu ${esc(name(t))} lesen</a>, etwa 5 Minuten</li>`,...(/^Theorietest /.test(L.titel)?[]:[`<li><button data-lr="${t}">Runde 1 üben: ${esc(name(t))}</button> etwa 8 bis 15 Minuten</li>`])]).slice(0,3).join('')}</ol>`:''}</div>
   <div><h2>Ergebnis</h2>${(jeT.length>1?[...gr(x=>'r'+x.t[0]).map(([k,v])=>balk(RUBRIKEN[k[1]-1][0],v)),...jeT.map(([t,v])=>balk(t+' '+name(t),v))]:jeM.map(o=>balk(MERKMALE[o.t][o.m][0],o.v))).join('')}
   <p class="klein">Der Test hat nur ${xs.length} Aufgaben. Das Ergebnis ist ein Hinweis, keine Diagnose.</p>
   <div class="reihe nodruck"><button id="ko">Auswertung kopieren</button><button class="voll" id="pd">PDF mit Resultaten und Empfehlungen</button><a class="btn" href="#uebersicht">Meine Übersicht</a><a class="btn" href="#start">Alle Themen</a></div><p id="kom" role="status" class="klein"></p></div></div></section>
@@ -6708,7 +7089,7 @@ function auswertung(){
     [`${rg} von ${xs.length} Aufgaben richtig: ${ges} %, ${stufe(ges)}`,{g:14,f:1,v:12}],['',{bal:ges,v:6}]];
     if(gut)z.push([`Das kannst du schon gut: ${MERKMALE[gut.t][gut.m][0]} (${gut.v.length-gut.f.length} von ${gut.v.length} richtig).`,{v:4}]);
     z.push(['Resultate',{g:15,f:1,v:18,h:40}]);
-    for(const [n,v] of jeT.length>1?[...jeT].sort((a,b)=>a[0].localeCompare(b[0])).map(([t,v])=>[t+' '+name(t),v]):jeM.map(o=>[MERKMALE[o.t][o.m][0],o.v]))z.push([`${n}: ${v.filter(x=>x.g).length} von ${v.length} richtig (${pr(v)} %)`,{v:5,h:12}],['',{bal:pr(v),v:3}]);
+    for(const [n,v] of jeT.length>1?jeT.map(([t,v])=>[t+' '+name(t),v]):jeM.map(o=>[MERKMALE[o.t][o.m][0],o.v]))z.push([`${n}: ${v.filter(x=>x.g).length} von ${v.length} richtig (${pr(v)} %)`,{v:5,h:12}],['',{bal:pr(v),v:3}]);
     z.push(['Empfehlungen',{g:15,f:1,v:18,h:50}]);
     if(!sch.length)z.push(['Du hast alles richtig gelöst. Probier das nächste Thema.']);
     sch.forEach((o,i)=>z.push([`${i+1}. ${MERKMALE[o.t][o.m][0]}${jeT.length>1?` (${o.t} ${name(o.t)})`:''}`,{f:1,g:11.5,v:8,h:30}],[`${o.f.length} von ${o.v.length} falsch. ${MERKMALE[o.t][o.m][2]}`,{e:14}],[`Frage dich: ${MERKMALE[o.t][o.m][1]}`,{e:14}]));
@@ -6733,7 +7114,7 @@ function uebersicht(){
   ${alle.length&&(gut.length||rep||!ueb.length)?`<div class="hinw">${gut.length?`<p><strong>Das sitzt:</strong> ${gut.map(wo).join('; ')}</p>`:''}${ueb.length?'':'<p>In allen getesteten Themen bist du sicher.</p>'}${rep?`<p><strong>Zum Wiederholen vorgemerkt:</strong> ${rep} ${rep===1?'Aufgabe':'Aufgaben'}</p>`:''}</div>`:''}
   ${ueb.length?`<h2>Meine Empfehlungen</h2>${ueb.map((o,i)=>`<div class="hinw"><h3>${i+1}. ${wo(o)}: ${o.l} %</h3>${o.m?.length?`<p>Achte besonders auf:</p><ul>${o.m.map(m=>`<li><strong>${esc(MERKMALE[o.t][m][0])}:</strong> ${esc(MERKMALE[o.t][m][2])}</li>`).join('')}</ul>`:`<p>Merktrick: ${esc(THEORIE[o.t].m)}</p>`}<p><strong>So gehst du vor:</strong> <a href="#thema-${slug(o.t)}">Theorie lesen</a>, danach ${o.l<70?'Runde 1 (Grundregel)':'Runde 2 (gemischt)'} üben und den Thementest nochmals machen.</p></div>`).join('')}`:''}
   ${zeigN.map(n=>`<h2 style="margin-top:32px">Niveau ${NIV[n]}: ${hat(n).length} von ${da_.length} Themen getestet</h2>${RUBRIKEN.map(([rn],i)=>rubThemen(i+1).length?`<h3 style="margin-top:22px">${i+1}. ${esc(rn)}</h3>${rubThemen(i+1).map(t=>zeile(t,n)).join('')}`:'').join('')}`).join('')}
-  <p class="klein" style="margin-top:24px">Gezählt werden die Thementests zu einzelnen Themen, nicht die Rubriktests. Ein Test hat nur 10 Aufgaben. Das Ergebnis ist ein Hinweis, keine Diagnose.</p></div></section>`);
+  <p class="klein" style="margin-top:24px">Gezählt werden die Thementests zu einzelnen Themen, nicht die Rubriktests und Theorietests. Ein Test hat nur 10 Aufgaben. Das Ergebnis ist ein Hinweis, keine Diagnose.</p></div></section>`);
   if($('#ud'))$('#ud').onclick=()=>print();
 }
 function wiederholen(){const f=faellig(),n=Object.keys(S.rep).length;
