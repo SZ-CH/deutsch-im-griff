@@ -81,7 +81,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser. Bei Online-Vorlesestimmen kann der vorgelesene Text an den Anbieter der Stimme übermittelt werden.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.20, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.21, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -7441,6 +7441,6 @@ $$('header a').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.g
 addEventListener('hashchange',route);fuss();route();
 }
 </script>
-<style>@media(min-width:800px){.klebt{position:sticky;top:16px;align-self:start}}.vor,.stimme,.ton .ohneton{display:none}.liste_{max-width:none}.liste_>.hinw{margin:0 16px 12px}@media(max-width:899px){.hinw.reihe{flex-direction:column;align-items:flex-start}}.ton .vor{display:inline-flex}.ton .stimme{display:block;margin-top:6px}.stimme summary{cursor:pointer;font-size:14.5px;color:var(--mut);padding:10px 0;width:fit-content}[hidden]{display:none!important}</style>
+<style>@media(min-width:800px){.klebt{position:sticky;top:16px;align-self:start}}.vor,.stimme,.ton .ohneton{display:none}.liste_{max-width:none}.liste_>.hinw{margin:0 16px 12px}@media(max-width:899px){.hinw.reihe{flex-direction:column;align-items:flex-start}.hinw.reihe>*{flex:none!important;max-width:100%}}.ton .vor{display:inline-flex}.ton .stimme{display:block;margin-top:6px}.stimme summary{cursor:pointer;font-size:14.5px;color:var(--mut);padding:10px 0;width:fit-content}[hidden]{display:none!important}</style>
 </body>
 </html>
