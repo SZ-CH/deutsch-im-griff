@@ -68,7 +68,7 @@ main{min-height:60vh}
 @container(max-width:560px){.zeit{grid-template-columns:minmax(0,1fr);border-left:3px solid var(--blau);margin:0 0 0 7px}.stufen{font-size:14px}.stufen>div{padding:8px 6px}#app .zeit>li{border-top:0;padding:0 0 14px 18px}#app .zeit>li:last-child{padding-bottom:0}.zeit>li::before{left:-9px;top:5px}.zeit>li:last-child::after{content:none}#app .weg>li{gap:0 28px}.weg .er::before{width:28px}.weg .fr,.weg .er{padding:9px;overflow-wrap:break-word;hyphens:auto}.bild :is(th,td){font-size:15px;padding-right:6px;hyphens:auto}}
 @container(max-width:300px){.bild :is(th,td){font-size:13.5px;padding-right:4px}}
 @media print{.bild *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-.quellen{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;font-size:14.5px;color:var(--mut)}@media(max-width:420px){main h1{font-size:30px;hyphens:auto;overflow-wrap:anywhere}}.quellen h3{color:var(--ink)}.quellen ul{list-style:none;padding:0}.quellen li{padding-left:1.8em;text-indent:-1.8em;overflow-wrap:anywhere}
+.bg{all:unset;cursor:pointer;border-bottom:2px dotted var(--blau)}.bg:hover{background:var(--feld)}.bg:focus-visible{outline:3px solid var(--blau);outline-offset:2px;border-radius:2px}.bg[aria-expanded=true]{background:var(--feld)}.erkl{display:block;background:var(--feld);color:var(--ink);border-left:4px solid var(--blau);border-radius:4px;padding:8px 12px;margin:8px 0;font-size:16px;font-weight:400;line-height:1.5}.glo{columns:2 340px;column-gap:44px;margin:0 0 26px}.glo>div{break-inside:avoid;border-bottom:1px solid var(--line);padding:10px 0 10px 40px;position:relative}.glo dt{font-weight:700;margin:0}.glo dd{margin:0}.glo .bu{position:absolute;left:0;color:var(--blau);font-size:22px;line-height:1.2}@media print{.bg{border:0}}.quellen{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;font-size:14.5px;color:var(--mut)}@media(max-width:420px){main h1{font-size:30px;hyphens:auto;overflow-wrap:anywhere}}.quellen h3{color:var(--ink)}.quellen ul{list-style:none;padding:0}.quellen li{padding-left:1.8em;text-indent:-1.8em;overflow-wrap:anywhere}
 .ziel{min-height:62px;border:2px dashed var(--mut);border-radius:8px;padding:8px;margin-bottom:12px}
 .zu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin-bottom:22px}
 .rm{border-radius:8px;padding:14px 18px;margin:18px 0;background:var(--soft)}.rm.g{background:var(--gutbg)}.rm.f{background:var(--rosa)}.rm p{margin:0 0 .4em}.rm p:last-child{margin:0}
@@ -80,7 +80,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser. Bei Online-Vorlesestimmen kann der vorgelesene Text an den Anbieter der Stimme übermittelt werden.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.11, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.12, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -4596,6 +4596,108 @@ w|re|Welche Reihenfolge passt für eine Bewerbung?|Stelle suchen, Unterlagen sch
 ` } },
 };
 
+/* Begriffe: Name (! = mehrdeutig, nur in Theorie und Rückmeldung) | Formen | Erklärung */
+const BEGRIFFE = `# Laute und Buchstaben
+Vokal|Vokal(?:e/en/s)?|Selbstlaut: a, e, i, o, u. Auch die Umlaute ä, ö und ü sind Vokale.
+Konsonant|(?:Doppel)?(?:K/k)onsonant(?:en)?|Mitlaut: alle Buchstaben ausser den Vokalen, zum Beispiel b, m, r, t.
+Umlaut|Umlaut(?:e/en/s)?|Die Buchstaben ä, ö und ü.
+Laut|(?:f-/s-/k-)?Laut(?:e/en/s)?|Ein einzelner Klang, den du beim Sprechen hörst. Buchstaben schreibst du, Laute hörst du.
+Silbe|(?:Sprech)?[Ss]ilben?|Ein Teil eines Wortes, den du beim langsamen Sprechen klatschen kannst: Ho-tel hat zwei Silben.
+Alphabet|Alphabet(?:s)?|Die Buchstaben in ihrer festen Reihenfolge, von A bis Z.
+Apostroph|Apostroph(?:e/en/s)?|Das Zeichen ’. Es zeigt meist, dass etwas weggelassen ist: Wie geht’s?
+# Teile von Wörtern
+Wortstamm|Wortstamm(?:s)?/Wortstämme/Stamm|Der Hauptteil eines Wortes, der die Bedeutung trägt: fahr in fahren, Fahrer und abfahren.
+Vorsilbe (Präfix)|Vorsilben?/Präfixe?|Ein Wortteil vor dem Stamm: ver- in verkaufen, un- in unklar.
+Nachsilbe (Suffix)|Nachsilben?/Suffixe?|Ein Wortteil nach dem Stamm: -ung in Rechnung, -lich in freundlich.
+Endung|(?:Personal)?[Ee]ndung(?:en)?|Der Schluss eines Wortes. Er kann sich verändern: lern-e, lern-st, lern-t.
+Wortfamilie|Wortfamilien?|Wörter mit dem gleichen Stamm: fahren, Fahrer, Abfahrt.
+Wortfeld|Wortfeld(?:er/ern/s)?|Wörter mit ähnlicher Bedeutung: gehen, laufen, rennen, schlendern.
+Grundwort|Grundwort(?:es/s)?/Grundwörter|Der letzte Teil eines zusammengesetzten Wortes. Bei «Haustür» ist es «Tür».
+Bestimmungswort|Bestimmungswort(?:es/s)?/Bestimmungswörter|Der vordere Teil eines zusammengesetzten Wortes. Er beschreibt den hinteren Teil genauer. Bei «Haustür» ist es «Haus».
+Fugenelement|Fugen-?[a-zäöü]*|Ein Buchstabe oder eine Silbe zwischen zwei Wortteilen: das s in Arbeitsplatz.
+# Wortarten
+Wortart|Wortart(?:en)?|Eine Gruppe von Wörtern mit den gleichen Eigenschaften. In der Schweizer Schule sind es fünf: Nomen, Verb, Adjektiv, Pronomen, Partikel.
+Nomen|Nomen(?:s)?|Namen für Personen, Dinge und Gedanken: Haus, Köchin, Freude. Nomen schreibst du gross. Andere Namen dafür: Substantiv, Hauptwort.
+Verb|Verb(?:en/s)?|Wort für eine Tätigkeit, einen Vorgang oder einen Zustand: arbeiten, regnen, sein.
+Adjektiv|Adjektiv(?:e/en/s)?|Wort, das sagt, wie etwas ist: klein, müde, blau.
+Pronomen|Pronomen(?:s)?|Wort, das ein Nomen begleitet oder ersetzt: ich, dein, die, dieser.
+Partikel|Partikeln?|Wort, das sich nie verändert: und, mit, nicht, heute.
+Artikel!|Artikel(?:n/s)?|Kleines Wort vor dem Nomen: der, die, das, ein, eine.
+Begleiter!|Begleiter(?:n/s)?|Ein Wort, das vor einem Nomen steht und dazugehört: der, mein, dieser.
+Präposition|(?:P/p)räposition(?:en)?|Wort wie in, auf, mit, wegen. Es steht meist vor dem Nomen und bestimmt dessen Fall.
+Konjunktion|Konjunktion(?:en)?|Wort, das Wörter oder Sätze verbindet: und, aber, weil, dass.
+Adverb|Adverb(?:ien)?|Wort, das sagt, wann, wo oder wie etwas geschieht: heute, dort, gern.
+Interjektion|Interjektion(?:en)?|Ausruf wie ach, oh oder au.
+Relativpronomen|Relativpronomen(?:s)?|Wort, das einen Relativsatz einleitet: der Bus, der um acht fährt.
+Modalverb|Modalverb(?:en/s)?|Die Verben dürfen, können, mögen, müssen, sollen und wollen. Sie stehen meist mit einem zweiten Verb: Ich muss arbeiten.
+Hilfsverb|Hilfsverb(?:en/s)?|Die Verben haben, sein und werden, wenn sie eine Zeitform oder das Passiv bilden: Ich habe gelernt.
+# Fall, Geschlecht und Zahl
+Fall!|Fall(?:s)?/Fälle(?:n)?|Die Form, die ein Nomen im Satz hat. Es gibt vier Fälle: Nominativ, Akkusativ, Dativ und Genitiv.
+Nominativ|Nominativ(?:s)?|Der Fall mit der Frage «Wer oder was?»: Der Koch schneidet Brot.
+Akkusativ|Akkusativ(?:s)?|Der Fall mit der Frage «Wen oder was?»: Ich sehe den Koch.
+Dativ|Dativ(?:s)?|Der Fall mit der Frage «Wem?»: Ich helfe dem Koch.
+Genitiv|Genitiv(?:s)?|Der Fall mit der Frage «Wessen?»: das Messer des Kochs.
+Deklinieren|(?:D/d)eklinier(?:en/st/t)/Deklination|Ein Nomen und seine Begleiter in den richtigen Fall setzen: der Koch, den Koch, dem Koch.
+Genus|Genus|Das grammatische Geschlecht eines Nomens: männlich (der), weiblich (die) oder sächlich (das).
+Numerus|Numerus|Die Zahl: Einzahl oder Mehrzahl.
+Singular|Singular(?:s)?|Einzahl: das Haus.
+Plural|Plural(?:s)?|Mehrzahl: die Häuser.
+Komparativ|Komparativ(?:s)?|Die Vergleichsform des Adjektivs: schneller, grösser, besser.
+Superlativ|Superlativ(?:e/s)?|Die höchste Steigerungsform: am schnellsten, der beste.
+# Formen des Verbs
+Konjugieren|(?:K/k)onjugier(?:en/st/t)/Konjugation|Das Verb an die Person anpassen: ich lerne, du lernst, wir lernen.
+Konjugiertes Verb|konjugierte[nrms]?|Ein konjugiertes Verb ist an die Person angepasst: Ich lerne. Das Gegenteil ist die Grundform: lernen.
+Grundform (Infinitiv)|Grundform(?:en)?/(?:zu-)?Infinitiv(?:e/en/s)?|Die Form des Verbs, die im Wörterbuch steht: arbeiten, sein, lernen.
+Infinitivgruppe|Infinitivgruppen?|Eine Grundform mit «zu» und weiteren Wörtern: den Auftrag rechtzeitig abzuschliessen.
+Partizip II|Partizip(?: II)?(?:s)?|Form des Verbs für Perfekt und Passiv, oft mit ge-: gelernt, geschrieben, repariert.
+Zeitform|Zeitform(?:en)?|Form des Verbs, die zeigt, wann etwas geschieht: ich lerne, ich lernte, ich habe gelernt.
+Präsens|Präsens|Gegenwart: Ich lerne.
+Präteritum|Präteritum(?:s)?|Vergangenheit, vor allem in geschriebenen Texten: Ich lernte.
+Perfekt|Perfekt(?:s)?|Vergangenheit mit haben oder sein, vor allem beim Sprechen: Ich habe gelernt.
+Plusquamperfekt|Plusquamperfekt(?:s)?|Vorvergangenheit. Etwas war schon vorher geschehen: Ich hatte gelernt.
+Futur|Futur(?:s)?(?: II?)?|Zukunft oder Vermutung, gebildet mit «werden»: Ich werde lernen.
+Aktiv!|Aktiv(?:s/satz)?|Form, bei der wichtig ist, wer etwas tut: Der Mechaniker repariert das Auto.
+Passiv|Passiv(?:s/satz/sätze/sätzen)?|Form, bei der wichtig ist, was geschieht: Das Auto wird repariert.
+Indikativ|Indikativ(?:s)?|Die normale Form für Tatsachen: Er hat Zeit.
+Konjunktiv|Konjunktiv(?:s)?(?: II?)?|Form für Wünsche, Unwirkliches und indirekte Rede: Ich hätte gern Zeit. Sie sagt, er habe Zeit.
+Imperativ|Imperativ(?:e/s)?|Befehlsform: Komm! Warten Sie bitte!
+# Teile des Satzes
+Satzglied|Satzglied(?:er/ern/s)?|Ein Teil des Satzes, den du als Ganzes verschieben kannst: Am Montag / beginnt / der Kurs.
+Subjekt|Subjekt(?:e/s)?|Das Satzglied, das auf «Wer oder was?» antwortet: Der Koch schneidet Brot.
+Prädikat|Prädikat(?:e/s)?|Das Verb im Satz mit allen Verbteilen: Ich habe das Brot geschnitten.
+Objekt!|(?:Akkusativ/Dativ/Genitiv)?[Oo]bjekt(?:e/en/s)?|Satzglied, das das Verb ergänzt. Es antwortet meist auf «Wen oder was?» oder «Wem?»: Ich helfe dir.
+Adverbiale Bestimmung|(?:A/a)dverbialen? Bestimmung(?:en)?|Satzglied, das sagt, wann, wo, wie oder warum etwas geschieht: Wir treffen uns am Montag.
+Umstellprobe|Umstellprobe|Du verschiebst Teile des Satzes. Was zusammen am Satzanfang stehen kann, ist ein Satzglied.
+Ersatzprobe|Ersatzprobe|Du ersetzt ein Wort oder einen Satzteil durch ein anderes Wort und prüfst, ob der Satz noch stimmt.
+Einschub|Einsch(?:ub/übe/üben)|Eine Zusatzinformation mitten im Satz: Herr Frei, mein Chef, ist krank.
+# Sätze
+Hauptsatz|Hauptsatz(?:es)?/Hauptsätzen?|Ein Satz, der allein stehen kann. Das konjugierte Verb steht meist an zweiter Stelle: Ich komme später.
+Nebensatz|Nebensatz(?:es)?/Nebensätzen?|Ein Satz, der nicht allein stehen kann. Das konjugierte Verb steht meist am Schluss: weil der Bus Verspätung hat.
+Relativsatz|Relativsatz(?:es)?/Relativsätzen?|Ein Nebensatz, der ein Nomen genauer beschreibt: der Bus, der um acht fährt.
+Teilsatz|Teilsatz(?:es)?/Teilsätzen?|Ein Teil eines längeren Satzes mit eigenem Verb.
+Satzreihe|Satzreihen?|Zwei oder mehr verbundene Hauptsätze: Ich koche, und du deckst den Tisch.
+Satzgefüge|Satzgefügen?|Ein Hauptsatz mit mindestens einem Nebensatz: Ich komme später, weil der Bus Verspätung hat.
+Aussagesatz|(?:Haupta/A)ussagesatz(?:es)?/Aussagesätzen?|Ein Satz, der etwas mitteilt: Heute regnet es.
+Entscheidungsfrage|Entscheidungsfragen?|Eine Frage, auf die du mit Ja oder Nein antwortest: Kommst du?
+Ergänzungsfrage|Ergänzungsfragen?|Eine Frage mit Fragewort: Wann kommst du?
+Direkte Rede|[Dd]irekten? Rede|Du gibst wörtlich wieder, was jemand sagt: Er sagt: «Ich komme.»
+Indirekte Rede|[Ii]ndirekten? Rede|Du gibst mit eigenen Worten wieder, was jemand sagt: Er sagt, er komme.
+# Bedeutung und Stil
+Synonym|Synonym(?:e/en/s)?|Wort mit gleicher oder sehr ähnlicher Bedeutung: beginnen, anfangen.
+Antonym|Antonym(?:e/en/s)?|Wort mit gegenteiliger Bedeutung: hell, dunkel.
+Fremdwort|Fremdwort(?:es/s)?/Fremdwörtern?|Wort aus einer anderen Sprache, dem man die Herkunft oft noch ansieht: Computer, Restaurant.
+Fachwort|Fachwort(?:es/s)?/Fachwörtern?|Wort, das in einem Beruf oder Fachgebiet eine genaue Bedeutung hat: Diagnose, Lackierung.
+Redewendung|Redewendung(?:en)?|Feste Wortgruppe mit einer übertragenen Bedeutung: den Faden verlieren.
+Sprichwort|Sprichwort(?:es/s)?/Sprichwörtern?|Fester ganzer Satz mit einer Lebensweisheit: Übung macht den Meister.
+Standardsprache|Standardsprache|Das Deutsch, das du in der Schule, in Briefen und in Bewerbungen brauchst. In der Schweiz sagt man auch Hochdeutsch.
+Umgangssprache|Umgangssprache|Lockere Alltagssprache, zum Beispiel unter Freunden: Das ist mega cool.
+Dialekt|Dialekt(?:e/en/s)?|Sprache einer Region, zum Beispiel Berndeutsch.
+Helvetismus|Helvetism(?:us/en)|Wort, das vor allem in der Schweiz gebraucht wird und hier richtig ist: parkieren, Traktandum.
+Traktandum|Traktand(?:um/en)|Schweizer Wort für einen Punkt auf der Liste einer Sitzung.
+Floskel|Floskeln?|Abgenutzte Formulierung, die wenig aussagt.
+neutral|neutral(?:e/en/er/es)?|Ohne Wertung, weder positiv noch negativ.
+sachlich|sachlich(?:e/en/er/es)?|Ohne Gefühle und persönliche Wertung, nur mit Tatsachen.
+ironisch|ironisch(?:e/en/er/es)?|Man sagt das Gegenteil von dem, was man meint, oft als Spott.`;
 </script>
 <script>
 /* qrcode-generator 1.4.4, Kazuhiko Arase, MIT-Lizenz */
@@ -7076,7 +7178,7 @@ const rubThemen=r=>themen(r).filter(da);
 
 function start(){
   const l=S.lauf,f=faellig().length;
-  zeig(`<section class="held"><div class="w"><div><h1>Teste dein Deutsch und übe, was dir fehlt</h1><p>Mache einen kurzen Test. Danach siehst du, was du schon kannst und was sich für dich besonders zu üben lohnt.</p>
+  zeig(`<section class="held"><div class="w"><div><h1>Teste dein Deutsch und übe, was dir fehlt</h1><p>Mache einen Rubriktest. Danach siehst du, was du schon kannst und welches Thema sich für dich besonders zu üben lohnt.</p>
   <div class="reihe"><a class="btn voll" href="#selbsttest">Testen</a><a class="btn" href="#ueben">Üben</a><a class="btn" href="#wiederholen">Wiederholen${f?` (${f})`:''}</a><a class="btn" href="#theorie">Theorie</a>${l?'<button id="weiter">Weiterfahren</button>':'<a class="btn" href="#themen" id="zuth">Thema wählen</a>'}</div></div>
   <div class="blatt" role="img" aria-label="Korrigierter Satz: Ich weiss, dass du beim Schreiben besser wirst."><p aria-hidden="true">Ich weiss<i>,</i> das<i>s</i> du beim <s>s</s><i>S</i>chreiben <s>wider</s> <i>wieder</i> besser wirst.</p></div></div></section>
   <section class="band" id="themen-liste"><div class="w"><h2>Themen auf Niveau ${NIV[S.niv]}</h2><p>Du kannst das Niveau oben jederzeit wechseln. ${S.niv==='b'?'Basis hat kurze Sätze und eine Schwierigkeit pro Aufgabe.':'Erweitert hat längere Sätze und mehr Ausnahmen.'}</p>
@@ -7112,10 +7214,30 @@ function ueben(){
   <p><a class="btn" href="#selbsttest">Testen</a></p></div></section>`);
   $$('[data-rk]').forEach(b=>b.onclick=()=>regelnUeben(b.dataset.rk));$$('[data-ru]').forEach(b=>b.onclick=()=>runde(b.dataset.ru,+b.dataset.k));$$('[data-di]').forEach(b=>b.onclick=()=>diktat(b.dataset.di));
 }
+/* Begriffe: antippen zeigt die Erklärung; ohne Lookbehind, damit es auch auf älteren iPhones läuft */
+const BEG=BEGRIFFE.split('\n').filter(z=>z[0]!=='#').map(z=>{const [n,f,e]=z.split('|');return{n:n.replace('!',''),x:n.includes('!'),r:f.replace(/\//g,'|'),e}});
+const BRE=new RegExp('(^|[^0-9A-Za-zÄÖÜäöüé-])(?:'+BEG.map(b=>`(${b.r})`).join('|')+')(?![0-9A-Za-zÄÖÜäöüé-])');
+function begr(el,eng=false){if(!el)return;const da=new Set,tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];
+  while(tw.nextNode())if(!tw.currentNode.parentElement.closest('button,a,summary,label,select,h1,h2,h3,.bild,.quellen,.erkl,.klein,.falsch,.richtig,.kb'))ns.push(tw.currentNode);
+  for(let k of ns){let ab=0;for(;;){const m=BRE.exec(k.data.slice(ab));if(!m)break;
+    const i=m.slice(2).findIndex(v=>v!=null),b=BEG[i],p=ab+m.index+m[1].length,w=m[i+2];
+    if(da.has(b.n)||eng&&b.x){ab=p+w.length;continue}
+    da.add(b.n);const rest=k.splitText(p);k=rest.splitText(w.length);ab=0;
+    const t=document.createElement('button');t.type='button';t.className='bg';t.textContent=w;t.setAttribute('aria-expanded','false');t.setAttribute('aria-label',w+', Begriff erklären');rest.replaceWith(t);
+    t.onclick=()=>{const zu=t.erk;if(zu){zu.remove();t.erk=null;t.setAttribute('aria-expanded','false');return}
+      const s=document.createElement('span');s.className='erkl';s.setAttribute('role','status');t.closest('li,p,dd,dt').append(s);s.innerHTML=`<strong>${esc(b.n)}:</strong> ${esc(b.e)}`;t.erk=s;t.setAttribute('aria-expanded','true')}}}}
+function glossar(){
+  const L=[...BEG].sort((a,b)=>a.n.localeCompare(b.n,'de'));let bu='';
+  zeig(`<section class="band"><div class="w"><p><a href="#theorie">Theorie</a></p><h1>Glossar</h1><p>Hier findest du ${L.length} zentrale Begriffe von A bis Z, kurz erklärt.</p>
+  <p><label for="bs">Begriff suchen</label><br><input id="bs" type="search" autocomplete="off" placeholder="zum Beispiel Vokal"></p><p id="bn" class="klein" role="status"></p>
+  <dl class="glo">${L.map(b=>{const c=b.n[0].toUpperCase(),k=c!==bu;bu=c;return`<div><dt>${k?`<span class="bu" aria-hidden="true">${c}</span>`:''}${esc(b.n)}</dt><dd>${esc(b.e)}</dd></div>`}).join('')}</dl>
+  <p><a class="btn" href="#theorie">Theorie</a></p></div></section>`);
+  $('#bs').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;$$('.glo>div').forEach((d,i)=>{const j=(L[i].n+' '+L[i].e).toLowerCase().includes(q);d.hidden=!j;if(j)n++});$('#bn').textContent=q?(n?`${n} gefunden`:'Kein Begriff gefunden.'):''}}
 function theorie(){
   zeig(`<section class="band"><div class="w"><h1>Theorie</h1><p>Wähle eine Rubrik und dann ein Thema. Zu jedem Thema findest du die Regeln mit Beispielen, einen Merktrick und einen typischen Fehler. Danach kannst du direkt üben. Niveau: ${NIV[S.niv]}, oben wechselbar.</p>
+  <div class="hinw reihe" style="justify-content:space-between"><div style="flex:1 1 260px"><h3 style="margin:0">Glossar</h3><span class="klein">Zentrale Begriffe von A bis Z, zum Beispiel Vokal, Konsonant oder Prädikat</span></div><a class="btn voll" href="#glossar">Glossar öffnen</a></div>
   ${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>`<div class="hinw reihe" style="justify-content:space-between"><div style="flex:1 1 260px"><h3 style="margin:0">${esc(name(t))}</h3><span class="klein">${esc(THEORIE[t].r[0])}</span></div><a class="btn voll" href="#thema-${slug(t)}" aria-label="Theorie lesen: ${esc(name(t))}">Theorie lesen</a></div>`).join('')}</details>`).join('')}
-  <p><a class="btn" href="#ueben">Üben</a></p></div></section>`);
+  <p class="reihe"><a class="btn" href="#ueben">Üben</a><a class="btn" href="#glossar">Glossar</a></p></div></section>`);
 }
 /* Darstellungen zur Theorie */
 const bild=t=>BILDER[t].split('\n').map(z=>{
@@ -7132,7 +7254,7 @@ const bild=t=>BILDER[t].split('\n').map(z=>{
   return`<figure class="bild"><figcaption>${m(titel)}</figcaption>${inhalt}</figure>`}).join('');
 function thema(t){
   const h=THEORIE[t],r=erg(t),n=S.niv,u=hole(t,n,'u');
-  zeig(`<section class="band"><div class="w"><p><a href="#start">Alle Themen</a></p><h1>${esc(name(t))}</h1><div class="zwei"><article id="theo"><h2>Theorie</h2><ul>${h.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  zeig(`<section class="band"><div class="w"><p><a href="#start">Alle Themen</a></p><h1>${esc(name(t))}</h1><div class="zwei"><article id="theo"><h2>Theorie</h2><p class="klein nodruck">Gepunktet unterstrichene Wörter kannst du antippen, dann erscheint eine Erklärung. <a href="#glossar">Zum Glossar</a></p><ul>${h.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <h3>Auf einen Blick</h3>${bild(t)}<h3>Beispiele</h3><ul>${h.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Merktrick</h3><p>${esc(h.m)}</p>
   <h3>Typischer Fehler</h3><p><span class="falsch">Falsch:</span> ${esc(h.x[0])}<br><span class="richtig">Richtig:</span> ${esc(h.x[1])}</p>
   ${n==='e'?`<h3>Das kommt auf Niveau Erweitert dazu</h3><ul>${h.e.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
@@ -7141,6 +7263,7 @@ function thema(t){
   ${t in DIKTATE?`<div class="hinw"><h2>Wortdiktat</h2><p>Du hörst ein Wort und schreibst es auf. 12 Wörter, etwa 5 bis 10 Minuten.</p><button class="voll" id="dik">Wortdiktat starten</button></div>`:''}
   <div class="hinw"><h2>Thementest</h2><p>${dauer(hole(t,n,'t').length)}. Kein Zeitlimit, keine Hilfen.</p><button class="voll" id="tst">Thementest starten</button>${r?`<p style="margin-top:14px">Erstes Ergebnis: ${r.f} %<br>Letztes Ergebnis: ${r.l} %, ${stufe(r.l)}</p>`:''}</div></aside></div></div></section>`);
   vorlKnopf(()=>[...h.r,...h.b,h.m,...(n==='e'?h.e:[]),...$$('.mehr[open] :is(dt,dd)').map(e=>e.textContent.replace(/([^.!?])$/,'$1.'))].join(' '));
+  begr($('#theo'));
   $$('[data-u]').forEach(b=>b.onclick=()=>runde(t,+b.dataset.u));$('#tst').onclick=()=>testen(t);
   if($('#dik'))$('#dik').onclick=()=>diktat(t);
 }
@@ -7158,11 +7281,12 @@ function lauf(){
   ${x.f==='z'?'':`<p class="klein" style="font-size:16px">${ANW[x.f]}</p>`}<form id="fo"><div id="box"></div><div id="rm" aria-live="polite"></div><div class="reihe"><button class="voll" id="ok">${test?(L.i===L.ids.length-1?'Test abschliessen':'Weiter'):'Prüfen'}</button>${x.f==='d'?'':vorl}<button type="button" id="aus">Unterbrechen</button></div></form></div></div></section>`);
   const ok=$('#ok'),lese=feld(x,$('#box'),b=>ok.disabled=!b,L.akt,v=>{L.akt=v;sichern()});
   vorlKnopf(()=>x.f==='d'?`${x.l}. ${x.q.replace('___',x.l)} ${x.l}.`:x.f==='o'?x.q.split('/').sort().join('. '):x.f==='z'?x.q+' '+paare(x.l).map(p=>p[0]).join('. '):frageText(x));
+  if(!test&&x.f==='w'&&!/-r-/.test(x.id))begr($('#box .frage'),true);
   $('#aus').onclick=()=>{location.hash==='#start'||!location.hash?start():location.hash='start'};
-  const hinweis=()=>{$('#rm').innerHTML=`<div class="rm"><p><strong>Noch nicht vollständig richtig.</strong> Versuch es nochmals.</p><p>${esc(teil(x,L.ant[L.i]?.[2]??bewertung(x,L.ant[L.i]?.[0]||'')))}</p><p>Tipp: ${esc(MERKMALE[x.t][x.m][1])}</p></div>`};
+  const hinweis=()=>{$('#rm').innerHTML=`<div class="rm"><p><strong>Noch nicht vollständig richtig.</strong> Versuch es nochmals.</p><p>${esc(teil(x,L.ant[L.i]?.[2]??bewertung(x,L.ant[L.i]?.[0]||'')))}</p><p>Tipp: ${esc(MERKMALE[x.t][x.m][1])}</p></div>`;begr($('#rm'))};
   const feedback=()=>{const [a,g,p=bewertung(x,a)]=L.done,rm=$('#rm');
     rm.innerHTML=`<div class="rm ${g?'g':'f'}"><p><strong>${g?'Richtig.':'Nicht vollständig richtig.'}</strong> ${esc(teil(x,p))} ${g?'':'Die Lösung ist:'}</p><p><strong>${esc(x.f==='f'?`${x.q.match(/\*(.+?)\*/)[1]} → ${x.l}`:g&&x.f==='o'?a:loesung(x))}</strong></p>${x.f==='k'&&x.l?`<p>Auch richtig: ${esc(x.l)}</p>`:''}<p>${esc(x.e)}</p></div>`;
-    const bx=$('#box');bx.inert=true;bx.className=g?'g':'f';bx.querySelectorAll('.opt button,.wort').forEach(b=>b.classList.toggle('ja',pruefe(x,b.dataset.v)));ok.disabled=false;ok.textContent=L.i===L.ids.length-1?'Abschliessen':'Nächste Aufgabe';ok.focus()};
+    begr(rm);const bx=$('#box');bx.inert=true;bx.className=g?'g':'f';bx.querySelectorAll('.opt button,.wort').forEach(b=>b.classList.toggle('ja',pruefe(x,b.dataset.v)));ok.disabled=false;ok.textContent=L.i===L.ids.length-1?'Abschliessen':'Nächste Aufgabe';ok.focus()};
   const weiter=()=>{L.i++;L.vers=0;L.done=null;L.akt=null;sichern();lauf()};
   if(L.done)feedback();else if(L.vers)hinweis();
   $('#fo').onsubmit=e=>{e.preventDefault();if(ok.disabled)return;
@@ -7277,7 +7401,7 @@ function route(){
   const h=location.hash.slice(1);let m;
   if((m=h.match(/^thema-(\d)-(\d+)$/))&&da(m[1]+'.'+m[2]))thema(m[1]+'.'+m[2]);
   else if((m=h.match(/^auftrag-([be])((?:-\d\d+)+)$/))){const t=m[2].slice(1).split('-').map(x=>x[0]+'.'+x.slice(1)).filter(da);t.length?auftrag(m[1],t):start()}
-  else if(h==='theorie')theorie();else if(h==='ueben')ueben();else if(h==='selbsttest')selbsttest();else if(h==='uebersicht')uebersicht();else if(h==='wiederholen')wiederholen();else if(h==='lehrperson')lehrperson();else start();
+  else if(h==='theorie')theorie();else if(h==='glossar'||h==='begriffe')glossar();else if(h==='ueben')ueben();else if(h==='selbsttest')selbsttest();else if(h==='uebersicht')uebersicht();else if(h==='wiederholen')wiederholen();else if(h==='lehrperson')lehrperson();else start();
 }
 $$('[data-niv]').forEach(b=>b.onclick=()=>{S.niv=b.dataset.niv;sichern();const h=location.hash;if(h.startsWith('#auftrag'))location.hash='start';else if($('#ln')){kopf();$('#ln').value=S.niv;$('#ln').oninput()}else if(!app.querySelector('#fo'))route();else kopf()});
 $$('header a').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href'))route()}));
