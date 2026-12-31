@@ -80,7 +80,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser. Bei Online-Vorlesestimmen kann der vorgelesene Text an den Anbieter der Stimme übermittelt werden.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.12, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.13, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -7235,9 +7235,9 @@ function glossar(){
   $('#bs').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;$$('.glo>div').forEach((d,i)=>{const j=(L[i].n+' '+L[i].e).toLowerCase().includes(q);d.hidden=!j;if(j)n++});$('#bn').textContent=q?(n?`${n} gefunden`:'Kein Begriff gefunden.'):''}}
 function theorie(){
   zeig(`<section class="band"><div class="w"><h1>Theorie</h1><p>Wähle eine Rubrik und dann ein Thema. Zu jedem Thema findest du die Regeln mit Beispielen, einen Merktrick und einen typischen Fehler. Danach kannst du direkt üben. Niveau: ${NIV[S.niv]}, oben wechselbar.</p>
-  <div class="hinw reihe" style="justify-content:space-between"><div style="flex:1 1 260px"><h3 style="margin:0">Glossar</h3><span class="klein">Zentrale Begriffe von A bis Z, zum Beispiel Vokal, Konsonant oder Prädikat</span></div><a class="btn voll" href="#glossar">Glossar öffnen</a></div>
   ${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>`<div class="hinw reihe" style="justify-content:space-between"><div style="flex:1 1 260px"><h3 style="margin:0">${esc(name(t))}</h3><span class="klein">${esc(THEORIE[t].r[0])}</span></div><a class="btn voll" href="#thema-${slug(t)}" aria-label="Theorie lesen: ${esc(name(t))}">Theorie lesen</a></div>`).join('')}</details>`).join('')}
-  <p class="reihe"><a class="btn" href="#ueben">Üben</a><a class="btn" href="#glossar">Glossar</a></p></div></section>`);
+  <div class="hinw reihe" style="margin-top:28px;justify-content:space-between"><div style="flex:1 1 260px"><h3 style="margin:0">Glossar</h3><span class="klein">Zentrale Begriffe von A bis Z, zum Beispiel Vokal, Konsonant oder Prädikat</span></div><a class="btn voll" href="#glossar">Glossar öffnen</a></div>
+  <p><a class="btn" href="#ueben">Üben</a></p></div></section>`);
 }
 /* Darstellungen zur Theorie */
 const bild=t=>BILDER[t].split('\n').map(z=>{
