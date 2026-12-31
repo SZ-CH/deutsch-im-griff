@@ -67,7 +67,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.0, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.1, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -6590,7 +6590,7 @@ const rubThemen=r=>themen(r).filter(da);
 
 function start(){
   const l=S.lauf,f=faellig().length;
-  zeig(`<section class="held"><div class="w"><div><h1>Teste dein Deutsch und übe, was dir fehlt</h1><p>Mach einen kurzen Test. Danach siehst du, was du schon kannst und woran du arbeiten kannst.</p>
+  zeig(`<section class="held"><div class="w"><div><h1>Teste dein Deutsch und übe, was dir fehlt</h1><p>Mach einen kurzen Test. Danach siehst du, was du schon kannst und was sich für dich besonders zu üben lohnt.</p>
   <div class="reihe"><a class="btn voll" href="#selbsttest">Testen</a><a class="btn" href="#ueben">Üben</a><a class="btn" href="#wiederholen">Wiederholen${f?` (${f})`:''}</a><a class="btn" href="#theorie">Theorie</a>${l?'<button id="weiter">Weiterfahren</button>':'<a class="btn" href="#themen" id="zuth">Thema wählen</a>'}</div></div>
   <div class="blatt" role="img" aria-label="Korrigierter Satz: Ich weiss, dass du beim Schreiben besser wirst."><p aria-hidden="true">Ich weiss<i>,</i> das<i>s</i> du beim <s>s</s><i>S</i>chreiben <s>wider</s> <i>wieder</i> besser wirst.</p></div></div></section>
   ${S.ger?'':`<section class="band hell"><div class="w"><h2>Welches Gerät benutzt du?</h2><p>Auf deinem eigenen Gerät speichern wir deinen Lernstand im Browser. Auf einem gemeinsamen Gerät wird er beim Schliessen gelöscht.</p><div class="reihe"><button class="voll" data-ger="eigen">Eigenes Gerät</button><button data-ger="geteilt">Gemeinsames Gerät</button></div></div></section>`}
