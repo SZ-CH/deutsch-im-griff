@@ -55,6 +55,18 @@ main{min-height:60vh}
 #box.f :is(.opt button,.wort)[aria-pressed=true]{background:var(--rosa);border-color:var(--rot)}#box :is(.opt button,.wort).ja{background:var(--gutbg);border-color:var(--gut)}#box.g .ko[aria-pressed=true]::before{color:var(--gut)}#box.g input{border-color:var(--gut);background:var(--gutbg)}#box.f input{border-color:var(--rot);background:var(--rosa)}
 .ueb{max-width:760px;margin-bottom:14px}.ueb .bar{margin-bottom:4px}.ueb p{margin:0}
 .mehr{border:2px solid var(--line);border-radius:8px;margin-bottom:12px;max-width:66ch}.mehr summary{cursor:pointer;font-weight:650;color:var(--blau);padding:11px 16px;min-height:44px}.mehr dl{margin:0;padding:0 16px 14px}.mehr dt{font-weight:700;margin-top:12px}.mehr dd{margin:0}
+.bild{container-type:inline-size;margin:0 0 18px;padding:16px;border:1px solid var(--line);border-radius:8px;break-inside:avoid}.bild figcaption{font-weight:650;margin-bottom:12px}.bild mark{background:none;color:var(--blau);font-weight:700}.bild small{display:block;font-size:13.5px;color:var(--mut);line-height:1.35}
+.weg{list-style:none;margin:0;padding:0}#app .weg>li{margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px}.weg .fr,.weg .er{padding:10px 12px;border-radius:8px;align-self:stretch}.weg .fr{border:2px solid var(--blau);font-weight:600;display:flex;align-items:center}.weg .er{background:var(--feld);position:relative}.weg .er::before{content:"ja";position:absolute;right:100%;top:50%;transform:translateY(-50%);width:34px;text-align:center;font-size:13.5px;font-weight:650;color:var(--blau)}.weg .ne{grid-column:1/-1;padding:5px 14px;font-size:13.5px;font-weight:650;color:var(--blau)}.weg .er.ende{grid-column:1/-1}.weg .er.ende::before{content:none}.weg strong,.baum strong,.zeit strong{display:block}
+.baum{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:12px}.baum>div{background:var(--feld);border-radius:8px;padding:12px}.baum strong{font-size:17px;letter-spacing:-.01em}.zeit strong{font-size:16px}
+.bild table{border-collapse:collapse;width:100%}.bild :is(th,td){text-align:left;vertical-align:top;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);overflow-wrap:break-word}.bild thead th{border-bottom:2px solid var(--blau)}.bild tbody th{font-weight:600}.bild tbody tr:last-child>*{border-bottom:0}
+.satz{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:stretch}.satz:last-child{margin-bottom:0}.satz>span{border-radius:6px;padding:6px 10px;border:2px solid transparent;max-width:100%}.satz small{color:inherit!important}.satz .h{background:var(--feld)}.satz .n{border:2px dashed var(--blau)}.satz .v{background:var(--blau);color:var(--auf)}.satz .k{border-color:var(--blau);font-weight:700}.satz .p{border-color:var(--line)}.zz{margin:0 0 6px;font-weight:600}
+.pfeil{list-style:none;margin:0;padding:0}#app .pfeil>li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;padding:0}#app .pfeil>li:last-child{margin:0}.pfeil span{background:var(--feld);border-radius:6px;padding:6px 10px}.pfeil span:first-child{background:none;border:2px solid var(--line)}.pfeil i{font-style:normal;color:var(--blau);font-weight:700}
+.zeit{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px}#app .zeit>li{margin:0;padding:18px 0 0;border-top:3px solid var(--blau);position:relative}.zeit>li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--blau)}.zeit>li:last-child::after{content:"";position:absolute;right:0;top:-8.5px;border:7px solid transparent;border-left:11px solid var(--blau);border-right:0}
+.stufen{display:flex;align-items:flex-end;gap:8px}.stufen>div{flex:1;min-width:0;background:var(--feld);border-radius:6px 6px 0 0;padding:10px;border-top:4px solid var(--blau);overflow-wrap:break-word}.stufen>div:nth-child(2){min-height:104px}.stufen>div:nth-child(3){min-height:140px}
+@media(max-width:600px){.bild{padding:14px 12px}}
+@container(max-width:560px){.zeit{grid-template-columns:minmax(0,1fr);border-left:3px solid var(--blau);margin:0 0 0 7px}.stufen{font-size:14px}.stufen>div{padding:8px 6px}#app .zeit>li{border-top:0;padding:0 0 14px 18px}#app .zeit>li:last-child{padding-bottom:0}.zeit>li::before{left:-9px;top:5px}.zeit>li:last-child::after{content:none}#app .weg>li{gap:0 28px}.weg .er::before{width:28px}.weg .fr,.weg .er{padding:9px;overflow-wrap:break-word;hyphens:auto}.bild :is(th,td){font-size:15px;padding-right:6px;hyphens:auto}}
+@container(max-width:300px){.bild :is(th,td){font-size:13.5px;padding-right:4px}}
+@media print{.bild *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .quellen{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;font-size:14.5px;color:var(--mut)}@media(max-width:420px){main h1{font-size:30px;hyphens:auto;overflow-wrap:anywhere}}.quellen h3{color:var(--ink)}.quellen ul{list-style:none;padding:0}.quellen li{padding-left:1.8em;text-indent:-1.8em;overflow-wrap:anywhere}
 .ziel{min-height:62px;border:2px dashed var(--mut);border-radius:8px;padding:8px;margin-bottom:12px}
 .zu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin-bottom:22px}
@@ -67,7 +79,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.6, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.7, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -929,6 +941,58 @@ const THEORIEQUELLEN = {
   "6.4": [["eu", ""], ["id", ""], ["km", ""]],
   "6.5": [["qu", ""], ["wy", ""]],
   "6.6": [["bu", ""], ["km", "S. 11"], ["bb", ""]],
+};
+
+/* Darstellungen zur Theorie: Art|Titel|Teile. *…* hebt hervor. */
+const BILDER = {
+"1.1": `weg|Verdoppelst du den Konsonanten?|Ist der Vokal lang?~nicht verdoppeln~kam, Plan, Schule|Folgen im Wortstamm zwei verschiedene Konsonanten?~nicht verdoppeln~Hi*lf*e, Ho*lz*, kra*nk*|~verdoppeln~Ha*mm*er, Ja*ck*e, Ka*tz*e`,
+"1.2": `baum|So zeigst du einen langen Vokal|mit ie~das lange i~M*ie*te, sp*ie*len|mit h~oft vor l, m, n und r~Za*h*l, ne*h*men|mit doppeltem Vokal~nur aa, ee und oo~H*aa*r, M*ee*r, B*oo*t|ohne Zeichen~viele Wörter~Schule, Plan`,
+"1.3": `pfeil|Ein verwandtes Wort zeigt dir den Buchstaben|Hun…?~die Hun*d*e~der Hun*d*|Ber…?~die Ber*g*e~der Ber*g*|H…nde?~die H*a*nd~die H*ä*nde|H…ser?~das H*au*s~die H*äu*ser`,
+"1.4": `weg|Gross oder klein?|Steht das Wort am Satzanfang?~gross~*D*ie Werkstatt ist offen.|Ist es die höfliche Anrede?~gross~Ich danke *I*hnen.|Gehört ein Artikel zu diesem Wort?~gross~das *H*aus, beim *A*rbeiten|~klein~gross, arbeiten, heute`,
+"1.5": `weg|Zusammen oder getrennt?|Ist es ein zusammengesetztes Nomen?~zusammen~das Schulhaus|Ist es eine Verbindung mit «sein»?~getrennt~da sein|Sind es zwei Verben?~meist getrennt~schwimmen gehen|Betonst du bei einem Verb nur den ersten Teil?~meist zusammen~*auf*stehen, *mit*kommen|~meist getrennt~Velo fahren`,
+"1.6": `weg|das oder dass?|Passt «dieses»?~das~*Das* glaube ich nicht. (Dieses glaube ich nicht.)|Passt «welches»?~das~Das Paket, *das* heute kommt, ist schwer.|~dass~Ich weiss, *dass* du kommst.`,
+"1.7": `baum|Zeit oder Verb?|sei*t*~Zei*t*: Beide enden mit t.~*seit* gestern, *seit* 2020|sei*d*~Verb «sein»: ihr seid~Ihr *seid* da. *Seid* leise!`,
+"1.8": `baum|Noch einmal oder gegen?|w*ie*der~noch einmal oder zurück~*wieder*holen, *wieder* da sein|w*i*der~gegen~*wider*sprechen, *Wider*stand`,
+"1.9": `tab|Darauf kannst du dich verlassen|Wort~Regel~Beispiel|Endung -tion~immer mit t~Informa*tion*|Endung -ieren~immer mit ie~repar*ieren*|englisch auf -y~Mehrzahl mit s~Hobb*ys*|andere Fremdwörter~merken oder nachschlagen~Theater, Garage`,
+"1.10": `weg|Wo trennst du?|Ist das Wort zusammengesetzt?~zuerst zwischen den Teilen~Haus-tür, Werk-statt|Steht ch, sch oder ck in der Mitte?~vor ch, sch und ck~Kü-che, Ta-sche, Zu-cker|Stehen mehrere Konsonanten in der Mitte?~vor dem letzten~Fens-ter, Was-ser|~nach der Sprechsilbe~Re-gel, Fa-mi-lie`,
+"2.1": `satz|Wo steht das Komma?|Teil 1=Brot=h¦Komma=,=k¦Teil 2=Käse=h¦kein Komma=und=p¦Teil 3=Milch=h|Teil 1=klein=h¦Komma=,=k¦immer mit Komma=aber=p¦Teil 2=schön=h`,
+"2.2": `satz|Das Komma steht zwischen Hauptsatz und Nebensatz|Hauptsatz=Ich komme später=h¦Komma=,=k¦Nebensatz=weil der Bus Verspätung hat.=n|Nebensatz=Weil der Bus Verspätung hat=n¦Komma=,=k¦Hauptsatz=komme ich später.=h|Hauptsatz=Der Bus=h¦Komma=,=k¦Nebensatz=der um acht fährt=n¦Komma=,=k¦Hauptsatz=hat Verspätung.=h`,
+"2.3": `satz|Das Komma trennt den Zusatz ab|Satz=Herr Frei=h¦Komma=,=k¦Einschub=mein Chef=n¦Komma=,=k¦Satz=ist krank.=h|Satz=Ich mag Obst=h¦Komma=,=k¦Zusatz am Schluss=vor allem Äpfel.=n|Anrede=Lea=n¦Komma=,=k¦Satz=kommst du?=h`,
+"2.4": `baum|Was willst du sagen?|Punkt *.*~Ich teile etwas mit.~Ich habe heute frei.|Fragezeichen *?*~Ich will etwas wissen.~Wann beginnt die Pause?|Ausrufezeichen *!*~Ich rufe, warne oder fordere auf.~Achtung, heiss!`,
+"2.5": `satz|Ankündigen oder verbinden?|Ankündigung=Wir brauchen=h¦Doppelpunkt=:=k¦Liste=Mehl, Eier und Milch.=n|ganzer Satz=Tim kocht=h¦Strichpunkt=;=k¦ganzer Satz=Sara deckt den Tisch.=h`,
+"2.6": `satz|Welches Zeichen steht beim Begleitsatz?|Begleitsatz vorne=Er sagt=h¦Doppelpunkt=:=k¦wörtliche Rede=«Ich komme.»=n|wörtliche Rede=«Ich komme»=n¦Komma=,=k¦Begleitsatz hinten=sagt er.=h`,
+"2.7": `weg|Brauchst du einen Apostroph?|Ist es das s der Mehrzahl?~kein Apostroph~die Auto*s*, die Foto*s*|Zeigst du Besitz, und der Name endet auf s, x oder z?~Apostroph, kein weiteres s~Max*’* Auto, Hans*’* Velo|Zeigst du Besitz bei einem anderen Namen?~kein Apostroph~Anna*s* Velo|~meist kein Apostroph~ans, ins, fürs`,
+"2.8": `baum|Verbinden oder trennen?|Bindestrich *-*~verbindet: kurz, ohne Abstand~E*-*Mail, 3*-*Zimmer*-*Wohnung|Gedankenstrich *–*~trennt: länger, mit Abstand~Er kam *–* und ging.`,
+"3.1": `weg|Welche Wortart ist es?|Passt ein Artikel dazu?~Nomen~das *Haus*, die *Freude*|Geht «ich …, du …»?~Verb~ich *lerne*, du *lernst*|Passt es zwischen «der» und ein Nomen?~Adjektiv~der *kleine* Hund|Begleitet oder ersetzt es ein Nomen?~Pronomen~*mein* Velo, *sie*, *dieser*|~Partikel~und, mit, heute`,
+"3.2": `tab|Frage und Artikel zeigen den Fall|Fall~Frage~Beispiel|Nominativ~Wer oder was?~*Der* Koch arbeitet.|Akkusativ~Wen oder was?~Ich sehe *den* Koch.|Dativ~Wem?~Ich helfe *dem* Koch.|Genitiv~Wessen?~das Messer *des* Kochs`,
+"3.3": `tab|Drei Artikel in der Einzahl, einer in der Mehrzahl|Genus~Einzahl~Mehrzahl|männlich~*der* Tisch~*die* Tische|weiblich~*die* Lampe~*die* Lampen|sächlich~*das* Buch~*die* Bücher`,
+"3.4": `tab|Artikel und Adjektiv ändern sich mit dem Fall|Fall~männlich~weiblich~sächlich|Nominativ~de*r* neue~di*e* neue~da*s* neue|Akkusativ~de*n* neue*n*~di*e* neue~da*s* neue|Dativ~de*m* neue*n*~de*r* neue*n*~de*m* neue*n*|Genitiv~de*s* neue*n*~de*r* neue*n*~de*s* neue*n*`,
+"3.5": `tab|Die Endung passt zur Person|Person~lernen~fahren|ich~lern*e*~fahr*e*|du~lern*st*~f*ä*hr*st*|er, sie, es~lern*t*~f*ä*hr*t*|wir~lern*en*~fahr*en*|ihr~lern*t*~fahr*t*|sie~lern*en*~fahr*en*`,
+"3.6": `zeit|Die Zeitformen auf dem Zeitstrahl|noch früher~Plusquamperfekt~Ich hatte gekocht.|vorbei~Perfekt oder Präteritum~Ich habe gekocht. Ich kochte.|jetzt~Präsens~Ich koche.|später~Futur~Ich werde kochen.`,
+"3.7": `stufen|Die drei Stufen|Grundform~schnell|Komparativ~schnell*er*|Superlativ~am schnell*sten*
+baum|als oder wie?|gleich~so … *wie*~Er ist *so* gross *wie* ich.|verschieden~-er … *als*~Er ist gröss*er* *als* ich.`,
+"3.8": `satz|Gleiches Geschehen, anderer Blick|#Aktiv: Wichtig ist, wer etwas tut.|Wer?=Der Koch=h¦Verb=schneidet=v¦Was?=das Brot.=n|#Passiv: Wichtig ist, was geschieht.|Was?=Das Brot=n¦werden=wird=v¦Von wem?=vom Koch=h¦Partizip II=geschnitten.=v`,
+"3.9": `baum|Wie ist es gemeint?|Indikativ~Es ist wirklich so.~Ich *habe* Zeit.|Konjunktiv~Es ist gedacht oder gewünscht.~Ich *hätte* gerne Zeit.|Imperativ~Jemand soll etwas tun.~*Komm!* *Warten* Sie!`,
+"4.1": `satz|Umstellprobe: Was zusammen vor das Verb passt, ist ein Satzglied|Satzglied=Mein Bruder=h¦Verb=kocht=v¦Satzglied=am Abend=h¦Satzglied=Suppe.=h|Satzglied=Am Abend=h¦Verb=kocht=v¦Satzglied=mein Bruder=h¦Satzglied=Suppe.=h|Satzglied=Suppe=h¦Verb=kocht=v¦Satzglied=mein Bruder=h¦Satzglied=am Abend.=h`,
+"4.2": `satz|Frage vom Verb aus|Subjekt: Wer?=Mia=h¦Prädikat=schreibt=v¦Dativobjekt: Wem?=dem Chef=n¦Akkusativobjekt: Was?=einen Brief.=n`,
+"4.3": `satz|Vier Fragen, vier Angaben|Subjekt=Sie=p¦Verb=fährt=v¦Zeit: Wann?=heute=h¦Grund: Warum?=wegen des Regens=h¦Art: Wie?=schnell=h¦Ort: Wohin?=nach Hause.=h`,
+"4.4": `satz|Die Stelle des Verbs verrät es|#Hauptsatz: Das Verb steht an zweiter Stelle.|1. Stelle=Ich=h¦2. Stelle=bleibe=v¦Rest=heute zu Hause.=h|#Nebensatz: Das Verb steht am Schluss.|Einleitewort=weil=k¦Mitte=ich heute krank=n¦Schluss=bin=v`,
+"4.5": `satz|Woraus besteht der Satz?|#Satzreihe: zwei Hauptsätze|Hauptsatz=Ich koche=h¦Konjunktion=, und=k¦Hauptsatz=du deckst den Tisch.=h|#Satzgefüge: Hauptsatz und Nebensatz|Hauptsatz=Ich koche=h¦Konjunktion=, weil=k¦Nebensatz=ich Hunger habe.=n`,
+"4.6": `satz|Wo steht das Verb?|#Ein Verbteil: zweite Stelle|1. Stelle=Heute=h¦2. Stelle=gehe=v¦Rest=ich ins Training.=h|#Zwei Verbteile: zweite Stelle und Satzende|1. Stelle=Ich=h¦2. Stelle=habe=v¦Mitte=gestern im Lager=h¦Satzende=gearbeitet.=v|#Nebensatz: Das konjugierte Verb steht am Schluss.|Einleitewort=weil=k¦Mitte=ich gestern gearbeitet=n¦Schluss=habe=v`,
+"4.7": `tab|Die Stelle des Verbs|Satzart~Verb~Beispiel|Aussagesatz~2. Stelle~Der Laden *ist* offen.|Frage mit W-Wort~2. Stelle~Wann *kommst* du?|Ja-Nein-Frage~1. Stelle~*Ist* der Laden offen?|Aufforderung~1. Stelle~*Öffne* den Laden!`,
+"5.1": `satz|Ein Wort in Bausteinen|Vorsilbe=Un=n¦Wortstamm=freund=v¦Nachsilbe=lich=h¦Nachsilbe=keit=h|Vorsilbe=ver=n¦Wortstamm=kauf=v¦Endung=en=p`,
+"5.2": `baum|Gleicher Stamm oder ähnliche Bedeutung?|Wortfamilie~gleicher Stamm~*back*en, *Bäck*er, Ge*bäck*|Wortfeld~ähnliche Bedeutung~sagen, rufen, flüstern, erzählen`,
+"5.3": `satz|Das letzte Wort bestimmt den Artikel|#die Tür, also: die Haustür|Bestimmungswort=Haus=n¦Grundwort=tür=v|#der Platz, also: der Arbeitsplatz|Bestimmungswort=Arbeit=n¦Fugenzeichen=s=k¦Grundwort=platz=v`,
+"5.4": `baum|Fast gleich oder Gegenteil?|Synonyme~fast gleiche Bedeutung~beginnen *≈* anfangen|Antonyme~Gegenteil~hell *↔* dunkel`,
+"5.5": `weg|Passt das Fremdwort oder Fachwort?|Kennt die andere Person das Wort sicher?~benutzen~Termin, Restaurant|Gibt es ein einfaches Wort dafür?~ersetzen~Fraktur: *Knochenbruch*|~kurz erklären~die Amortisation, *also die schrittweise Rückzahlung*`,
+"5.6": `pfeil|Vom Bild zur Bedeutung|am Ball bleiben~nicht aufgeben|jemandem die Daumen drücken~jemandem Glück wünschen|Aller Anfang ist schwer.~Am Anfang braucht man Geduld.`,
+"6.1": `satz|Ein genauer Satz beantwortet die Fragen|Wer?=Wir=h¦Was?=treffen uns=v¦Wann?=am Freitag um 8 Uhr=h¦Wo?=beim Bahnhof.=h
+pfeil|Vom schwierigen zum klaren Satz|Die Lieferung erfolgt demnächst.~Wir liefern am Montag.|Um einen Anruf wird gebeten.~Bitte rufen Sie mich an.`,
+"6.2": `weg|Ein Wort kommt mehrmals vor. Was tust du?|Ist es ein Fachwort in einem Vertrag oder einer Anleitung?~behalten~So bleibt alles klar.|Ist mit einem Pronomen klar, wer oder was gemeint ist?~Pronomen einsetzen~Mein Bruder kocht. *Er* macht Pizza.|~anderes, genaues Wort suchen~Ich habe eine Katze. *Das Tier* schläft viel.`,
+"6.3": `tab|Anrede, Text und Gruss passen zusammen|Teil~locker~höflich|Anrede~Hoi Sara~Sehr geehrte Frau Meier|im Text~du, dir, dein~Sie, Ihnen, Ihr|Gruss~Bis bald~Freundliche Grüsse`,
+"6.4": `satz|Umstellen: Das Verb bleibt an zweiter Stelle|1. Stelle=Ich=h¦2. Stelle=trinke=v¦Rest=am Morgen Kaffee.=h|1. Stelle=Am Morgen=h¦2. Stelle=trinke=v¦Rest=ich Kaffee.=h`,
+"6.5": `baum|Welche Sprache passt wohin?|Mundart~im Gespräch~Ich ha Hunger.|Umgangssprache~im Chat mit Freunden~Ich hab Hunger.|Standardsprache~in Brief, Bewerbung und Bericht~Ich habe Hunger.`,
+"6.6": `satz|Das Verbindungswort zeigt den Zusammenhang|Satz 1=Es regnet.=h¦Folge=Darum=k¦Satz 2=nehme ich den Schirm.=h|Satz 1=Ich war müde.=h¦Gegensatz=Trotzdem=k¦Satz 2=ging ich spät schlafen.=h|Satz 1=Zuerst misst du.=h¦Reihenfolge=Dann=k¦Satz 2=sägst du.=h`
 };
 
 /* Fragen zur Theorie, 6 pro Thema: Zeilen 1 bis 5 für beide Niveaus, Zeile 6 nur für Erweitert. */
@@ -7009,10 +7073,23 @@ function theorie(){
   ${RUBRIKEN.map(([rn],i)=>`<details class="mehr liste_"><summary>${i+1}. ${esc(rn)}: ${rubThemen(i+1).length} Themen</summary>${rubThemen(i+1).map(t=>`<div class="hinw reihe" style="justify-content:space-between"><div style="flex:1 1 260px"><h3 style="margin:0">${esc(name(t))}</h3><span class="klein">${esc(THEORIE[t].r[0])}</span></div><a class="btn voll" href="#thema-${slug(t)}" aria-label="Theorie lesen: ${esc(name(t))}">Theorie lesen</a></div>`).join('')}</details>`).join('')}
   <p><a class="btn" href="#ueben">Üben</a></p></div></section>`);
 }
+/* Darstellungen zur Theorie */
+const bild=t=>BILDER[t].split('\n').map(z=>{
+  const [art,titel,...xs]=z.split('|'),m=s=>esc(s).replace(/\*([^*]+)\*/g,'<mark>$1</mark>'),te=x=>x.split('~').map(m);
+  const inhalt={
+    weg:()=>`<ol class="weg">${xs.map(te).map(([f,e,b],i)=>`<li>${f?`<div class="fr">${f}</div><div class="er"><strong>${e}</strong><small>${b}</small></div><div class="ne">↓ nein</div>`:`<div class="er ende"><strong>${e}</strong><small>${b}</small></div>`}</li>`).join('')}</ol>`,
+    baum:()=>`<div class="baum">${xs.map(te).map(([a,b,c])=>`<div><strong>${a}</strong>${b}<small>${c}</small></div>`).join('')}</div>`,
+    tab:()=>{const [k,...r]=xs.map(te);return`<table><thead><tr>${k.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${r.map(([a,...c])=>`<tr><th scope="row">${a}</th>${c.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`},
+    satz:()=>xs.map(x=>x[0]==='#'?`<p class="zz">${m(x.slice(1))}</p>`:`<div class="satz">${x.split('¦').map(b=>{const [l,w,c]=b.split('=');return`<span class="${c}"><small>${m(l)}</small>${m(w)}</span>`}).join(' ')}</div>`).join(''),
+    pfeil:()=>`<ul class="pfeil">${xs.map(te).map(r=>`<li>${r.map(v=>`<span>${v}</span>`).join('<i aria-hidden="true">→</i>')}</li>`).join('')}</ul>`,
+    zeit:()=>`<ol class="zeit">${xs.map(te).map(([a,b,c])=>`<li><small>${a}</small><strong>${b}</strong>${c}</li>`).join('')}</ol>`,
+    stufen:()=>`<div class="stufen">${xs.map(te).map(([a,b])=>`<div><small>${a}</small>${b}</div>`).join('')}</div>`
+  }[art]();
+  return`<figure class="bild"><figcaption>${m(titel)}</figcaption>${inhalt}</figure>`}).join('');
 function thema(t){
   const h=THEORIE[t],r=erg(t),n=S.niv,u=hole(t,n,'u');
   zeig(`<section class="band"><div class="w"><p><a href="#start">Alle Themen</a></p><h1>${esc(name(t))}</h1><div class="zwei"><article id="theo"><h2>Theorie</h2><ul>${h.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <h3>Beispiele</h3><ul>${h.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Merktrick</h3><p>${esc(h.m)}</p>
+  <h3>Auf einen Blick</h3>${bild(t)}<h3>Beispiele</h3><ul>${h.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Merktrick</h3><p>${esc(h.m)}</p>
   <h3>Typischer Fehler</h3><p><span class="falsch">Falsch:</span> ${esc(h.x[0])}<br><span class="richtig">Richtig:</span> ${esc(h.x[1])}</p>
   ${n==='e'?`<h3>Das kommt auf Niveau Erweitert dazu</h3><ul>${h.e.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   ${h.z?`<details class="mehr"><summary>Alle weiteren Regeln: gross oder klein?</summary><dl>${h.z.map(([a,g,k])=>`<dt>${esc(a)}</dt>${g?`<dd><strong>Gross:</strong> ${esc(g)}</dd>`:''}${k?`<dd><strong>Klein:</strong> ${esc(k)}</dd>`:''}`).join('')}</dl></details>`:''}${h.p?`<details class="mehr"><summary>Fünf Proben: Ist das ein Nomen?</summary><dl>${h.p.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></details>`:''}<div class="reihe">${vorl}</div><details class="stimme nodruck"><summary>Stimme ändern</summary><select id="sw" aria-label="Stimme"></select><br><span class="klein">Bei Stimmen mit «online» schickt der Browser den Text zum Vorlesen an seinen Anbieter, zum Beispiel Microsoft oder Google.</span></details>${THEORIEQUELLEN[t]?`<section class="quellen"><h3>Quellen</h3><ul>${THEORIEQUELLEN[t].map(([k])=>{const [au,j,ti,re,u]=QUELLEN[k];return `<li>${esc(au)} (${esc(j)}). <i>${esc(ti)}</i>${esc(re)}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:''}</li>`}).join('')}</ul>${THEORIEQUELLEN[t].some(q=>q[1])?`<p>Verwendete Stellen: (${THEORIEQUELLEN[t].filter(q=>q[1]).map(([k,wo])=>esc(QUELLEN[k][5]+', '+wo)).join('; ')})</p>`:''}<p>Beispiele und Aufgaben sind eigens für diese Website erstellt.</p></section>`:''}</article>
