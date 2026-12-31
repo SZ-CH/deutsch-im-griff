@@ -80,7 +80,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser. Bei Online-Vorlesestimmen kann der vorgelesene Text an den Anbieter der Stimme übermittelt werden.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.9, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.10, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -7263,14 +7263,13 @@ function lehrperson(){
 
 /* ---------- Lernstand sichern, laden, löschen ---------- */
 function fuss(){
-  $('#stand').innerHTML=(rahmen?'':'<button id="sp">Lernstand speichern</button>')+'<button id="la">Lernstand laden</button><input type="file" id="dat" accept=".json" hidden><button id="lo">Lernstand löschen</button><button id="gw">Gerät wechseln</button>';
+  $('#stand').innerHTML=(rahmen?'':'<button id="sp">Lernstand speichern</button>')+'<button id="la">Lernstand laden</button><input type="file" id="dat" accept=".json" hidden><button id="lo">Lernstand löschen</button>';
   const m=$('#standmsg');let sicher=false;
   if($('#sp'))$('#sp').onclick=()=>{const a=document.createElement('a');const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.href=u;a.download='lernstand-deutsch.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);m.textContent='Lade diese Datei auf dem anderen Gerät mit «Lernstand laden».'};
   $('#la').onclick=()=>$('#dat').click();
   $('#dat').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const d=umzug(JSON.parse(await f.text()));if(d.v!==2||!d.res||!d.rep||typeof d.res!=='object'||typeof d.rep!=='object')throw 0;
       if(!confirm('Möchtest du den aktuellen Lernstand durch die Datei ersetzen?'))return;
       S=sauber(d,S.ger);sichern();if(S.lauf)lauf();else route();m.textContent='Lernstand geladen.'}catch{m.textContent='Diese Datei konnte nicht gelesen werden.'}finally{e.target.value=''}};
-  $('#gw').onclick=()=>{try{history.pushState(null,'','#start')}catch{}start();$('#geraet').scrollIntoView()};
   $('#lo').onclick=e=>{if(!sicher){sicher=true;e.target.textContent='Wirklich löschen?';setTimeout(()=>{sicher=false;e.target.textContent='Lernstand löschen'},4000);return}
     S=NEU();try{localStorage.removeItem(KEY)}catch{}try{sessionStorage.removeItem(KEY)}catch{}route();m.textContent='Lernstand gelöscht.'};
 }
