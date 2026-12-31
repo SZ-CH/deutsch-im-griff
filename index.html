@@ -43,7 +43,7 @@ main{min-height:60vh}
 .blatt i{font-style:normal;color:#c8102e;font-weight:700;position:relative}.blatt s{text-decoration-color:#c8102e;text-decoration-thickness:3px}.blatt p{margin:0;font-size:inherit}
 .band{padding-block:clamp(28px,4vw,52px)}.hell{background:var(--soft)}
 .rub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}.rub>section{border-top:3px solid var(--ink);padding:14px 0 30px}
-.th{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);padding:6px 0}.sig,.legende span{display:inline-flex;align-items:center;gap:8px}.sig{white-space:nowrap}.sig svg,.legende svg{flex:none}.legende{display:flex;flex-wrap:wrap;gap:6px 24px;max-width:none}.th b{font-weight:600;flex:1;min-width:min-content}a.th{color:var(--blau)}a.th:hover b{text-decoration:underline}.th.leer{color:var(--mut)}.th.leer b{font-weight:400}
+.th{display:flex;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);padding:6px 0}.geraete{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.geraete .hinw{background:var(--bg);margin:0;display:flex;flex-direction:column;align-items:flex-start}.geraete button{margin-top:auto}.geraete button.voll{background:var(--blau)}.sig,.legende span{display:inline-flex;align-items:center;gap:8px}.sig{white-space:nowrap}.sig svg,.legende svg{flex:none}.legende{display:flex;flex-wrap:wrap;gap:6px 24px;max-width:none}.th b{font-weight:600;flex:1;min-width:min-content}a.th{color:var(--blau)}a.th:hover b{text-decoration:underline}.th.leer{color:var(--mut)}.th.leer b{font-weight:400}
 .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--blau)}
 .erg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-weight:650}
 .hinw{background:var(--soft);padding:16px 18px;border-radius:8px;margin-bottom:18px}.hinw p:last-child{margin:0}
@@ -80,7 +80,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser. Bei Online-Vorlesestimmen kann der vorgelesene Text an den Anbieter der Stimme übermittelt werden.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.8, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.9, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -627,7 +627,9 @@ const THEORIE = {
     e: ["Zwischen Adjektiven steht nur ein Komma, wenn «und» dazwischen passt: ein heller, ruhiger Raum. Aber: neue italienische Schuhe.", "Bei «sowohl … als auch», «weder … noch» und «sowie» steht zwischen Wörtern kein Komma.", "Vor «sondern» steht auch bei «nicht nur …, sondern auch …» ein Komma."]
   },
   "2.2": {
-    r: ["Zwischen Hauptsatz und Nebensatz steht immer ein Komma.", "In eingeleiteten Nebensätzen steht das konjugierte Verb meist am Schluss.", "Steht der Nebensatz in der Mitte, braucht es zwei Kommas.", "Erweiterte Infinitivgruppen mit zu werden seit dem Amtlichen Regelwerk 2024 mit Komma abgetrennt: Ich versuche, den Auftrag rechtzeitig abzuschliessen."],
+    r: ["Zwischen Hauptsatz und Nebensatz steht immer ein Komma.", "In eingeleiteten Nebensätzen steht das konjugierte Verb meist am Schluss.", "Steht der Nebensatz in der Mitte, braucht es zwei Kommas.", "Erweiterte Infinitivgruppen mit zu werden seit dem Amtlichen Regelwerk 2024 mit Komma abgetrennt: Ich versuche, den Auftrag rechtzeitig abzuschliessen.",
+      "Drei Zeichen helfen dir, eine solche Gruppe zu erkennen: ein Einleitewort (um, ohne, statt, anstatt, ausser, als), ein hinweisendes Wort (es, daran, darauf, darüber, damit) oder ein Nomen, zu dem die Gruppe gehört. Das Komma steht aber auch ohne diese Zeichen.",
+      "Beispiele: Sie ging, ohne sich zu verabschieden. Denk daran, das Formular zu unterschreiben. Er hat die Absicht, den Kurs zu besuchen."],
     b: ["Ich komme später, weil der Bus Verspätung hat.", "Weil der Bus Verspätung hat, komme ich später.", "Der Bus, der um acht fährt, hat Verspätung.", "Um pünktlich zu sein, nehme ich den Bus.", "Sie hat den Wunsch, im Betrieb zu bleiben."],
     m: "Suche die konjugierten Verben. Zu jedem Verb gehört ein eigener Teilsatz. Einleitewörter wie weil, dass, wenn, ob, als, obwohl zeigen dir, wo der Nebensatz beginnt. Achte auch auf Infinitivgruppen mit zu.",
     x: ["Der Kunde, der angerufen hat kommt morgen.", "Der Kunde, der angerufen hat, kommt morgen."],
@@ -881,6 +883,7 @@ const QUELLEN = {
   lh: ["Lernhelfer.", "o. D.", "Synonyme, Antonyme", ".", "https://www.lernhelfer.de/schuelerlexikon/englisch/artikel/synonyme-antonyme", "Lernhelfer, o. D."],
   ma: ["Mai, J.", "2026, 20. August", "300 deutsche Redewendungen: Liste von A-Z + Bedeutung", ". Karrierebibel.", "https://karrierebibel.de/redewendungen/", "Mai, 2026"],
   qb: ["Özcelik, Y.", "2025, 17. Juli", "Wortfeld: Definition, Beispiele und Übungen", ". QuillBot.", "https://quillbot.com/de/blog/sprachwissenschaft/wortfeld/", "Özcelik, 2025"],
+  pb: ["Pabst, C.", "2026", "Anpassungen im Regelwerk der deutschen Rechtschreibung: Überblick über die wichtigsten Änderungen – Handreichung für Schulen", ". Bundesministerium für Bildung.", "https://www.bmb.gv.at/dam/jcr:e4898e20-fc43-40b0-9163-763aa45c3c12/rechtschreibung_handreichung.pdf", "Pabst, 2026"],
   qs: ["QuillBot.", "o. D.", "123 deutsche Sprichwörter mit Bedeutung", ".", "https://quillbot.com/de/blog/sprichwoerter", "QuillBot, o. D."],
   qu: ["QuillBot.", "2026, 22. Dezember", "Was zählt als Umgangssprache?", "", "https://quillbot.com/de/blog/haufig-gestellte-fragen/was-zaehlt-als-umgangssprache/", "QuillBot, 2026"],
   bb: ["Schweizerische Bundeskanzlei.", "o. D.", "Merkblatt Behördenbriefe", ".", "https://www.bk.admin.ch/dam/de/sd-web/MZboVMAV5D-v/merkblatt-behoerdenbriefe.pdf", "Schweizerische Bundeskanzlei, o. D."],
@@ -907,7 +910,7 @@ const THEORIEQUELLEN = {
   "1.9": [["du", ""], ["rw", "§§ 20, 21 und 32"]],
   "1.10": [["rw", "Kapitel F"], ["du", ""]],
   "2.1": [["rw", "§§ 70–71"], ["du", ""]],
-  "2.2": [["rw", "§ 73, insbesondere Infinitivgruppen"], ["du", ""]],
+  "2.2": [["pb", "Abschn. 5.2"], ["rw", "§ 73, insbesondere Infinitivgruppen"], ["du", ""]],
   "2.3": [["rw", "§ 72"], ["du", ""]],
   "2.4": [["rw", "§§ 67–69, 82"], ["du", ""], ["bk", "Rz. 217"]],
   "2.5": [["rw", "§§ 74–75"], ["du", ""], ["bk", "Rz. 225–229 und 260–261"]],
@@ -7059,8 +7062,11 @@ async function ladePdf(zeilen,name,m){
   }catch(e){m.textContent=e?.code==='declined'?'Das PDF wurde nicht gespeichert.':'Das PDF konnte nicht gespeichert werden.'}}
 
 /* ---------- Ansichten ---------- */
-const geraet=()=>{const e=$('#geraet');e.hidden=!!S.ger;e.innerHTML=e.hidden?'':`<div class="w"><h2>Welches Gerät benutzt du?</h2><p>Auf deinem eigenen Gerät bleibt dein Lernstand im Browser gespeichert. Auf einem gemeinsamen Gerät bleibt er normalerweise nur in dieser Registerkarte. Lösche ihn am Schluss ausdrücklich, wenn du ein Gerät teilst.</p><div class="reihe"><button class="voll" data-ger="eigen">Eigenes Gerät</button><button data-ger="geteilt">Gemeinsames Gerät</button></div></div>`;e.querySelectorAll('[data-ger]').forEach(b=>b.onclick=()=>{S.ger=b.dataset.ger;sichern();geraet()})};
-const zeig=(h,fokus=true)=>{halt();app.innerHTML=h;kopf();geraet();if(fokus){scrollTo(0,0);const e=app.querySelector('h1,h2');if(e){e.tabIndex=-1;e.focus({preventScroll:true})}}};
+const geraet=()=>{const e=$('#geraet'),h=app.querySelector('#themen-liste');h?.after(e);e.hidden=!h;if(!h){e.innerHTML='';return}
+  const o=(k,t,x)=>{const an=S.ger===k;return`<div class="hinw"><h3>${t}</h3><p>${x}</p><button${an?' class="voll"':''} data-ger="${k}" aria-pressed="${an}">${an?'✓ Gewählt: ':''}${t}</button></div>`};
+  e.innerHTML=`<div class="w"><h2>Welches Gerät benutzt du?</h2><p>Deine Wahl bestimmt, wo dein Lernstand gespeichert wird. Du kannst sie jederzeit ändern.</p><div class="geraete">${o('eigen','Eigenes Gerät','Zum Beispiel dein Handy oder dein Laptop. Dein Lernstand bleibt im Browser gespeichert. Du kannst später weiterfahren, auch wenn du den Browser schliesst.')}${o('geteilt','Gemeinsames Gerät','Zum Beispiel ein Computer im Schulzimmer. Dein Lernstand bleibt normalerweise nur in dieser Registerkarte. Lösche ihn am Schluss mit «Lernstand löschen» ganz unten.')}</div></div>`;
+  e.querySelectorAll('[data-ger]').forEach(b=>b.onclick=()=>{S.ger=b.dataset.ger;sichern();geraet();e.querySelector('[aria-pressed=true]').focus()})};
+const zeig=(h,fokus=true)=>{halt();app.before($('#geraet'));app.innerHTML=h;kopf();geraet();if(fokus){scrollTo(0,0);const e=app.querySelector('h1,h2');if(e){e.tabIndex=-1;e.focus({preventScroll:true})}}};
 const kopf=()=>{$$('[data-niv]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.niv===S.niv);b.disabled=!!app.querySelector('#fo')})};
 const erg=t=>S.res[`${t}-${S.niv}`];
 const stand=t=>{const r=erg(t);return r?`${r.l} %`:'neu'};
@@ -7264,7 +7270,7 @@ function fuss(){
   $('#dat').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const d=umzug(JSON.parse(await f.text()));if(d.v!==2||!d.res||!d.rep||typeof d.res!=='object'||typeof d.rep!=='object')throw 0;
       if(!confirm('Möchtest du den aktuellen Lernstand durch die Datei ersetzen?'))return;
       S=sauber(d,S.ger);sichern();if(S.lauf)lauf();else route();m.textContent='Lernstand geladen.'}catch{m.textContent='Diese Datei konnte nicht gelesen werden.'}finally{e.target.value=''}};
-  $('#gw').onclick=()=>{S.ger=null;sichern();geraet();$('#geraet').scrollIntoView()};
+  $('#gw').onclick=()=>{try{history.pushState(null,'','#start')}catch{}start();$('#geraet').scrollIntoView()};
   $('#lo').onclick=e=>{if(!sicher){sicher=true;e.target.textContent='Wirklich löschen?';setTimeout(()=>{sicher=false;e.target.textContent='Lernstand löschen'},4000);return}
     S=NEU();try{localStorage.removeItem(KEY)}catch{}try{sessionStorage.removeItem(KEY)}catch{}route();m.textContent='Lernstand gelöscht.'};
 }
