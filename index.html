@@ -81,7 +81,7 @@ footer{background:var(--feld);color:var(--ink);padding-block:28px}footer p{font-
 </style>
 <footer><div class="w">
 <p><strong>Datenschutz:</strong> Kein Login, keine Namen, kein Tracking. Dein Lernstand bleibt in deinem Browser. Bei Online-Vorlesestimmen kann der vorgelesene Text an den Anbieter der Stimme übermittelt werden.</p>
-<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.15, 31. Dezember 2026</span></p>
+<p>Rechtschreibung nach dem Amtlichen Regelwerk 2024 in Schweizer Schreibweise. Aufgaben mit KI erstellt.<br><span id="version">Version 1.16, 31. Dezember 2026</span></p>
 <div class="reihe" id="stand"></div><p id="standmsg" role="status" style="margin-top:10px"></p>
 </div></footer>
 <script>
@@ -7171,7 +7171,7 @@ const geraet=()=>{const e=$('#geraet'),h=app.querySelector('#themen-liste');h?.a
   e.querySelectorAll('[data-ger]').forEach(b=>b.onclick=()=>{S.ger=b.dataset.ger;sichern();geraet();e.querySelector('[aria-pressed=true]').focus()})};
 const zeig=(h,fokus=true)=>{halt();app.before($('#geraet'));app.innerHTML=h;kopf();geraet();if(fokus){scrollTo(0,0);const e=app.querySelector('h1,h2');if(e){e.tabIndex=-1;e.focus({preventScroll:true})}}};
 const kopf=()=>{$$('[data-niv]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.niv===S.niv);b.disabled=!!app.querySelector('#fo')});
-  /* Knopf zur begonnenen Aufgabe; auf der Startseite gibt es dafür «Weiterfahren» */
+  /* Knopf zur begonnenen Aufgabe; auf der Startseite steht er bei den anderen Knöpfen */
   const L=S.lauf,z=$('#zur');z.hidden=!L||!!app.querySelector('#fo,#weiter');if(!z.hidden){z.querySelector('span').textContent=`${L.titel}: Aufgabe ${Math.min(L.i+1,L.ids.length)} von ${L.ids.length}`;z.querySelector('button').onclick=()=>lauf()}};
 const erg=t=>S.res[`${t}-${S.niv}`];
 const stand=t=>{const r=erg(t);return r?`${r.l} %`:'neu'};
@@ -7182,7 +7182,7 @@ const rubThemen=r=>themen(r).filter(da);
 function start(){
   const l=S.lauf,f=faellig().length;
   zeig(`<section class="held"><div class="w"><div><h1>Teste dein Deutsch und übe, was dir fehlt</h1><p>Mache einen Rubriktest. Danach siehst du, was du schon kannst und welches Thema sich für dich besonders zu üben lohnt.</p>
-  <div class="reihe"><a class="btn voll" href="#selbsttest">Testen</a><a class="btn" href="#ueben">Üben</a><a class="btn" href="#wiederholen">Wiederholen${f?` (${f})`:''}</a><a class="btn" href="#theorie">Theorie</a>${l?'<button id="weiter">Weiterfahren</button>':'<a class="btn" href="#themen" id="zuth">Thema wählen</a>'}</div></div>
+  <div class="reihe"><a class="btn voll" href="#selbsttest">Testen</a><a class="btn" href="#ueben">Üben</a><a class="btn" href="#wiederholen">Wiederholen${f?` (${f})`:''}</a><a class="btn" href="#theorie">Theorie</a>${l?'<button id="weiter">Zurück zur Aufgabe</button>':'<a class="btn" href="#themen" id="zuth">Thema wählen</a>'}</div></div>
   <div class="blatt" role="img" aria-label="Korrigierter Satz: Ich weiss, dass du beim Schreiben besser wirst."><p aria-hidden="true">Ich weiss<i>,</i> das<i>s</i> du beim <s>s</s><i>S</i>chreiben <s>wider</s> <i>wieder</i> besser wirst.</p></div></div></section>
   <section class="band" id="themen-liste"><div class="w"><h2>Themen auf Niveau ${NIV[S.niv]}</h2><p>Du kannst das Niveau oben jederzeit wechseln. ${S.niv==='b'?'Basis hat kurze Sätze und eine Schwierigkeit pro Aufgabe.':'Erweitert hat längere Sätze und mehr Ausnahmen.'}</p>
   <div class="hinw reihe" style="justify-content:space-between"><div><h3 style="margin:0">Weisst du schon, was du üben musst?</h3><p>Finde es mit einem Rubriktest oder einem Thementest heraus.</p></div><div class="reihe"><a class="btn voll" href="#selbsttest">Testen</a><a class="btn" href="#uebersicht">Meine Übersicht</a></div></div>
